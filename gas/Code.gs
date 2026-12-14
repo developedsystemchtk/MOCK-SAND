@@ -2548,7 +2548,7 @@ function scheduledDailyReset_() {
 
 const SHEET_PENDING_EDITS = 'PendingMileEdits';
 const SHEET_MILE_EDIT_LOG = 'MileEditLog';
-const EDITMILE_ADMIN_CODE = 'demo-admin'; // ✅ รหัสแอดมินสำหรับอนุมัติ/แก้ไขตรง (เช็คฝั่ง server เท่านั้น)
+const EDITMILE_ADMIN_CODE = 'sansai2569'; // ✅ รหัสแอดมินสำหรับอนุมัติ/แก้ไขตรง (เช็คฝั่ง server เท่านั้น)
 
 const PENDING_EDIT_HEADERS = [
   'RequestID','ประเภทคำขอ','Timestamp','TripID','ทะเบียน/รถ',
@@ -6758,7 +6758,7 @@ function normalizePhone_(v) {
 // ✅ NEW: รหัสแอดมินตายตัว — สำหรับหัวหน้างาน/ผู้ดูแลระบบ ให้จัดการ (เพิ่ม/แก้ไข/ลบ) ตารางงานได้
 //    โดยไม่ต้องผูกกับเบอร์โทร พขร. คนใดคนหนึ่ง (เผื่อกรณีไม่ใช่ พขร. หรือเบอร์ไม่อยู่ในตารางเวร)
 //    ⚠️ ควรย้ายไปเก็บใน Script Properties แทนถ้าต้องการความปลอดภัยสูงขึ้นในอนาคต
-var WORKTABLE_ADMIN_CODE = 'demo-admin';
+var WORKTABLE_ADMIN_CODE = 'sansai2569';
 
 /** verifyDriverPhone — ตรวจรหัสผ่านที่กรอกกับเบอร์โทร พขร. ใน sheet "ตารางเวร" (ใช้เบอร์โทรเป็นรหัสผ่านภายใน ไม่แสดงต่อผู้ใช้)
  *  หรือรหัสแอดมิน (WORKTABLE_ADMIN_CODE) สำหรับสิทธิ์ผู้ดูแลระบบเต็มรูปแบบ */

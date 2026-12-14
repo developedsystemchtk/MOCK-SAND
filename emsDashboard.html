@@ -239,7 +239,7 @@ const EMS_SESSION_TTL = 24 * 60 * 60 * 1000; // 24 ชั่วโมง
 // วิธีสร้าง hash ใหม่: เปิด browser console แล้วรัน
 //   crypto.subtle.digest('SHA-256', new TextEncoder().encode('รหัสใหม่ของคุณ'))
 //     .then(buf => console.log(Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('')));
-const EMS_PASS_HASH = '7a3de51528fa881d27715ba27783c5c11b66aa1e788f67e5cd850e352caea085';
+const EMS_PASS_HASH = 'b80a62589150fb5ebb0a0bfc8d63befb908bdeb3a7f10b96914cbdbadac6223f';
 
 async function hashStr(str) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
