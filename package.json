@@ -1,0 +1,8 @@
+{
+  "name": "sand-vehicle-supabase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAND ระบบยานพาหนะ — รัน Code.gs เดิมบน Vercel โดยใช้ Supabase เป็นฐานข้อมูล (โหมดข้อมูลจำลอง)",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/local.js" }
+}

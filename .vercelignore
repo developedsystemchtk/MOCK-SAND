@@ -1,0 +1,7 @@
+archive
+docs
+skills
+tools
+test
+node_modules
+.env*
