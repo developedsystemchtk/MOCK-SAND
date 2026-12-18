@@ -1,0 +1,258 @@
+0|Loading...
+1|SAND logo – Sansai Hospital
+2|Loading data...
+3|Loading…
+4|All
+5|Cancel
+6|Home
+7|Remarks
+8|Plate
+9|Required
+10|Today
+11|to
+12|Date
+13|Log in
+14|In use
+15|Daily Vehicle Inspection
+16|Plate / Vehicle
+17|Vehicle plate
+18|Fuel
+19|Close
+20|Inspector
+21|Available
+22|Vehicle
+23|Refresh
+24|Clear filters
+25|Status
+26|This month
+27|Replace
+28|Sansai Hospital
+29|No replacement
+30|-- Select name --
+31|km
+32|Requesting unit
+33|From
+34|Save
+35|Log return to hospital
+36|Driver
+37|Driver
+38|Distance
+39|Total distance
+40|Log out
+41|Credits
+42|Time
+43|Return time
+44|Departure time
+45|EMS Check Dashboard
+46|Executive Dashboard
+47|Start odometer
+48|End odometer
+49|(optional)
+50|+ Choose from library
+51|0 items
+52|30 days
+53|SAND Sansai Administration Network Drive logo
+54|Please specify a date
+55|Back to home
+56|Quality and Service Development Group
+57|Saved groups
+58|Equipment replacement
+59|Uploading...
+60|Uploading receipt photo...
+61|Loading work schedule...
+62|Progress
+63|Search
+64|Group destinations
+65|Group missions
+66|Download CSV
+67|View receipt
+68|OK
+69|Accept repair work
+70|Vehicle inspection
+71|EMS vehicle inspection
+72|Duty roster
+73|Take photo
+74|Take / choose fuel receipt photo
+75|Take / choose vehicle condition photo
+76|All statuses
+77|Fuel added (liters)
+78|Saved successfully!
+79|Log departure
+80|Log on arrival back at the hospital
+81|Normal
+82|Vehicle usage history
+83|Vehicle type
+84|Satisfaction survey
+85|Vehicle usage satisfaction survey
+86|Destination
+87|Destination / mission
+88|System check results
+89|Ready
+90|Only affects counting/display on this page. You can undo at any time.
+91|Confirm
+92|EMS vehicle
+93|Merge selected items into this group
+94|Admin code
+95|Awaiting inspection
+96|Pending approval
+97|LINE Control System
+98|Vehicle Management System · Sansai Hospital
+99|Online system
+100|Fuel price (THB)
+101|Items
+102|Fuel receipt photo
+103|Photos will be uploaded to Google Drive automatically — up to 10 photos
+104|Try again
+105|Expired
+106|Category
+107|Pass rate
+108|e.g. 125340
+109|e.g. 25.5
+110|e.g. 40.5
+111|e.g. 950
+112|Month
+113|Desired month
+114|Fuel added today
+115|Phone number
+116|Odometer
+117|Start odometer
+118|End odometer
+119|Choose from library
+120|Report repair
+121|Report a problem / suggestion
+122|Vehicle route map
+123|Sansai Hospital · Chiang Mai Provincial Public Health Office
+124|Not ready / missing / defective
+125|Does not modify source sheet data
+126|— Loading vehicle list... —
+127|⛽ Fuel added (liters)
+128|✓ Upload successful — link on Google Drive
+129|✕ Close
+130|✕ Delete photo
+131|💰 Fuel price (THB)
+132|🔍 View full photo
+133|(from inspection)
+134|(password required)
+135|(only the last 4 characters are stored for identification; the full token is never stored) with recipients, message count, quota used, and status · click "View full message" to read, copy, or
+136|(e.g. the driver forgot to log departure/return for the whole trip and only has a fuel receipt)?
+137|(optional — multiple points allowed)
+138|(optional) Mission or additional remarks...
+139|(optional) Additional remarks...
+140|(does not disturb real recipients) ·
+141|* Only "This month" and "Next month" are supported (the live duty roster keeps 2 months)
+142|-- Loading vehicle list... --
+143|-- Loading names... --
+144|-- Select vehicle plate --
+145|-- Select vehicle --
+146|-- Select department/ward --
+147|0 / 500 characters
+148|1 · Choose dataset
+149|1 star
+150|1 year
+151|2 · Date range (optional)
+152|2 stars
+153|3 · Options
+154|3 stars
+155|3 months
+156|4 · Data preview (first 5 rows)
+157|4 stars
+158|5 stars
+159|50+ items
+160|7 days
+161|90 days
+162|= Build message
+163|= Send real messages to
+164|= Send to admins only
+165|= No LINE sent, no quota used ·
+166|EMS medical equipment
+167|Export & Analysis
+168|Export data & analysis
+169|FAQ & support channels
+170|Satisfaction survey QR Code
+171|Survey QR
+172|RepairID · Plate · Symptom · Status · Cost · Appointment · Reporter
+173|SAND · Sansai Administration Network Drive – Sansai Hospital
+174|SAND · LINE Control — Sansai Hospital
+175|SAND · Vehicle Duty Roster — Sansai Hospital
+176|SAND · Driver Shift Swap System
+177|SAND · Driver Shift Swap System — Sansai Hospital
+178|SAND · Executive Dashboard · Sansai Hospital
+179|Sansai Administration Network Drive · Sansai Hospital
+180|TripID · Plate · Out/Return time · Start/End odometer · Distance · Fuel · Driver
+181|UTF-8 BOM (opens correctly in Excel)
+182|Vehicle Daily Inspection · Sansai Hospital
+183|Vehicle Repair Management · Sansai Hospital
+184|Which token
+185|Test userId (backup)
+186|km total
+187|km truly missing (between trips)
+188|km missing (trips)
+190|If you entered something wrong, notify the system admin or the vehicle unit supervisor to correct it directly. Do not re-enter or enter false data to adjust figures, because the system detects anomalies automatically.
+191|Fill in before leaving the hospital
+192|Fill in before starting the inspection
+193|Enter password
+194|Enter the admin code to continue
+195|What if I enter the wrong odometer?
+196|Enter your ID
+197|Enter the ID you registered in the system to verify your identity before use
+198|Filter
+199|Filter data
+200|Filter by account
+201|Filter by type
+202|Filter by status
+203|Please enter a reason before confirming
+204|Please inspect the vehicle before departure
+205|Please wait...
+206|Please describe the symptom or abnormality
+207|Please enter the odometer reading
+208|Please specify the time
+209|Please select the urgency
+210|Please select the inspector's name
+211|Please select the reporter's name
+212|Please select the vehicle plate
+213|Please select the repair type
+214|Please select the vehicle type
+215|Please select a colleague first
+216|Please always attach the fuel receipt photo
+217|Enter the password to access
+218|Enter the access code
+219|Please rate and leave suggestions to improve Sansai Hospital's vehicle service quality
+220|Back to duty roster
+221|Back to mileage logging
+222|Returned
+223|Quality and Standards Development Group, Sansai Hospital · © 2026 Chanthakon Chikan ·
+224|Quality and Service System Development Group
+225|Shift
+226|All inspections
+227|Inspection
+228|Vehicle inspection
+229|System and equipment inspection
+230|Trip
+231|Refueling — record with receipt photo on the page
+232|Fuel added today
+233|General vehicle equipment replacement
+234|Today's usage
+235|Vehicle usage (odometer)
+236|Calculating...
+237|Checking vehicle status...
+238|Checking…
+239|Creating file...
+240|Uploading vehicle condition photo...
+241|Uploading return vehicle condition photo...
+242|Signing in to the shift swap system
+243|Loading data from Google Sheets...
+244|Loading vehicle data, please wait...
+245|Loading vehicles currently out...
+246|Loading vehicle and staff data...
+247|Loading table...
+248|Loading survey results, please wait...
+249|Loading status...
+250|Loading vehicle status...
+251|In use (not yet returned)
+252|Hospital activity / project
+253|Each time, the system checks whether the vehicle was inspected that day. If not, the vehicle usage cannot be recorded.
+254|Before going out on duty each day, then you can record
+256|
+257|
+258|
+259|Expand all

@@ -1,0 +1,5 @@
+368|Check your internet connection and retry the photo in good lighting. If it still fails, save the form first and hand the photo to the system admin later. Do not skip the vehicle inspection step.
+373|Schedule automatic reports, switch message recipients on/off, change LINE channel, and send test messages (PIN required)
+374|Schedule the driver reminder (vehicle inspection) to always go out earlier than the deputy's vehicle inspection report, so drivers have time to inspect before the report is sent
+405|The plate must match the system's Vehicles sheet (the system looks up the vehicle from the plate in the QR) · the vehicle list below loads from the system automatically
+417|Counted from every "destination" or "remarks" entry in MileLog (no month limit) containing "garage" or "repair" · used to see which vehicles go in for repair unusually often

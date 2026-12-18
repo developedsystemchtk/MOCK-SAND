@@ -1,8 +1,30 @@
 {
   "functions": {
-    "api/gas.js": { "maxDuration": 60, "memory": 1024, "includeFiles": "{gas/Code.gs,lib/**}" }
+    "api/gas.js": {
+      "maxDuration": 60,
+      "memory": 1024,
+      "includeFiles": "{gas/Code.gs,lib/**}"
+    }
   },
   "headers": [
-    { "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/en",
+      "destination": "/index.html?lang=en"
+    },
+    {
+      "source": "/th",
+      "destination": "/index.html?lang=th"
+    }
   ]
 }

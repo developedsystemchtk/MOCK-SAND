@@ -1,0 +1,28 @@
+0|EMS Equipment Inspection — Sansai Hospital
+1|Describe any urgent problem to fix or add remarks...
+2|Vehicle Inspection Report
+3|Describe the cause of the abnormality and how it was fixed...
+4|SAND · Overview Dashboard · Sansai Hospital
+5|Give the reason for the status change, e.g. repair finished / sent for repair because of abnormal brakes / inspection completed...
+6|Analyze missing distance + the points with the most missing distance per vehicle (Excel only · adds a separate sheet)
+7|Edit Odometer Data — Sansai Hospital
+8|e.g. duplicate entry, logged to the wrong vehicle, etc.
+9|EMS Check Dashboard — Sansai Hospital
+10|Vehicle Repair Reporting System — Sansai Hospital
+11|Additional information, e.g. receipt needed / equipment taken along...
+12|General vehicles (vans + pickup trucks)
+13|Give details, e.g. the step with the problem or suggestions to improve the system...
+14|SAND · LINE Control — Sansai Hospital
+15|are values the system replaces with real data when sending (e.g. {{todayThai}} = today's date)
+16|Create per-vehicle satisfaction survey QR — SAND
+17|Vehicle usage route map · SAND
+18|Upload a .json file containing a list [{"name":"destination name","lat":...,"lng":...}, ...]. The system saves coordinates for every name in the file automatically (names matching existing destinations are pinned immediately; names already pinned have their coordinates updated).
+19|Vehicle Usage Satisfaction Survey — Sansai Hospital
+20|e.g. drives well, polite, punctual, or suggestions for improvement...
+21|Vehicle Usage Log — Sansai Hospital
+22|(optional) Additional remarks...
+23|SAND · Driver Shift Swap System — Sansai Hospital
+24|Select the shift day you want a colleague to cover, then choose the colleague and the day of theirs you will take over. The system swaps both days automatically once approved.
+25|e.g. personal errand / family commitment, etc.
+26|Counts only afternoon/night shifts, not the morning shift (M)
+27|SAND · Vehicle Duty Roster — Sansai Hospital

@@ -1,0 +1,236 @@
+J0|⏰ ${a} — expires in ${b} days
+J1|All items inspected
+J2|Mark all ${n} uninspected items as "Ready"? (Items already inspected or flagged will not be changed)
+J3|✅ Passed the remaining ${n} items
+J4|All items in this category have been inspected
+J5|✅ Passed the remaining ${n} items in "${c}"
+J6|No inspected items yet
+J7|Clear all ${n} items already inspected? (Vehicle/inspector data will remain)
+J8|All statuses cleared
+J9|📋 Loaded ${n} statuses from the previous inspection — please re-check and update as needed
+J10|Resumed from the previously entered data
+J11|Cannot open the camera — use the choose-file button instead
+J12|Photo saved
+J13|Please complete the inspection information (vehicle / inspector / date/time)
+J14|${n} items have not been inspected — confirm submission?
+J15|Clear data to start inspecting the next vehicle?
+J16|An error occurred:
+J17|Please fill in all required information
+J18|Please wait for photos to finish uploading (
+J19|photos)
+J20|Some photos failed to upload
+J21|photos — please delete them and try again
+J22|Saved successfully!<br><small style="color:var(--text-light)">(Demo mode)</small>
+J23|⚠ This vehicle has already been inspected today
+J24|Unable to submit data:
+J25|File larger than 15MB:
+J26|Upload up to 10 photos
+J27|Upload
+J28|Unsuccessful:
+J29|Upload failed:
+J30|Too many wrong attempts. Please wait
+J31|seconds
+J32|5 wrong attempts — the system is locked for 30 seconds
+J33|Demo mode — showing 45 days of simulated data
+J34|Back to live data
+J35|✅ Drive is ready to receive files ·
+J36|⚠️ Drive is not ready:
+J37|No data to export
+J38|Cannot load the Excel-building library (check your internet connection). Please retry or download as CSV instead.
+J39|The Excel-building library failed to load. Please check your internet connection and try again
+J40|Trip data not found
+J41|Please specify the fueling date
+J42|Please specify the plate / vehicle
+J43|Please enter the fuel quantity (liters) greater than 0
+J44|Please specify the reason / origin of this entry
+J45|A fuel receipt close to this date is already logged for this plate. Do you want to save this entry as well (overlapping the existing one)?
+J46|Save failed:
+J47|Please specify the reason for editing
+J48|The end odometer must not be less than the start odometer. Please correct it before saving
+J49|Please specify the driver
+J50|Liters must be a non-negative number
+J51|Liters unusually high (>500). Please check again
+J52|Fuel price must be a non-negative number
+J53|Return liters must be a non-negative number
+J54|Return liters unusually high (>500). Please check again
+J55|Return price must be a non-negative number
+J56|Return price entered but liters = 0 — please check again
+J57|Price entered but liters = 0 — check the liters again (if no fuel was actually added, tick "Did not actually refuel")
+J58|This trip already has return-fuel recorded (
+J59|liters /
+J60|THB). Ticking "Did not actually refuel" will delete it. Continue?
+J61|Status is "Available (returned)" but there is no end odometer. Continue saving?
+J62|Status is "In use (not yet returned)" but an end odometer exists. Continue saving?
+J63|No changes
+J64|File larger than 15MB
+J65|Reading photo file "
+J66|" failed
+J67|✓ Attached
+J68|Failed to attach photo:
+J69|Not an image file
+J70|Failed to read file
+J71|Please specify the reason for deletion
+J72|Delete failed:
+J73|Confirm approval of this request? The data will be overwritten in MileLog immediately
+J74|Approval failed:
+J75|Reason for rejecting this request (optional):
+J76|Request rejected
+J77|Operation failed:
+J78|No data to export for the current filters
+J79|Unknown cause
+J80|Please wait for photos to finish uploading (${n} photos uploading)
+J81|${n} photos failed to upload — please delete them and try again
+J82|Repair request saved!<br><small style="color:var(--text-light)">(Demo mode)</small>
+J83|Repair request saved!
+J84|✓ Status updated successfully
+J85|Channel switched successfully
+J86|Connection failed:
+J87|Please enter a userId
+J88|Test userId saved
+J89|The driver reminder time should be earlier than the deputy's inspection report — saved as configured
+J90|Time saved and the trigger has been reset
+J91|The server is still on an old version — deploy the Apps Script as a New version before using this feature
+J92|No admin is registered to receive this report — check the "Message recipients" tab
+J93|No recipients match this message's role yet
+J94|Today (all accounts)
+J95|Quota used
+J96|Primary account ·
+J97|Backup account ·
+J98|Message copied
+J99|Copy failed
+J100|No role-matching recipients found for resending
+J101|Message saved
+J102|Reset this part back to the system's original message?
+J103|Reset
+J104|No vehicles ticked for printing yet
+J105|Loading vehicle list from the system...
+J106|Vehicle list loaded from the system
+J107|vehicles
+J108|Cannot load from the system — using the backup list on this page (verify plates before printing)
+J109|Confirm deleting the pin of "
+J110|Failed to delete pin:
+J111|Please choose an already-pinned destination from the list
+J112|No pin found for this destination — please choose/type exactly as listed
+J113|You cannot choose the same destination you are pinning
+J114|Please specify the target destination name to merge into
+J115|Please select at least 1 name to merge into the group
+J116|Please specify the mission type name to merge into
+J117|Please select at least 1 item to merge into the group
+J118|Failed to save pin:
+J119|Please choose the destination to pin
+J120|The file must be an array
+J121|Cannot open the camera:
+J122|⏳ Uploading photos, please wait...
+J123|⚠ Photo upload is taking too long — check your internet connection and press confirm again
+J124|Please fill in all required fields
+J125|Please enter a valid odometer reading
+J126|${plate} is currently on duty — cannot be recorded again
+J127|${plate} has not had its daily inspection — please inspect before departure
+J128|Please always attach the fuel receipt photo whenever fuel is added
+J129|${plate} is not in "On duty" status
+J130|End odometer (${a}) is less than start odometer (${b})
+J131|✅ Fuel liters/price saved
+J132|Departure receipt
+J133|Return receipt
+J134|Photo file larger than 10 MB — please choose a smaller photo
+J135|⚠ Old photos from the previous vehicle were cleared
+J136|⚠ Reading photo file "
+J137|✓ Vehicle condition photo selected (will be saved with the departure)
+J138|✓ Departure photo uploaded successfully
+J139|✓ Photo selected (will be saved with the departure)
+J140|✓ Return vehicle condition photo uploaded successfully
+J141|Confirm approving this request? The real duty roster will be edited immediately
+J142|Reason for rejecting this request (if any):
+J143|Failed to load the work schedule
+J144|Could not sync the latest data — showing saved data
+J145|Please select a date
+J146|Invalid date format. Please enter as dd/mm/yyyy, e.g. 15/11/2026
+J147|The selected date is in the past.
+J148|· is in the past
+J149|Confirm saving?
+J150|has
+J151|This duplicates a job already scheduled today. Save anyway?
+J152|Job edited successfully
+J153|Saved ${ok} of ${n} items successfully — the failed items remain in this window; press save again (${f}
+J154|Connection failed, please try again
+J155|Item deleted successfully
+J156|Failed to load today's data
+J157|Failed to load the table
+J158|No duty roster for this month yet
+J159|No duty roster for next month yet — please create a sheet named "Next month roster" in the Spreadsheet
+J160|You can only upload your own photo
+J161|Please choose an image file
+J162|Uploading photo...
+J163|Profile photo updated successfully
+J164|Failed to load library:
+J165|Total trips
+J166|Fuel added
+J167|liters
+J168|Total fuel cost
+J169|THB
+J170|times
+J171|Abnormalities found
+J172|Average satisfaction
+J173|Usage summary per vehicle
+J174|Drivers (number of trips, top 10)
+J175|Frequent destinations (top 10)
+J176|Frequently abnormal items (top 5)
+J177|Score distribution
+J178|stars
+J179|people
+J180|Destinations with coordinates
+J181|points
+J182|Coverage
+J183|% of trips
+J184|Average one-way distance*
+J185|Round trip ≈
+J186|Farthest
+J187|Spread radius*
+J188|within 20 km radius
+J189|within 10 km radius
+J190|Actual loop / trip
+J191|Median
+J192|P90 per trip
+J193|Longest trip
+J194|Trips with ≥ 2 stops
+J195|Out-return ~
+J196|Destination direction from the hospital (count)
+J197|Frequent destinations — distance and travel time
+J198|(top 12 of
+J199|points)
+J200|Actual loop per trip (from odometer) — number of trips
+J201|Fetching the latest data for the month
+J202|No usage data in the month
+J203|Analyzing routes and travel radius (GIS)…
+J204|Generating PDF report…
+J205|Saving file to Google Drive…
+J206|A report for the month already exists
+J207|saved (not overwritten)
+J208|Fetching data for the month
+J209|to build the HTML report…
+J210|Analyzing routes (GIS)…
+J211|Open HTML report for the month
+J212|— press "💾 Save file" in the report page to keep it ✓
+J213|Generating PDF report… (page
+J214|Create month report
+J215|again and overwrite the existing file?
+J216|Failed to open file:
+J217|already saved. Create a new one and overwrite?
+J218|Vehicle trips
+J219|Fuel cost
+J220|Average
+J221|km/L
+J222|times (
+J223|In use
+J224|of
+J225|% of inspections
+J226|Total abnormal items
+J227|Average single distance
+J228|Fixed-point coverage
+J229|Distance (one way)
+J230|Travel time (estimated)
+J231|Departed hospital
+J232|Elapsed
+J233|Expected arrival
+J234|Driver
+J235|Round trip (approx.)

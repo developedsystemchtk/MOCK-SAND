@@ -1,0 +1,192 @@
+B0|Feedback sheet ready
+B1|RepairLog ready
+B2|SatisfactionLog ready (11 columns)
+B3|Setup complete
+B4|linkTripPhoto: tripId and driveUrl are required
+B5|linkTripPhoto: URL written successfully
+B6|Invalid payload
+B7|Return price entered but liters = 0 — please check the liters again
+B8|Fuel price entered but liters = 0 — please check the liters added again
+B9|Please enter the requester's name
+B10|Please confirm you have agreed with your colleague
+B11|Please specify userId
+B12|Please enter the fuel quantity (liters) greater than 0
+B13|Please specify the plate / vehicle
+B14|Please specify the plate / vehicle; it cannot be blank
+B15|Please specify the driver; it cannot be blank
+B16|Please specify the fueling date
+B17|Please specify the desired month
+B18|Please specify the reason / origin of this entry
+B19|Please specify the reason / origin of this entry (e.g. forgot to log departure, driver used the vehicle outside the system)
+B20|Please specify the reason for
+B21|Please specify the reason for the deletion request
+B22|Please specify the reason for deletion
+B23|Please specify the reason for editing
+B24|Please select the requester's name
+B25|Please select the name of the person requesting deletion
+B26|Please select the name of the person requesting the edit
+B27|Please select employee 1 (the person giving the shift)
+B28|Please select a date
+B29|Please select the colleague who will
+B30|Thank you for your feedback
+B31|Your shift date information is invalid
+B32|Your colleague's shift date information is invalid
+B33|Shift data of
+B34|Incomplete data (carType and status are required)
+B35|This request has already been processed
+B36|This request has already been processed (
+B37|This request contains invalid data and was not approved:
+B38|You can only upload your own photo
+B39|You do not have permission to reject shift swap requests
+B40|You do not have permission to create this document
+B41|You do not have permission to approve shift swap requests
+B42|Fuel quantity (liters) must be a non-negative number
+B43|Fuel quantity (liters) is unusually high (>500 L). Please check again
+B44|Sheet "
+B45|This cell has already been changed (currently "
+B46|Triggers set successfully according to the times in the LineReportSchedule sheet (times can be edited further on the linecontrol.html page)
+B47|SwapRequests sheet set up successfully
+B48|Work schedule sheet set up successfully
+B49|Duty roster sheet set up successfully
+B50|Sheet setup complete
+B51|The TripID of the trip to attach the photo to is required
+B52|Invalid vehicle plate
+B53|DriveLinks saved successfully
+B54|EMS Check saved successfully
+B55|Return logged successfully. Distance
+B56|Vehicle inspection saved successfully
+B57|Satisfaction survey saved successfully
+B58|Refueling saved successfully
+B59|Equipment refill saved successfully
+B60|Edit saved successfully
+B61|Message saved
+B62|Job saved successfully
+B63|Back-dated fuel entry saved successfully
+B64|Failed to save report:
+B65|Departure logged successfully
+B66|Time saved and triggers reset to match the saved time
+B67|Repair request saved successfully
+B68|Request rejected
+B69|Invalid photo type
+B70|Duplicate names found in the duty roster (
+B71|Invalid coordinates
+B72|No duty roster sheet yet — please call setupWorktableSheet first
+B73|No duty roster for the month yet
+B74|No admin is registered to receive LINE yet (message the bot at least once, then set the role to "Admin" in the "Message recipients" tab first)
+B75|The column "Fuel detected (destination)" has never existed — nothing to fix
+B76|LINE_CHANNEL_ACCESS_TOKEN (primary account) is not set in Script Properties
+B77|LINE_CHANNEL_ACCESS_TOKEN_BACKUP is not set in Script Properties — add the backup account's channel access token first
+B78|This vehicle has already been inspected today
+B79|Incorrect password
+B80|Incorrect password. Please contact the vehicle unit supervisor
+B81|Shift code "
+B82|Incorrect admin code
+B83|Invalid file ID
+B84|The system is processing another request. Please try again
+B85|Invalid channel (must be primary or backup)
+B86|Distance is unusually high:
+B87|The price paid on return must be a non-negative number
+B88|Fuel price (THB) must be a non-negative number
+B89|This item cannot be resent (no full message, or it is a live reply / has no recipient role)
+B90|Vehicle status reset successfully
+B91|Message reset to the default
+B92|Invalid vehicle usage date-time format (must be dd/mm/yyyy hh:mm)
+B93|Invalid month format (must be YYYY-MM)
+B94|Trip deleted successfully
+B95|Item deleted successfully
+B96|Liters added on return must be a non-negative number
+B97|Liters added on return are unusually high (>500 L). Please check again
+B98|The vehicle usage date-time is in the future. Please check
+B99|Invalid vehicle usage date-time
+B100|Invalid date
+B101|Shift of
+B102|Invalid status — it must be "In use" or "Available" only
+B103|Invalid status:
+B104|Failed to create PDF:
+B105|Failed to create the memo:
+B106|Documents can only be created for approved requests
+B107|Trip deletion request submitted, awaiting admin approval
+B108|Back-dated fuel entry request submitted, awaiting admin approval
+B109|Edit request submitted, awaiting admin approval
+B110|Test sent successfully
+B111|Sent successfully
+B112|Sent successfully to
+B113|Send failed:
+B114|Approved and edit saved
+B115|Approved and trip deleted
+B116|Approved and back-dated fuel entry added
+B117|Update status "
+B118|Status updated successfully
+B119|Photo uploaded successfully
+B120|Cannot read the duty roster (
+B121|Only the unit supervisor or system administrator can edit shifts
+B122|No approved shift swaps for this month yet
+B123|Failed to open file:
+B124|Odometer on the fueling date must be a non-negative number
+B125|Start odometer must be a non-negative number
+B126|End odometer (
+B127|End odometer must be a non-negative number
+B128|You may select back-dated up to 30 days only
+B129|Shift "
+B130|Shift of
+B131|Data edited successfully
+B132|Photo attached successfully
+B133|Please enter the password
+B134|Maximum allowed:
+B135|The submitted file is not a PDF
+B136|File exceeds the limit (maximum about 10 MB)
+B137|MileLog sheet not found
+B138|RepairID not found:
+B139|RepairLog sheet not found
+B140|RequestID not found
+B141|TripID not found
+B142|Vehicles sheet not found
+B143|Sheet not found
+B144|Vehicles sheet not found
+B145|userId not found
+B146|This message was not found in the system
+B147|No data found
+B148|No active departure record found (plate:
+B149|No trip data found for this vehicle
+B150|PDF file data not found
+B151|The destination or return-time column was not found in MileLog
+B152|Required columns not found in the sheet "
+B153|This request was not found
+B154|Edit request not found
+B155|Edit request not found (
+B156|Sheet not found
+B157|Duty roster sheet not found:
+B158|Name not found
+B159|Employee name not found
+B160|Employee 1 (the person giving the shift) was not found in the duty roster
+B161|The colleague's name was not found in the duty roster
+B162|Name not found in the duty roster:
+B163|This message set was not found in the system
+B164|This trip was not found in MileLog (TripID:
+B165|This trip is no longer in MileLog (it may have been deleted earlier)
+B166|No recipients matching the role found (
+B167|This user was not found in the LineUsers sheet
+B168|Vehicle not found:
+B169|No vehicle with this plate was found in the system
+B170|The item to delete was not found
+B171|The item to edit was not found
+B172|This item was not found in the history
+B173|This item was not found in the history (it may have been deleted because it was too old)
+B174|This item was not found in the system
+B175|This item was not found in the system (it may have been deleted already)
+B176|File not found
+B177|No RepairID
+B178|No payload data
+B179|No schedule data to save
+B180|No data to edit
+B181|No photo data
+B182|No file data
+B183|No destination name
+B184|No recipients (no one has been given an admin/deputy/driver role in the LineUsers sheet yet)
+B185|No photos
+B186|No vehicle plate specified
+B187|Cannot
+B188|Unable to verify the password right now
+B189|Future dates cannot be selected
+B190|Changing the status of multiple vehicles at once from the dashboard is not allowed
+B191|You are not permitted to access this file

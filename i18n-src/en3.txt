@@ -1,0 +1,419 @@
+520|Missions other than destinations
+521|Otherwise that part will be missing from the actual message
+522|Has header row
+523|Some vehicles have not passed today's inspection —
+524|Not inspected yet
+525|No coordinates yet
+526|Tires
+527|Tires (tread 1.6 mm, no older than 2 years)
+528|Vehicles
+529|Confirm save
+530|Confirm delete
+531|Confirm status change
+532|Collapse all
+533|Which form should an EMS vehicle use?
+534|EMS and Refer vehicles must use the form
+535|Refer / EMS vehicle
+536|EMS emergency vehicles · Ministry of Public Health standard
+537|Vehicles inspected today
+538|Vehicle you used
+539|Vehicles most often sent to garages (all data)
+540|Vehicles in use
+541|Most-used vehicles
+542|Total
+543|Merge with destinations that already have pins
+544|Total from MileLog for the selected period
+545|Merge into a destination, e.g. Chiang Mai Provincial Health Office
+546|Merge into a mission label, e.g. patient transport
+547|Merge into the same destination
+548|Include summary row at the end of the file
+549|Password...
+550|Incorrect password, please try again
+551|Access code...
+552|Incorrect code, please try again
+553|Mobile friendly
+554|Awaiting repair
+555|Pending inspection
+556|Awaiting pin
+557|Overall satisfaction level
+558|The system is connecting, which may take a moment. Please do not fill in anything until the vehicle data appears.
+559|System operating normally
+560|Vehicle Management System, Quality and Standards Development Group
+561|A vehicle management system replacing paper records, letting drivers and executives see vehicle status, odometer, fueling and workload in real time through a mobile browser with no extra app to install
+562|System normal
+563|Daily systems
+564|This survey will be visible to
+565|System for executives
+566|Specialized systems
+567|Vehicle repair reporting system
+568|Vehicle repair reporting system — Sansai Hospital
+569|Enter service center / garage name...
+570|Describe any urgent problem or add remarks...
+571|Give details, e.g. the step with the problem or suggestions to improve the system...
+572|Describe the cause of the abnormality and how it was fixed...
+573|Give the reason for the status change, e.g. repair finished / sent for repair due to abnormal brakes / inspection completed...
+574|Dist. (km)
+575|Distance (km)
+576|Distance = latest odometer (MileLog) − morning inspection odometer (CheckLog)
+577|Distance (km)
+578|Total distance ÷ total fuel added — higher means more economical
+579|Total distance this vehicle actually drove in the same period (all trips, not only trips with refueling)
+580|Departure vs arrival at hospital, total missing distance (km)
+581|Duration
+582|Patient transport
+583|Item / medical supply transport
+584|Government official transport
+585|Picked up
+586|Price paid on return (THB)
+587|Repair items
+588|Inspection entries with an abnormal odometer (suspected typo) — not counted in missing km, but the value in the CheckLog sheet should be corrected
+589|Checklist
+590|All trip records
+591|Trips whose destination is a fuel station and have returned but have no liters/price data — back-fill here
+592|Missing items (need refill)
+593|Items to follow up
+594|Equipment list
+595|Near-expiry / expired items
+596|Entries in MileLog
+597|Not-ready / defective / missing items from each vehicle's latest inspection
+598|Per vehicle
+599|Report as of
+600|Vehicle Inspection Report
+601|Weekly report · satisfaction section
+602|Monthly report (PDF)
+603|Reports and overview dashboard
+604|The usage/fuel report sent every Friday has a satisfaction summary for the last 7 days appended (number of entries, scores, content and suggestions) ·
+605|Per driver
+606|Details
+607|Inspection details
+608|Trip details
+609|Additional details
+610|Per trip
+611|Refresh now
+612|Vehicle condition photo
+613|Photo of the symptom / defect
+614|Return fuel receipt photo
+615|Departure fuel receipt photo
+616|Photos
+617|Can't attach photos — what should I do?
+618|Photo of vehicle before departure
+619|Photo of vehicle on return
+620|Sign in before editing data
+621|Vehicle route sequence
+622|Survey page link
+623|Liters / THB
+624|Liters added on return
+625|Latest 100
+626|Latest 200
+627|Latest 50
+628|Latest 500
+629|Failed
+630|Clear
+631|Day
+632|Day / month / year
+633|Day/Month/Year
+634|Date · EMS vehicle · Equipment · Status · Person responsible
+635|Date / time
+636|Repair completion date
+637|Inspection date
+638|Inspection date · Plate · Fuel level · Water · Tires · Result · Inspector
+639|Pickup appointment date
+640|Appointment date
+641|Repair start date
+642|Fueling date
+643|Repair report date
+644|Return date and time
+645|Departure date and time
+646|Days without inspection (from CheckLog)
+647|End date
+648|Expiry date
+649|Start date
+650|My shift day to be covered by a colleague
+651|The colleague's shift day I will take over
+652|Travel analysis · GISTDA Map
+653|Per-vehicle fuel consumption analysis (Excel only · separate sheet added)
+654|Service center
+655|Current situation · vehicles on the road
+656|Usage status
+657|Status of each vehicle
+658|Status of each vehicle · latest update
+659|System status
+660|Latest status per vehicle
+661|Overview
+662|Overall condition
+663|Fuel summary per vehicle
+664|Fuel cost summary
+665|Distance usage summary
+666|System condition summary
+667|Create per-vehicle satisfaction survey QR
+668|Create per-vehicle satisfaction survey QR — SAND
+669|Switch camera
+670|Two-way shift swap
+671|Usage enquiries
+672|Share of all item statuses
+673|Cause / fix
+674|For the head of emergency nursing
+675|Success
+676|Scan to open the survey page
+677|After scanning, passengers see that vehicle's status and can pick the trip they want to rate right away without choosing a vehicle. Keep this set for reprinting or replacing damaged labels.
+678|Scan to see that vehicle's status and choose the trip to rate
+679|Submit survey
+680|Send real messages built from the latest data of every set to admins only; use it to preview how messages look on a phone
+681|Submit data
+682|Submit edit request
+683|Submit shift swap request
+684|Send for real again
+685|Resend the same message
+686|Patient referral
+687|Send test
+688|Send test to admins
+689|Submit inspection results — automatic notification
+690|This page was opened from a local file. The QR will point to a local file and cannot be scanned from a phone. Please open this page from the live website (GitHub Pages) or type the live web address in the field above.
+691|This page is used to correct wrongly entered MileLog data. Every edit is logged so it can always be audited later
+692|The home page refreshes vehicle status automatically every 2 minutes, or refresh the page to see the latest data immediately. The executive dashboard shows data in real time
+693|Remarks / edits
+694|Remarks / summary of key problems
+695|If you know the information, please fill it in to help improve the service
+696|If you notice suspicious behavior or need evidence, you can attach a photo or video here
+697|Do not remove the curly braces or the names inside them
+698|Describe the symptoms, e.g. abnormal noise at the front left, engine oil leak, brakes not biting...
+699|Approval writes to the real duty roster immediately and generates the memo document automatically
+700|Under repair
+701|On duty
+702|Departure
+703|Online
+704|Readiness rate by category (lowest first)
+705|Average pass rate (by filtered period)
+706|Fuel consumption rate
+707|Rank
+708|Top destinations
+709|Auto-refresh
+710|Auto-refresh every 60 seconds
+711|Upload successful:
+712|Symptom / abnormality
+713|Symptom / repair items
+714|Based on each vehicle's most recent inspection (independent of the date filter above)
+715|Others
+716|Others (specify in the advice field)
+717|Equipment
+718|Garage
+719|Reads the latest actual values from the duty roster (after every approved swap/give-away is completed), in the same column layout as the original roster sheet, with the number of shifts payable per person in the rightmost column —
+720|Based on the date range and filters above
+722|
+723|Stored on Google Drive
+724|Kept confidential
+725|Sign in to the driver shift swap system
+726|Emergency medical technician
+727|Rich Menu live replies only
+728|Problem items only
+729|Only those not yet fueled
+730|Executives only · data from Google Sheets
+731|Executives only
+732|Authorized users only · password required
+733|Problem items only
+734|Average / trip
+735|Connecting to the system...
+736|e.g. 1000
+737|e.g. 1200
+738|e.g. 125580
+739|e.g. 1800
+740|e.g. 24.08
+741|e.g. KK 1234 CM
+742|e.g. drives well, polite, punctual, or advice for improvement...
+743|e.g. driver forgot to log departure and only has a fuel receipt, vehicle used outside the system then logged retroactively, etc.
+744|e.g. driver forgot to log the end odometer, typed the odometer wrong, etc.
+745|e.g. personal errand / family commitment, etc.
+746|e.g. 4-door pickup truck
+747|e.g. duplicate entry, logged to the wrong vehicle, etc.
+748|e.g. in front of the outpatient building
+749|Morning (07:00-15:00)
+750|Month:
+751|Next month
+752|Month to swap
+753|Refueled on this departure
+754|Last refueled
+755|Trips
+756|Trips with refueling
+757|Compares the previous trip's "return odometer" with the next trip's "start odometer" for the same vehicle — if the numbers don't connect, some distance went unrecorded. Please help us watch for this and log the odometer every day.
+758|Change status to
+759|Turn the switches on/off to control who receives automatic reports via LINE (does not affect roles set in the LineUsers sheet)
+760|Open the system user manual (PDF)
+761|Open all work schedules →
+762|Open the create/print new QR page
+763|Open this tab to load history
+764|Enable this mode to drag pins to move them or delete wrongly placed pins
+765|Open in Drive
+766|Because the morning shift is within normal office hours
+767|Add
+768|Add new job
+769|Add vehicle (if not in the list)
+770|Add repair item
+771|When the primary account's token or message quota runs out, switch to the backup account immediately without editing code (LINE_CHANNEL_ACCESS_TOKEN_BACKUP must first be set in Script Properties)
+772|When a vehicle repair is reported, it will be listed here
+773|Start new inspection
+774|Today's starting odometer
+775|Start recording
+776|Start the day with a vehicle inspection
+777|Extremely urgent
+778|Odometer on the refueling date (if known)
+779|Odometer before departure
+780|Abnormal inspection odometer
+781|Vehicle odometer
+782|Odometer on return
+783|Select mission text that drivers typed inconsistently, then merge it into the correct mission label ·
+784|Select your name
+785|Select raw names that drivers typed inconsistently, then merge them into the correct destination ·
+786|Choose an already-pinned destination that is the same place:
+787|You may select back-dated up to 30 days · the system looks for this vehicle's trip matching the date and time given
+788|Choose vehicle manually
+789|Choose date manually
+790|Choose how to pin "
+791|Select the month; the system pulls only "approved" requests for that month into the form, then downloads an Excel file (.xlsx) ready to submit
+792|Quick select:
+793|My shifts
+794|Today's shift
+795|Time (24 hours)
+796|Inspection time (system 00:00-24:00)
+797|Automatic message time
+798|Automatic time
+799|Done
+800|Reason / details
+801|Reason / origin of this entry
+802|Reason for the swap request
+803|Reason for deletion
+804|Reason for editing
+805|Same as what the system sends automatically (LINE only, no duplicate email · independent of the auto-time switch) — every send uses LINE quota according to the number of recipients and is logged in the "Sending history" tab with the token used
+806|Remaining
+807|Edit the wording/emoji of each segment freely, then press "Save"; it takes effect immediately without editing code — the parts that are
+808|Edit the time and press "Save"; the system will set up the trigger immediately, no need to open the Apps Script Editor
+809|Edit message
+810|Edit trip data
+811|Edit odometer data
+812|Edit odometer data — Sansai Hospital
+813|Edit LINE message set
+814|Edit vehicle status
+815|Edit in the field below
+816|Report an error
+817|Report vehicle repair
+818|Send repair to
+819|Shareable
+820|EMS Check Dashboard — Sansai Hospital
+821|Tap to edit
+822|Battery
+823|Vehicle battery (replace every 2 years)
+824|Vehicle route map · SAND
+825|Grouped by destination · shows one trip at a time (latest first) — used to verify the suitability of each mission/trip
+826|separate, with 50+ checklist items per Ministry of Public Health standards; the general form cannot be used instead
+827|Swap with a colleague
+828|Swap shift
+829|then send to
+830|Stopped to refuel before entering the hospital this time
+831|Show density heatmap
+832|Show QR Code
+833|Color by:
+834|Shows only vehicles under repair / awaiting return — tap a card to open the acceptance form
+835|Satisfaction data source used for testing
+836|Admin
+837|Admin: show everyone's requests
+838|An admin who enters the correct code can edit real data immediately and approve/reject drivers' requests
+839|Sansai Hospital · Fleet Mile Recording
+840|Sansai Hospital · MileLog Correction Tool
+841|Sansai Hospital · Ministry of Public Health standard, 54 items in 12 categories
+842|Sansai Hospital · Daily ambulance readiness inspection report for the head of emergency nursing
+843|Sansai Hospital · Destination frequency analysis (OpenStreetMap)
+844|Pin edit mode
+845|Failed to load vehicle data
+846|Failed to load data
+847|Reload vehicle list from the system
+848|Reload
+849|Near expiry (≤30 days)
+850|Use existing data
+851|Use when "there is no trip recorded at all" in the system (e.g. forgot to log departure/return for the whole trip, only a fuel receipt). The system creates a new entry without affecting the current distance/vehicle status — if the trip already exists in the table below, click "Edit" on that row instead, which is more accurate
+852|Use when this destination is really the same place as an already pinned one, just typed or logged differently · no need to pin again
+853|Use when this trip has no photo yet, or the photo was forgotten at departure/return — choose the photo type and attach it; the photo is saved immediately without pressing "Save" above
+854|New, from the latest data now
+855|All day
+856|One-way only, no pick-up on return
+857|Yes
+858|Only — must wait for admin approval before real data changes
+859|Go inspect the vehicle
+860|Last visited
+861|Miles
+862|Inspection odometer (morning)
+863|Latest odometer
+864|Not inspected
+865|Leave blank if unknown
+866|Fail
+867|No abnormality found
+868|This trip has no record at all
+869|No recipients
+870|No pending repair items
+871|Excluding Rich Menu live replies
+872|Cannot load QR
+873|Cannot find the trip you want in the list below, or
+874|No, delete it
+875|Did not actually refuel on this trip (recorded as "no refuel")
+876|Your ID
+877|— Please select —
+878|— Please select a score —
+879|— Loading names —
+880|— Loading names... —
+881|— Loading month list… —
+882|— Loading… —
+883|— Select position —
+884|— Select employee —
+885|— Select a vehicle that is out —
+886|— Select colleague —
+887|— Hide —
+888|‹ Previous
+889|→ Go to the daily vehicle inspection page
+890|↗ Open in Drive
+891|↺ Clear all statuses
+892|⊘ Missing items (need refill)
+893|⏱ Duration per trip
+894|⏳ Requests awaiting review
+895|⚠️ Check missing mileage
+896|⚠️ Missing / abnormal mileage entries
+897|⚠️ End odometer must not be less than start odometer
+898|✅ NEW: The previous trip's end odometer does not match the next trip's start odometer for the same vehicle — meaning distance was actually driven but no trip was recorded. This is the most accurate "truly missing distance".
+899|✅ Pass all remaining items
+900|➕ Add back-dated fuel entry (no original trip)
+901|⬆️ Refueled at departure
+902|⬇️ Complete duty roster Excel (Final)
+903|⬇️ Refueled on return (columns "liters added on return" / "price paid on return" — the history page combines it with departure fuel into a single total)
+904|🌅 Give morning only
+905|🌇 Give afternoon only
+906|🎁 Give the full shift
+907|🎁 Give shift away
+908|🎬 Choose video
+909|👀 Preview shift swap form —
+910|👁 Hide passed items
+911|👆 Press this button
+912|💡 If you also have a fuel receipt photo, attach it from the "Departure / return fuel receipt photo" tab below
+913|💰 Complete duty roster (Final)
+914|📁 Choose file
+915|📄 Shift swap form (submit to Finance)
+916|📅 Next month
+917|📅 This month
+918|📋 Edit requests awaiting approval
+919|📜 Shift swap history
+920|📱 Scan the QR code with your smartphone camera
+921|📷 Camera
+922|📷 Choose photo
+923|📷 Attach back-dated photo
+924|📸 Please always attach the fuel receipt photo
+925|📸 Take live photo
+926|🔄 Submit shift swap request
+927|🔄 Swap
+928|🔄 Swap shift
+929|🔍 Search: plate / driver / destination...
+930|🔑 Admin
+931|🔒 Confidential
+932|🔴 Record live video
+933|🖨️ Confirm, create PDF
+934|🗑️ Delete this trip
+935|🛠️ Edit/delete odometer data
+936|🛢️ Fuel data (fill in to log a back-dated receipt, if none yet)
+937|🛢️ Trips without a fuel receipt logged yet
+938|🛢️ Add back-dated refueling entry
+939|🧑‍✈️ Driver

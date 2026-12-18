@@ -1,0 +1,252 @@
+261|Thank you for your feedback
+262|Request shift swap
+263|Workflow
+264|Daily workflow:
+265|Step 1 · Before departure
+266|Step 2 · Log the trip
+267|The vehicle inspection data has been saved
+268|Inspection data
+269|Repair information
+270|Departure information
+271|Your information has been saved
+272|Live data (last 7 days)
+273|Data is saved to Google Sheets and photos are sent to Google Drive
+274|Data is saved to Google Sheets and notifications are sent to those concerned
+275|Your data is kept confidential and visible to executives only
+276|Data from MileLog (departure logs)
+277|Data from MileLog (departure logs) · used to compare cost-effectiveness / spot under-used vehicles month by month, ready for year-on-year presentation
+278|Sample data (no real respondents yet)
+279|Basic information
+280|Vehicle and driver information
+281|Confidential
+282|Additional information, e.g. receipt needed / equipment taken along...
+283|How often is data in the system updated?
+284|Suggestions
+285|Suggestions / advice for the driver
+286|Click "Edit" to edit trip data · or "Fuel" to add a back-dated receipt only
+287|Click on the map to pin the location of "…"
+288|LINE system control
+289|Inspection progress
+290|Inspection frequency per plate
+291|Usage frequency & mileage (monthly)
+292|Visit frequency
+293|Urgency
+294|vehicles · inspected
+295|vehicles · today
+296|vehicles · on duty
+297|Vehicles with records
+298|Vehicles refueled
+299|Calculated automatically from start/end odometer
+300|Advice for the driver
+301|User manual
+302|Default: back-dated refueling (no trip was recorded)
+303|Search (name / destination / comment)
+304|Search: plate / driver name / destination...
+305|Search mission text
+306|Search destination name...
+307|Search raw name, e.g. staff pick-up
+308|Search equipment name...
+309|Search plate / vehicle type...
+310|Search for a real place or click on the map to set new coordinates · use when this destination has never been pinned anywhere
+311|Search a real place to pin, e.g. Krungthai Bank Sansai, PTT station...
+312|Search department...
+314|Maintenance · Report a problem
+315|Simplest, no Excel needed
+317|From each vehicle's latest inspection — nearest expiry first
+318|Inspections per day
+319|Count
+320|Garage visits
+321|Number of items
+322|Amount (THB)
+323|Number of trips
+324|Purpose of vehicle use
+325|Purpose of this vehicle use
+326|Destination
+327|All destinations
+328|I have informed and agreed with my colleague about swapping shifts
+329|EMS emergency
+330|Hours
+331|Full name
+332|Inspector's full name
+333|Vehicle collector's full name
+334|Reporter's full name
+335|Driver name
+336|Driver name (if known)
+337|Per-vehicle satisfaction survey QR set
+338|This set is generated from the 10-vehicle list. If vehicles are added or plates change, use the "Create/print new QR page", which pulls vehicles directly from the Vehicles sheet · laser print and laminate for durability
+339|Afternoon
+340|Date range
+341|Morning
+342|Help & FAQ
+343|Help / report a problem
+344|Hide route
+345|Repair complete — awaiting pickup
+346|Self-repair
+347|Download Excel
+348|Download SAND system data · Sansai Hospital
+349|Download full set (PDF · A4 print-ready)
+350|Night (23:00-07:00)
+351|View feedback and satisfaction results
+352|View daily data:
+353|See the most frequent vehicle destinations on a real map; analyse the frequency and travel patterns of all vehicles
+354|Preview
+355|Preview message
+356|See the monthly duty roster, driver contacts, and today's duty · share with every ward
+357|Overview of vehicle status, abnormality checks and fuel analysis, with real-time reports via the page
+358|See the whole system
+359|View list →
+360|See every vehicle's status, analyse anomalies and check fuel usage, shown in real time across all systems
+361|See inspection summaries, per-vehicle readiness rate, near-expiry items, and reports for the head of emergency nursing
+362|Urgent
+363|Very urgent
+364|Inspect before 10:00 · tap to open the inspection page
+365|Inspect today
+366|Inspection
+367|Inspect the vehicle every morning before departure
+369|Inspect 50+ equipment items in 12 standard categories, take evidence photos, automatic LINE/Email alerts
+370|EMS Equipment Inspection — Sansai Hospital
+371|EMS vehicle equipment inspection
+372|Example link for the first vehicle:
+375|From date
+376|Work schedule
+377|Today's work schedule
+378|Vehicle duty roster
+379|Vehicle duty roster, Sansai Hospital
+380|Position
+381|Track status
+382|Track every vehicle's status, check fuel usage and analyse data in real time
+383|Track vehicle odometer
+384|The vehicle must be inspected and recorded via the page
+385|What must I do before logging the odometer?
+386|Watchlist right now
+387|Next ›
+388|To date
+389|Take photo
+390|Take / choose photo
+391|Photo of vehicle before departure (optional)
+392|Photo of vehicle on return (optional)
+393|Photo of the symptom
+394|Photo of the equipment
+395|Test / resend
+396|Test / resend LINE message
+397|Send test
+398|Send all types to admins as a test
+399|Trips analysed
+400|Trips where departure odometer ≠ latest inspection odometer
+401|Suspicious trips
+402|Plate / name / remarks...
+403|Plate / type
+404|Plate / vehicle type
+406|Plates not yet inspected:
+407|Continue where you left off
+408|Team
+409|The development team welcomes feedback to improve usability
+410|Address of satisfaction.html (verify it matches the live website before printing)
+411|All vehicles
+412|All accounts
+413|All types
+414|Which period did you rate?
+415|You can close this window
+416|hrs
+418|Counted from each vehicle's latest inspection
+419|Counts only afternoon/night shifts, not the morning shift (Shift M)
+420|min
+421|Mr. Kitti Thongdee (Nui)
+422|Mr. Thanakorn Srisuk (Bom)
+423|Mr. Prasert Mankhong (Chai)
+424|Mr. Wichai Kaewmanee (Got)
+425|Mr. Weera Panyadee (Boat)
+426|Mr. Somchai Jaidee (Doh)
+427|Mr. Somsak Raksa (Bas)
+428|Mr. Surasak Khamkaew (Kao)
+429|Mr. Anucha Bunma (Aum)
+430|Mr. Ekkachai Phromma (Bank)
+431|Import coordinates from file (saves manual pinning time)
+432|Import and pin
+433|Engine oil
+434|Engine oil (replace every 5,000 km)
+435|Fuel
+436|LINE account
+437|Primary / backup LINE account
+438|Backup account
+439|Primary account
+440|Save inspection
+441|Save settings
+442|Log trip
+443|Vehicle usage log / odometer
+444|Vehicle Usage Log — Sansai Hospital
+445|Record before going on duty
+446|Save data
+447|Data saved successfully
+448|Maintenance log
+449|Logged every time the system calls the LINE API — see which account (primary/backup) was used and
+450|Record problems and fixes (if any)
+451|Record photo / video
+452|Latest 30 entries
+453|Log odometer / vehicle usage
+454|Log the odometer before departure and after return, specify the destination, analyse fuel consistency, and prevent fraud
+455|Log the destination odometer → the system calculates distance and analyses fuel consistency → status changes to
+456|Log the start odometer and destination → vehicle status changes to
+457|Submit repair request
+458|Submit a repair request: describe the symptom and repair items, send to a service center / garage, track status, and accept completed work
+459|Return receipt
+460|Departure receipt
+461|Afternoon (15:00-23:00)
+462|Normally the "Send test" button sends to every registered admin automatically, so nothing needs to be set here — use this field only as a fallback, e.g. when no one has an admin role in the system yet
+463|Off-site duty
+464|Daily
+465|Meeting / training
+466|History
+467|Inspection history (per inspection)
+468|Sending history
+469|LINE sending history
+470|Coordination · duty notices
+471|Place type
+472|Satisfaction Survey — Sansai Hospital
+473|Vehicle Usage Satisfaction Survey — Sansai Hospital
+474|Quantity (liters)
+475|Fuel quantity
+476|Destination / driver
+477|Latest destination
+478|Unique destinations
+479|Pin a new location on the map
+480|Pin this destination
+481|Pinned
+482|Close and fix first
+483|Close window
+484|Year (CE)
+485|Survey results & feedback
+486|Survey results are reported to executives only
+487|These survey results are visible only to executives and are never made public
+488|Satisfaction results · per driver / per trip / per vehicle
+489|Abnormal
+490|System administrator
+491|System administrator · LINE Control
+492|Inspector
+493|Executive
+494|Executive dashboard inspection
+495|Message recipients
+496|Actual recipients by role
+497|Person responsible for this vehicle
+498|Vehicle collector
+499|Automatic report recipients
+500|Repair reporter
+501|Repair reporter / vehicle collector
+502|Pass
+503|Drivers who select their name will
+504|Drivers record the vehicle inspection before going on duty with evidence photos; data is stored in Google Drive
+505|Drivers record via the page
+506|Drivers must record
+507|Employee 1 (giving the shift)
+508|Abnormality found
+509|Problem found
+510|Registered nurse
+511|Ready to attach photo evidence · this data becomes the start-of-day odometer baseline for vehicle usage logs
+512|Ready to show on the map
+513|Available (returned)
+514|Type to search for already-pinned destinations...
+515|Print all / save as PDF
+516|Type or choose destination / mission...
+517|Print selected vehicles only
+518|Type to search
+519|Statistical overview

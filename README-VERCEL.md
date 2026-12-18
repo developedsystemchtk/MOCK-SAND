@@ -12,6 +12,12 @@
 - ทริปที่กำลังเดินทางวันนี้ 2 คัน, มีทริปที่ถูก "ปิดอัตโนมัติ" และไมล์หาย เหมือนของจริง
 - รหัสสำหรับสาธิต: รหัสแดชบอร์ด/EMS = `sansai2569` · รหัสแอดมิน (แก้ไมล์/ตารางเวร) = `sansai2569`
 
+## English version (for international presentation)
+- Open `/en` (or add `?lang=en`) to switch the whole system to English; `/th` returns to Thai. A **TH | EN** toggle is shown on every page and the choice is remembered.
+- Implementation: a display-layer translator (`js/i18n.js`, generated from `i18n/`) that translates UI text, placeholders, tooltips, alerts, chart labels and data values (statuses, destinations, shift codes, names) at render time. Dates switch from Buddhist Era to CE, Thai plates are transliterated (e.g. `ฮก.1186 ชม.` → `HK 1186 CM`).
+- Stored data and API values remain Thai, so business logic is unchanged. Untranslated free text falls back to a glossary.
+- Not translated: the monthly PDF/HTML report windows and map tiles (provider language).
+
 ## Deploy
 1. push ขึ้น GitHub (`developedsystemchtk/MOCK-SAND`) → Vercel Import (Framework: Other)
 2. Environment Variables:
