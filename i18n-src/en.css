@@ -1,0 +1,57 @@
+/* English layout safeguards (mobile) — English strings are longer than Thai and often uppercase */
+html[lang=en] body{overflow-x:hidden}
+html[lang=en] img,html[lang=en] svg,html[lang=en] canvas{max-width:100%}
+@media (max-width:640px){
+ html[lang=en] .site-header,html[lang=en] .header-inner{height:auto;min-height:56px}
+ html[lang=en] .header-inner{flex-wrap:nowrap;gap:8px}
+ html[lang=en] .header-titles{min-width:0;flex:1 1 0}
+ html[lang=en] .header-titles .main-title{font-size:12px;max-width:100%;white-space:normal;line-height:1.2}
+ html[lang=en] .header-titles .sub-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:10.5px;line-height:1.2;max-width:100%}
+ html[lang=en] .header-right{flex-wrap:nowrap;gap:6px;flex:0 0 auto}
+ html[lang=en] .header-chip{display:none}
+ html[lang=en] .stat-card{min-width:0}
+ html[lang=en] .stat-card .stat-label{letter-spacing:.2px;line-height:1.2;font-size:10px;padding-right:38px;white-space:normal;overflow-wrap:anywhere}
+ html[lang=en] .stat-card .stat-sub{overflow-wrap:anywhere;line-height:1.25}
+ html[lang=en] .nav-card,html[lang=en] .card-content,html[lang=en] .card-text{min-width:0;max-width:100%}
+ html[lang=en] .card-step{white-space:normal;letter-spacing:.2px;overflow-wrap:anywhere}
+ html[lang=en] .card-title,html[lang=en] .card-desc{overflow-wrap:anywhere}
+ html[lang=en] .section-head{flex-wrap:wrap;gap:4px}
+ html[lang=en] .section-head .sh-label{white-space:normal;letter-spacing:.6px;overflow-wrap:anywhere}
+ html[lang=en] .section-head .sh-en{white-space:normal}
+ html[lang=en] .vehicle-mini{min-width:0}
+ html[lang=en] .vehicle-mini .vm-plate{padding-right:52px;overflow-wrap:anywhere}
+ html[lang=en] .vehicle-mini .vm-sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3;overflow-wrap:anywhere}
+ html[lang=en] .vehicle-mini .vm-status{white-space:normal;letter-spacing:0;line-height:1.25}
+ html[lang=en] .vm-trips{font-size:10px;padding:3px 6px}
+ html[lang=en] .band-eyebrow{letter-spacing:1.2px}
+ html[lang=en] .band-stat-label{letter-spacing:.6px}
+ html[lang=en] .band-pill,html[lang=en] .tag{letter-spacing:0;white-space:normal}
+ html[lang=en] .tj-link{white-space:normal}
+ html[lang=en] .footer-org-name,html[lang=en] .footer-org-sub,html[lang=en] .footer-copy{white-space:normal}
+ html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{overflow-wrap:anywhere}
+ html[lang=en] .modal,html[lang=en] .modal-box{max-width:96vw}
+}
+@media (max-width:640px){
+ html[lang=en] .check-table,html[lang=en] .equip-table{table-layout:fixed;width:100%}
+ html[lang=en] .check-table thead th,html[lang=en] .equip-table thead th{white-space:normal;font-size:10px;padding:8px 3px;line-height:1.15;letter-spacing:0}
+ html[lang=en] .check-table thead th:first-child,html[lang=en] .equip-table thead th:first-child{width:34%}
+ html[lang=en] .check-table tbody td,html[lang=en] .equip-table tbody td{padding:7px 3px;font-size:11.5px;overflow-wrap:anywhere}
+ html[lang=en] .check-table .radio-opt .pill,html[lang=en] .equip-table .radio-opt .pill{padding:4px 5px;font-size:10px;border-radius:12px;display:inline-block;text-align:center;line-height:1.15;max-width:100%;white-space:normal}
+ html[lang=en] .radio-group{gap:4px;flex-wrap:wrap}
+ html[lang=en] .item-row{flex-direction:column}
+ html[lang=en] .item-controls{min-width:0!important;width:100%;box-sizing:border-box;align-items:stretch;padding:0 12px 12px}
+ html[lang=en] .status-pills{justify-content:flex-start}
+ html[lang=en] .item-note{box-sizing:border-box}
+ html[lang=en] .tab-bar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ html[lang=en] .tab-bar-inner .tab-btn{padding:12px 10px;font-size:12.5px}
+ html[lang=en] .site-header .header-inner{height:auto;min-height:56px;padding-top:6px;padding-bottom:6px}
+ html[lang=en] .kpi-value{font-size:1.45rem;overflow-wrap:anywhere}
+ html[lang=en] .kpi-label,html[lang=en] .kpi-sub{overflow-wrap:anywhere;letter-spacing:.2px}
+ html[lang=en] .btn,html[lang=en] button{overflow-wrap:anywhere}
+}
+@media (max-width:640px){
+ html[lang=en] .site-header{flex-wrap:wrap;row-gap:6px}
+ html[lang=en] .site-header .header-left{min-width:0;flex:1 1 170px}
+ html[lang=en] .site-header .header-title{white-space:normal;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+ html[lang=en] .qr-btn,html[lang=en] .header-badge{white-space:nowrap;letter-spacing:.2px;font-size:10.5px}
+}

@@ -1,0 +1,215 @@
+0|No data in the filtered range
+1|5 vehicles remaining not yet inspected today
+2|Never inspected
+3|No items expiring within 30 days 🎉
+4|0 inspections for the current filter (latest first)
+5|No data for the selected filter
+6|Repair items, e.g. replace brake pads...
+7|Repair report: RPR-20261215-001
+8|Symptom
+9|Report date
+10|Receive / update
+11|17/12/2026 → in for repair: 18/12/2026
+12|Brake system
+13|Radiator water
+14|Engine oil level
+15|Headlights
+16|Wipers
+17|Interior cleanliness
+18|Stretcher and stretcher-lock system
+19|Click to see the days with no inspection
+20|No refuel
+21|View details
+22|Departing...
+23|In use...
+24|Updated: 20/12/2026 09:06:10 (2 items)
+25|Out 08:15 · Back 10:05
+26|4.3 km/L
+27|Last 12/20 · Mankhong
+28|Last 12/19 · Khamkaew
+29|Last 12/18 · Bunma
+30|Last 12/17 · Chanpeng
+31|Last 12/16 · Thongdee
+32|Last 12/15 · Srisuk
+33|Refueled 6 vehicles · 144.6 L
+34|Total 6,000 THB · Average 5.2 km/L
+35|Low usage
+36|No vehicle with a garage/repair destination found in all data
+37|Tap for details
+38|🚗 Start odometer (departing)
+39|Inspected by Mr. Thanakorn Srisuk
+40|Inspected by Mr. Surasak Khamkaew
+41|Updated 20/12/2026 at 09.06
+42|Create report & save to Google Drive
+43|Open an interactive report with tabs, search, sortable tables and charts — not saved to Drive
+44|View HTML report (interactive)
+45|Files are stored in the "SAND Monthly Reports" folder on the system owner's Google Drive · open/download from there
+46|No saved reports yet — choose a month and press "Create report"
+47|Number of ratings
+48|Average score (out of 5)
+49|Satisfied – very satisfied (4–5 stars)
+50|Low score (1–2 stars)
+51|Linkable to a trip
+52|Satisfied 4–5 stars
+53|Low 1–2 stars
+54|Few samples
+55|Click a row to see the score distribution and comments · averages from fewer than 5 samples are not yet reliable
+56|Side mirrors left-right-rear
+57|Radiator water (not below the level in the coolant reservoir)
+58|Tires (tire pressure)
+59|Headlights left-right
+60|Exterior cleanliness
+61|Interior cleanliness
+62|CHNG 2379 CM — Refer ambulance inspected · 07:30:00 by Mr. Thanakorn Srisuk
+63|KHT 5361 CM — Refer ambulance inspected · 07:31:00 by Mr. Surasak Khamkaew
+64|Blood delivery
+65|Cheque delivery
+66|Pick-up / drop-off for a lecturer
+67|Document delivery (elsewhere, please specify)
+68|Maharaj Nakorn Chiang Mai Hospital
+69|Khon Tan Hospital
+70|Ruam Phaet Hospital
+71|Mae Ai Hospital
+72|🏥 Sansai Hospital missions (routine work)
+73|Within Sansai area (specify in remarks)
+74|In the city (specify in remarks)
+75|Mae Taeng Transport Office (tax renewal)
+76|🚑 EMS — frequent incident locations
+77|EMS Khon Tan Bridge
+78|EMS in front of the old-building 7-Eleven
+79|EMS in front of the Pa Bong 7-Eleven
+80|EMS (specify the incident location in remarks)
+81|Lab delivery, Mueang district
+82|Forensic service, Sansai district
+83|Forensic service, Pa Phai
+84|Forensic service, Mae Jo
+85|Forensic service, Ruamchok
+86|Forensic service, Ban Phra Bat Tin Nok, Moo 10
+87|Bank, Mae Jo Police Station
+88|Cheque payment, Vehicle Act insurance
+89|Cheque payment, post office / Sansai electricity
+90|🏥 Community hospitals — Chiang Mai
+91|Chiang Dao Community Hospital
+92|Chai Prakan Community Hospital
+93|🏨 General / regional hospitals
+94|🏥 Other / private / out-of-province hospitals
+95|McCormick Hospital
+96|Bangkok Hospital Chiang Mai
+97|Pa Sang Hospital (Lamphun)
+98|Li Hospital (Lamphun)
+99|Chiang Dao District Health Office
+100|Chai Prakan District Health Office
+101|Chiang Mai Rajabhat University
+102|Boromarajonani College of Nursing, Chiang Mai
+103|🏢 Government agencies / municipalities
+104|Chiang Mai Provincial Administrative Organization
+105|80th Anniversary Auditorium, Provincial Administrative Organization
+106|Chiang Mai City Municipality
+107|🏨 Hotels / convention centers
+108|Duang Tawan Hotel, Chiang Mai
+109|Chiang Mai Grandview Hotel
+110|Dusit D2 Hotel, Chiang Mai
+111|Le Méridien Hotel, Chiang Mai
+112|Chiang Mai Orchid Hotel
+113|Holiday Inn Hotel, Chiang Mai
+114|Furama Hotel, Chiang Mai
+115|Cantary Hills Hotel, Chiang Mai
+116|Wat Khon Tan
+117|Lecturer pick-up (specify in remarks)
+118|Royal entourage (specify agency/place in remarks)
+119|Hill-trek outreach unit (specify area in remarks)
+120|Others (specify in remarks)
+121|Old-building children's ward
+122|Postpartum ward (PP)
+123|Mae Rim Hospital
+124|Chai Prakan Hospital
+125|Wiang Haeng Hospital
+126|Samoeng Hospital
+127|Doi Lo Hospital
+128|Omkoi Hospital
+129|Kalyani Vadhana Hospital
+130|Mae Wang Hospital
+131|Latest 30 entries · latest 20/12/2026 · ⚠ 17 entries with odometer gaps over 50 km
+132|Distance (km)
+133|Previous trip end odometer 100,569 → this trip start odometer 100,960
+134|⚠ Missing 391 km
+135|Continues from 100,569
+136|🚗 In use
+137|⛽ 24.1 liters · ฿1,000
+138|Updated — 10 vehicles | 41 history entries
+139|Alert: vehicles not yet inspected
+140|List of vehicles not yet inspected
+141|8 vehicles not yet inspected
+142|Inspect before 10:00 so vehicles are ready for duty
+143|and 4 more vehicles
+144|Go to vehicle inspection
+145|8 vehicles not yet inspected — open list
+146|December 2026 • ext. 207
+147|Vehicle unit internal number
+148|Contact us to request a vehicle, patient referral, or other tasks 24 hours a day
+149|Morning shift, lead
+150|Night shift
+151|Change profile photo
+152|Supervisor / admin can edit daily shifts directly in this table
+153|Swipe left-right to see the whole month
+154|Somchai · Supervisor
+155|Wichai · Deputy supervisor
+156|Prasert · Driver
+157|Thanakorn · Driver
+158|Anucha · Driver
+159|Surasak · Driver
+160|Kitti · Driver
+161|Weera · Driver
+162|Category 1 — Airway equipment
+163|✅ Pass the rest
+164|Adult and child — check valves and flaps
+165|✕ Not ready
+166|Assorted sizes with lubricant
+167|Handle + Blade size 3,4 (with light)
+168|Check battery / motor operation
+169|Size 3, 4, 5 (ALS vehicles)
+170|Category 2 — Oxygen system
+171|Check pressure ≥ 1,200 PSI
+172|Spare oxygen cylinder (D-cylinder)
+173|Ready for use, pressure ≥ 500 PSI
+174|Check operation 0-15 L/min
+175|O₂ mask, Non-Rebreather type
+176|Venturi mask
+177|With connectors for various concentrations
+178|Category 3 — Cardiac equipment
+179|Self-test passed, battery full
+180|Spare electrode pads
+181|Mechanical CPR device (if available)
+182|Category 4 — Intravenous fluid equipment
+183|Complete set ≥ 5
+184|Category 5 — Wound care equipment
+185|Category 6 — Essential medicines (check expiry dates)
+186|Category 7 — Splinting equipment
+187|Check strength, all straps present
+188|All bolts tightened, locked firmly
+189|Use together with the spine board
+190|For ALS vehicles
+191|Category 8 — Emergency delivery kit
+192|Complete sterile set — check expiry dates
+193|Category 9 — Burn care equipment
+194|Category 10 — Measurement equipment
+195|Check readings and battery
+196|Complete: adult + child
+197|Check operation
+198|Category 11 — Personal protective equipment (PPE)
+199|Nitrile gloves (powder-free)
+200|N95 mask
+201|Category 12 — Documents / registration / vehicle equipment
+202|Vehicle registration + driver's license
+203|Two-way radio + spare battery
+204|Signal test passed
+205|Battery full
+206|Check pressure ≥ 10 bar — not past expiry
+207|SAND mascot carrying the progress
+208|⏰ Appointment time approaching
+209|Has jobs
+210|Items with appointments within the next 1 hour
+211|8 vehicles not yet inspected · inspect before 10:00
+212|Last driver · Mr. Prasert M…
+213|Last driver · Mr. Anucha Bunma
+214|Last driver · Mr. Kitti Thongdee

@@ -1,0 +1,108 @@
+ตรวจโดย |Inspected by 
+ขับล่าสุด · |Last driver · 
+พขร. ล่าสุดวันนี้: |Latest driver today: 
+ยังไม่ได้ตรวจสภาพวันนี้|Not inspected yet today
+ยังไม่ได้เติม|Not refueled yet
+ยังไม่มีการเติมน้ำมัน|No refueling yet
+ยังไม่ตรวจวันนี้|Not inspected today
+ยังไม่ออกรถ|No departure yet
+ยังไม่มีการตรวจวันนี้|No inspection yet today
+ยังไม่มีข้อมูลการเติมน้ำมันจาก MileLog|No refueling data from MileLog yet
+ยังไม่มีข้อมูล|No data yet
+ไม่มีข้อมูล|No data
+อัปเดต |Updated 
+เวลา |at 
+ตรวจแล้ว|Inspected
+ออกรถ|Departure
+เฉพาะที่มีปัญหา|Problem items only
+รวมทั้งหมด|Grand total
+ใช้งานปกติ|Normal usage
+ต้องเปลี่ยน|Needs replacement
+แตะเพื่อดูรายละเอียด|Tap for details
+กำลังออกรถ|Departing
+กลับแล้ว|Returned
+เติมแล้ว|Refueled
+O₂ ต่ำ|Low O₂
+2 รายการ · 5 วันล่าสุด|2 items · last 5 days
+เฉลี่ย 117.8 กม./คัน|Average 117.8 km/vehicle
+ยังไม่ได้ตรวจวันนี้|Not inspected today
+— ยังไม่มีการบันทึก|— No record yet
+เลือกเดือน|Select month
+เดือนนี้ — ยังไม่ครบเดือน|this month — incomplete
+กำลังโหลดรายการ…|Loading list…
+⏳ กำลังตรวจสอบ...|⏳ Checking...
+— ไม่มีรถที่กำลังออกปฏิบัติงาน —|— No vehicle currently on duty —
+— เลือกชื่อพขร. —|— Select driver name —
+⭐ รายการจากระบบ|⭐ Items from the system
+✅ เสร็จแล้ว|✅ Done
+(ไม่มีรูป)|(no photo)
+แก้ไขเวร|Edit shift
+🔄 ครั้งก่อน|🔄 Previous inspection
+ใช้งานได้ปกติ|Working normally
+— เลือกชื่อ —|— Select name —
+ยังไม่ได้ตรวจ|Not inspected yet
+ช่วงล่าง|Suspension
+ไฟท้าย/ไฟเบรคด้านซ้าย-ขวา|Tail/brake lights left-right
+ไฟถอยด้านซ้าย/ขวา|Reverse lights left/right
+เสียงแตร|Horn
+เครื่องปรับอากาศ|Air conditioning
+โหมดสาธิต|Demo mode
+กระจกมองข้าง|Side mirrors
+ลมยาง|Tire pressure
+ไฟท้าย/ไฟเบรค|Tail/brake lights
+ไฟถอย|Reverse lights
+ความสะอาดภายนอก|Exterior cleanliness
+ระดับ O₂ (PSI)|O₂ level (PSI)
+แสงไฟฉุกเฉิน (ไฟวับวาบ)|Emergency light (flashing)
+เสียงไซเรน|Siren
+เครื่อง Suction|Suction unit
+จำนวนประเมิน|Number of ratings
+ทดสอบ|Test
+กระเป๋า BVM (Bag-Valve Mask)|BVM bag (Bag-Valve Mask)
+⚠ ชำรุด|⚠ Defective
+⊘ ขาด|⊘ Missing
+ท่อช่วยหายใจ (ET Tube)|Endotracheal tube (ET Tube)
+Suction Unit แบบพกพา|Portable suction unit
+ถังออกซิเจนหลัก|Main oxygen cylinder
+ผู้ใหญ่ + เด็ก|Adult + child
+ผู้ใหญ่ + เด็ก จำนวน ≥ 2 ชิ้น|Adult + child, at least 2 pieces
+สำหรับ Defibrillator/AED|For defibrillator / AED
+CPR Board (กระดาน CPR)|CPR board
+แข็งแรง ไม่แตกหัก|Sturdy, not cracked
+ต่อ 207|Ext. 207
+เวรเช้า มือ 1|Morning shift · person 1
+เวรเช้า มือ 2|Morning shift · person 2
+สมชาย|Somchai
+วิชัย|Wichai
+ประเสริฐ|Prasert
+ธนากร|Thanakorn
+อนุชา|Anucha
+สุรศักดิ์|Surasak
+กิตติ|Kitti
+วีระ|Weera
+เอกชัย|Ekkachai
+พงษ์ศักดิ์|Pongsak
+สมศักดิ์|Somsak
+ณัฐพล|Nattaphon
+ใจดี|Jaidee
+แก้วมณี|Kaewmanee
+มั่นคง|Mankhong
+ศรีสุข|Srisuk
+บุญมา|Bunma
+คำแก้ว|Khamkaew
+ทองดี|Thongdee
+ปัญญาดี|Panyadee
+พรมมา|Phromma
+จันทร์เพ็ง|Chanpeng
+รักษา|Raksa
+วงศ์ษา|Wongsa
+อ|A
+ธ|T
+ส|S
+ว|W
+ก|K
+ป|P
+พ|P
+ณ|N
+เ|E
+ออก 08:15|Out 08:15

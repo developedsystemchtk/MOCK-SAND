@@ -1,0 +1,15 @@
+/* Mobile safeguards for BOTH languages */
+@media (max-width:640px){
+ body{overflow-x:hidden}
+ img,svg,canvas,video{max-width:100%}
+ .item-row{flex-direction:column}
+ .item-controls{min-width:0!important;width:100%;box-sizing:border-box;align-items:stretch!important;padding:0 12px 12px}
+ .status-pills{justify-content:flex-start!important}
+ .item-note{box-sizing:border-box}
+ .tab-bar-inner{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .tab-bar-inner::-webkit-scrollbar{display:none}
+ .tab-bar-inner .tab-btn{flex:0 0 auto!important;white-space:nowrap}
+ .site-header .header-right{flex-wrap:wrap;justify-content:flex-end;min-width:0;row-gap:4px}
+ .site-header .header-inner{height:auto;min-height:56px;padding-top:6px;padding-bottom:6px}
+ .footer-version{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+}

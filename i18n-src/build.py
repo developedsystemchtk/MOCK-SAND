@@ -29,12 +29,32 @@ for k,v in dyn.items():
     put(k,v)
     if '<br>' in k: put(k.split('<br>')[0], v.split('<br>')[0])
 for k,v in json.load(open('/home/claude/i18n/dict_extra.json',encoding='utf8')).items(): put(k,v)
+fix=json.load(open('/home/claude/i18n/dict_fix.json',encoding='utf8'))
+NUM=re.compile(r'\d+(?:[.,:/]\d+)*')
+numpats=[]
+for k,v in fix['full'].items():
+    put(k,v)
+    nk=NUM.findall(k); ne=NUM.findall(v)
+    if nk and len(nk)==len(ne):
+        parts=NUM.split(k); src='^'+r'([\d.,:/]+)'.join(re.escape(p) for p in parts)+'$'
+        it=iter(range(1,len(ne)+1)); en=NUM.sub(lambda m:'$%d'%next(it),v)
+        numpats.append([src,en])
+for k,v in fix['frag'].items(): put(k,v,True)
 for k,v in VOCAB.items(): put(k,v)
+pats.extend(numpats)
+pats.append([r'^(\d+) จาก (\d+) รายการ$','$1 of $2 items'])
+pats.append([r'^พขร\. ','Driver: '])
+pats.append([r'^ตรวจ (\d{1,2}:\d{2}) · ','Inspected $1 · '])
+pats.append([r'^เติม (\d{1,2}:\d{2}) · ','Refueled $1 · '])
+pats.append([r'^ออก (\d{1,2}:\d{2}) · กลับ (\d{1,2}:\d{2})$','Out $1 · Back $2'])
+pats.append([r'^ออก (\d{1,2}:\d{2})$','Out $1'])
 pats.sort(key=lambda p:-len(p[0]))
-subs=sorted([k for k,v in exact.items() if len(k)>=6 and v!=''],key=lambda k:-len(k))
+FORCE=set('สมชาย วิชัย ประเสริฐ ธนากร อนุชา สุรศักดิ์ กิตติ วีระ เอกชัย พงษ์ศักดิ์ สมศักดิ์ ณัฐพล ใจดี แก้วมณี มั่นคง ศรีสุข บุญมา คำแก้ว ทองดี ปัญญาดี พรมมา จันทร์เพ็ง รักษา วงศ์ษา'.split())
+NOSUB={'รายการ','ทะเบียน','จุดหมาย'}
+subs=sorted([k for k,v in exact.items() if v!='' and k not in NOSUB and (len(k)>=6 or k in FORCE)],key=lambda k:-len(k))
 gloss=sorted([[k,v] for k,v in GLOSS.items()],key=lambda kv:-len(kv[0]))
 data={'exact':exact,'subs':subs,'pats':pats,'gloss':gloss}
-ENGINE=open('/home/claude/i18n/engine.js',encoding='utf8').read()
+ENGINE=open('/home/claude/i18n/engine.js',encoding='utf8').read().replace("/*__EN_CSS__*/''",json.dumps(open('/home/claude/i18n/en.css',encoding='utf8').read())).replace("/*__COMMON_CSS__*/''",json.dumps(open('/home/claude/i18n/common.css',encoding='utf8').read()))
 out='/* SAND i18n (TH→EN display layer). Generated — do not edit by hand. */\n(function(){\nvar DICT='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n'+ENGINE+'\n})();\n'
 open('/home/claude/_chk/js/i18n.js','w',encoding='utf8').write(out)
 print('exact',len(exact),'subs',len(subs),'pats',len(pats),'gloss',len(gloss),'size KB',len(out.encode('utf8'))//1024)

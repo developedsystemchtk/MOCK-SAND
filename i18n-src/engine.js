@@ -1,29 +1,40 @@
 var KEY='sand_lang';
 function getParam(n){try{return new URLSearchParams(location.search).get(n);}catch(e){return null;}}
+(function(){ var st=document.createElement('style'); st.id='sand-common-css'; st.textContent=/*__COMMON_CSS__*/''; (document.head||document.documentElement).appendChild(st); })();
 var q=getParam('lang');
 try{ if(q==='en'||q==='th') localStorage.setItem(KEY,q); }catch(e){}
 var LANG='th'; try{ LANG=localStorage.getItem(KEY)||'th'; }catch(e){}
-window.SAND_LANG=LANG;
-var TH=/[\u0E00-\u0E7F]/;
+window.SAND_LANG=LANG; window.SAND_I18N_LOG=(function(){try{return localStorage.getItem('sand_i18n_debug')?{}:null;}catch(e){return null;}})();
+var TH=/[\u0E00-\u0E3E\u0E40-\u0E7F]/;
 var BEDATE=/(?:\d{1,2}\/(?:\d{1,2}\/)?25\d\d(?!\d)|(?<!\d)25\d\d-\d{2}-\d{2})/;
 
-/* ───── ปุ่มสลับภาษา (แสดงทั้งโหมด TH/EN) ───── */
+/* ───── ปุ่มสลับภาษา: แถบบางด้านบน (ไม่ทับส่วนหัวของหน้า) ───── */
 function addToggle(){
-  if(document.getElementById('sand-lang-toggle')||!document.body) return;
-  var b=document.createElement('div'); b.id='sand-lang-toggle'; b.setAttribute('data-no-i18n','1');
-  b.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483000;display:flex;border-radius:999px;overflow:hidden;box-shadow:0 2px 10px rgba(20,35,90,.28);font:600 12px/1 system-ui,Arial,sans-serif;background:#fff;border:1px solid #14235a;';
+  if(document.getElementById('sand-lang-bar')||!document.body) return;
+  var bar=document.createElement('div'); bar.id='sand-lang-bar'; bar.setAttribute('data-no-i18n','1');
+  bar.style.cssText='display:flex;justify-content:flex-end;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:30px;padding:3px 10px;background:#14235a;color:#c9d3f0;font:600 11px/1 system-ui,Arial,sans-serif;position:relative;z-index:2147483000;';
+  var lab=document.createElement('span'); lab.textContent='Language'; lab.style.cssText='opacity:.75;letter-spacing:.3px;'; bar.appendChild(lab);
+  var grp=document.createElement('span'); grp.style.cssText='display:inline-flex;border-radius:999px;overflow:hidden;border:1px solid #8fa3e0;';
   ['TH','EN'].forEach(function(c){
-    var a=document.createElement('button'); a.type='button'; a.textContent=c; var on=(LANG==='en')===(c==='EN');
-    a.style.cssText='border:0;padding:6px 10px;cursor:pointer;font:inherit;'+(on?'background:#14235a;color:#fff;':'background:#fff;color:#14235a;');
+    var a=document.createElement('button'); a.type='button'; a.textContent=c; a.setAttribute('aria-label',c==='EN'?'English':'Thai'); var on=(LANG==='en')===(c==='EN');
+    a.style.cssText='border:0;margin:0;padding:5px 11px;min-width:34px;cursor:pointer;font:inherit;'+(on?'background:#fff;color:#14235a;':'background:transparent;color:#fff;');
     a.onclick=function(){ try{localStorage.setItem(KEY,c.toLowerCase());}catch(e){} var u=new URL(location.href); u.searchParams.set('lang',c.toLowerCase()); location.href=u.toString(); };
-    b.appendChild(a);
+    grp.appendChild(a);
   });
-  document.body.appendChild(b);
+  bar.appendChild(grp);
+  document.body.insertBefore(bar,document.body.firstChild);
+  // ถ้าหน้านี้มีส่วนหัวแบบ fixed ที่บังแถบไว้ → ย้ายไปเป็นปุ่มลอยมุมซ้ายล่างแทน
+  setTimeout(function(){
+    try{ var r=bar.getBoundingClientRect(); var el=document.elementFromPoint(Math.max(1,r.right-20),Math.min(window.innerHeight-1,Math.max(1,r.top+r.height/2)));
+      if(el&&!bar.contains(el)&&r.top<window.innerHeight){ bar.style.cssText='position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;border-radius:999px;padding:4px 8px;background:rgba(20,35,90,.92);box-shadow:0 2px 10px rgba(0,0,0,.3);font:600 11px/1 system-ui,Arial,sans-serif;display:flex;gap:6px;align-items:center;z-index:2147483000;'; lab.style.display='none'; }
+    }catch(e){}
+  },600);
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addToggle); else addToggle();
 if(LANG!=='en') return;
 
 /* ───── โหมดอังกฤษ ───── */
+(function(){ var st=document.createElement('style'); st.id='sand-en-css'; st.textContent=/*__EN_CSS__*/''; (document.head||document.documentElement).appendChild(st); })();
 window.SAND_YEAR_OFFSET=0;                       // วันที่เป็น ค.ศ. (SandDate)
 document.documentElement.setAttribute('lang','en');
 
@@ -44,7 +55,9 @@ var CONS={'ก':'K','ข':'KH','ค':'KH','ฆ':'KH','ง':'NG','จ':'CH','ฉ'
 
 function preFix(s){
   // ทะเบียนรถ: "ฮก.1186 ชม." → "HK 1186 CM"
-  s=s.replace(/([ก-ฮ]{1,3})\.(\d{1,4})\s*ชม(?:\.|(?![ก-๙]))/g,function(m,l,d){ return l.split('').map(function(c){return CONS[c]||c;}).join('')+' '+d+' CM'; });
+  s=s.replace(/([ก-ฮ]{1,3})\.(\d{1,4})\s*ชม(?:\.|(?![ก-๙]))/g,function(m,l,d){ return l.split('').map(function(c){return CONS[c]||c;}).join('')+'\u00A0'+d+'\u00A0CM'; });
+  // ทะเบียนแบบตัดคำ (ไม่มี ชม.): "ฮก.1186" → "HK 1186"
+  s=s.replace(/(?<![ก-๙])([ก-ฮ]{2,3})\.(\d{1,4})(?!\d)/g,function(m,l,d){ return l.split('').map(function(c){return CONS[c]||c;}).join('')+'\u00A0'+d; });
   // วันที่ พ.ศ. → ค.ศ.
   s=s.replace(/(\d{1,2})\/(\d{1,2})\/(25\d\d)/g,function(m,d,mo,y){return d+'/'+mo+'/'+(+y-543);});
   s=s.replace(/(\d{1,2})\/(25\d\d)(?!\d)/g,function(m,mo,y){return mo+'/'+(+y-543);});
@@ -53,7 +66,15 @@ function preFix(s){
   s=s.replace(MONRE,function(m,mn,sp,y){ return MON[mn]+(y?(sp||' ')+(+y-543):(sp||'')); });
   return s;
 }
+var NAMES=Object.keys(DICT.exact).filter(function(k){return /^(นาย|นาง|นางสาว|พว\.|นพ\.|พญ\.|คุณ)/.test(k)&&k.length<40;});
+function fixTruncNames(s){
+  return s.replace(/((?:นาย|นาง|นางสาว|พว\.|นพ\.|พญ\.|คุณ)[ก-๙]+(?: [ก-๙]*)?)…/g,function(m,t){
+    for(var i=0;i<NAMES.length;i++){ var n=NAMES[i]; if(n.indexOf(t)===0&&n.length>t.length){ var en=DICT.exact[n]; var p=en.split(' '); var cut=t.indexOf(' ')>-1&&p.length>2?p.slice(0,2).join(' ')+' '+p[2].charAt(0)+'…':p.slice(0,2).join(' ')+'…'; return cut; } }
+    return m; });
+}
 var PATS=DICT.pats.map(function(p){return [new RegExp(p[0],'g'),p[1]];});
+var GLOSS=Object.create(null); DICT.gloss.forEach(function(p){ GLOSS[p[0]]=p[1]; });
+var UNITS=[[/(\d[\d,.]*)\s*คัน/g,'$1 vehicles'],[/(\d[\d,.]*)\s*กม\./g,'$1 km'],[/(\d[\d,.]*)\s*ลิตร/g,'$1 L'],[/(\d[\d,.]*)\s*ล\.(?![ก-๙])/g,'$1 L'],[/(\d[\d,.]*)\s*บาท/g,'$1 THB'],[/(\d[\d,.]*)\s*ครั้ง/g,'$1 times'],[/(\d[\d,.]*)\s*รายการ/g,'$1 items'],[/(\d[\d,.]*)\s*เที่ยว/g,'$1 trips'],[/(\d[\d,.]*)\s*นาที/g,'$1 min'],[/(\d[\d,.]*)\s*วัน(?![ก-๙])/g,'$1 days'],[/(\d[\d,.]*)\s*คน(?![ก-๙])/g,'$1 people'],[/(\d{1,2}[:.]\d{2}(?::\d{2})?)\s*น\.(?![ก-๙])/g,'$1']];
 var cache=Object.create(null);
 function tr(raw){
   if(typeof raw!=='string'||(!TH.test(raw)&&!BEDATE.test(raw))) return raw;
@@ -64,18 +85,20 @@ function tr(raw){
   if(!TH.test(out)){ out=preFix(out); cache[core]=out; return lead+out+trail; }
   if(DICT.exact[out]!==undefined){ out=DICT.exact[out]; }
   else{
-    out=preFix(out);
+    out=fixTruncNames(preFix(out));
     if(DICT.exact[out]!==undefined) out=DICT.exact[out];
     else{
       var i,s=out;
       for(i=0;i<PATS.length&&TH.test(s);i++){ s=s.replace(PATS[i][0],PATS[i][1]); }
       var subs=DICT.subs;
       for(i=0;i<subs.length&&TH.test(s);i++){ var k=subs[i]; if(s.indexOf(k)>-1) s=s.split(k).join(' '+DICT.exact[k]+' '); }
-      if(TH.test(s)){ var g=DICT.gloss; for(i=0;i<g.length&&TH.test(s);i++){ if(s.indexOf(g[i][0])>-1) s=s.split(g[i][0]).join(' '+g[i][1]+' '); } }
+      if(TH.test(s)){ for(i=0;i<UNITS.length;i++) s=s.replace(UNITS[i][0],UNITS[i][1]); }
+      if(TH.test(s)){ s=s.split(' ').map(function(tok){ var m=tok.match(/^([(\[“"'·•—-]*)([ก-๙.0-9()]+?)([)\]”"'·:,;!?…-]*)$/); if(!m) return tok; var g=GLOSS[m[2]]; return g===undefined?tok:m[1]+g+m[3]; }).join(' '); }
       out=s.replace(/\s+/g,' ').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\s+([:;,.!?%])/g,'$1').replace(/^\s+|\s+$/g,'');
     }
   }
-  cache[core]=out; return lead+out+trail;
+  out=out.replace(/(^|[^\d.,])1 (Trips|trips|vehicles|items|times|days|people|Items)\b/g,function(m,p,w){ var s={Trips:'Trip',trips:'trip',vehicles:'vehicle',items:'item',Items:'Item',times:'time',days:'day',people:'person'}[w]; return p+'1 '+s; });
+  cache[core]=out; if(window.SAND_I18N_LOG) window.SAND_I18N_LOG[core]=out; return lead+out+trail;
 }
 window.sandTr=tr;
 
@@ -84,7 +107,13 @@ var ATTR=['placeholder','title','alt','aria-label','data-label','data-title','da
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1,CODE:0};
 function skipEl(el,attrOnly){ for(var e=el;e&&e.nodeType===1;e=e.parentNode){ if((SKIP[e.tagName]&&!(attrOnly&&e.tagName==='TEXTAREA'&&e===el))||(e.hasAttribute&&e.hasAttribute('data-no-i18n'))) return true; } return false; }
 function pinOption(o){ if(o.tagName==='OPTION'&&!o.hasAttribute('value')&&TH.test(o.textContent)) o.setAttribute('value',o.textContent); }
-function doText(n){ var v=n.nodeValue; if(!v||!TH.test(v)) return; var p=n.parentNode; if(p&&skipEl(p)) return; if(p&&p.tagName==='OPTION') pinOption(p); var t=tr(v); if(t!==v) n.nodeValue=t; }
+function hasText(x){ return x&&((x.nodeType===1&&x.tagName!=='BR'&&(x.textContent||'').trim()!=='')||(x.nodeType===3&&(x.nodeValue||'').trim()!=='')); }
+function doText(n){ var v=n.nodeValue; if(!v||!TH.test(v)) return; var p=n.parentNode; if(p&&skipEl(p)) return; if(p&&p.tagName==='OPTION') pinOption(p); var t=tr(v);
+  if(t!==v){
+    // ภาษาไทยไม่เว้นวรรคระหว่างข้อความกับแท็กข้างเคียง แต่ภาษาอังกฤษต้องเว้น
+    if(!/\s$/.test(t)&&/[A-Za-z0-9)]$/.test(t)){ var nx=n.nextSibling; if(nx&&nx.nodeType===1&&hasText(nx)&&!/^[\s.,:;!?)\]%]/.test(nx.textContent)) t+=' '; }
+    if(!/^\s/.test(t)&&/^[A-Za-z0-9(]/.test(t)){ var pv=n.previousSibling; if(pv&&pv.nodeType===1&&hasText(pv)&&!/[\s(\[]$/.test(pv.textContent)) t=' '+t; }
+    n.nodeValue=t; } }
 function doAttrs(el){
   if(el.nodeType!==1||skipEl(el,true)) return;
   for(var i=0;i<ATTR.length;i++){ var a=ATTR[i],v=el.getAttribute(a); if(v&&TH.test(v)){ var t=tr(v); if(t!==v) el.setAttribute(a,t); } }
@@ -96,19 +125,24 @@ function walk(root){
   if(root.nodeType!==1&&root.nodeType!==9&&root.nodeType!==11) return;
   if(root.nodeType===1){ if(skipEl(root)) return; doAttrs(root); }
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,null),n;
-  while((n=w.nextNode())){ if(n.nodeType===3) doText(n); else doAttrs(n); }
+  while((n=w.nextNode())){ if(n.nodeType===3) doText(n); else { doAttrs(n); if(n.shadowRoot) watchRoot(n.shadowRoot); } }
 }
 function title(){ if(TH.test(document.title)){ var t=tr(document.title); if(t!==document.title) document.title=t; } }
+var OBS={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR.concat(['value'])};
+function onMut(ms){
+  for(var i=0;i<ms.length;i++){ var m=ms[i];
+    if(m.type==='characterData') doText(m.target);
+    else if(m.type==='attributes') doAttrs(m.target);
+    else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]);
+  }
+  title();
+}
+function watchRoot(r){ if(r.__sandI18n) return; r.__sandI18n=1; walk(r); new MutationObserver(onMut).observe(r,OBS); }
+(function(){ var o=Element.prototype.attachShadow; if(!o) return; Element.prototype.attachShadow=function(init){ var r=o.call(this,init); setTimeout(function(){ watchRoot(r); },0); return r; }; })();
 function start(){
   walk(document.body); title();
-  new MutationObserver(function(ms){
-    for(var i=0;i<ms.length;i++){ var m=ms[i];
-      if(m.type==='characterData') doText(m.target);
-      else if(m.type==='attributes') doAttrs(m.target);
-      else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]);
-    }
-    title();
-  }).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR.concat(['value'])});
+  new MutationObserver(onMut).observe(document.documentElement,OBS);
+  document.querySelectorAll('*').forEach(function(el){ if(el.shadowRoot) watchRoot(el.shadowRoot); });
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 
