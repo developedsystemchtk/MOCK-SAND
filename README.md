@@ -1,11 +1,17 @@
 <div align="center">
 
-# 🚑 SAND Fleet Management (Mock)
+# 🚑 SAND Fleet Management
 
-**Sansai Administration Network Drive**
+**Sansai Administration Network Drive · Fleet Management**
 
-Vehicle management for Sansai Hospital, Chiang Mai, Thailand.<br>
-A demonstration build for academic use, running on **mock data**.
+Vehicle management system for Sansai Hospital, Chiang Mai, Thailand (Health Region 1)<br>
+Trip logs, vehicle inspections, repair requests, driver rosters and LINE notifications in one system
+
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-E34F26?logo=html5&logoColor=white)
+![Backend](https://img.shields.io/badge/Backend-Apps%20Script%20on%20Node.js-4285F4?logo=nodedotjs&logoColor=white)
+![Database](https://img.shields.io/badge/Database-Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Hosting](https://img.shields.io/badge/Hosting-Vercel-000000?logo=vercel&logoColor=white)
+![Notification](https://img.shields.io/badge/Notification-LINE%20(simulated)-06C755?logo=line&logoColor=white)
 
 </div>
 
@@ -14,136 +20,209 @@ A demonstration build for academic use, running on **mock data**.
 
 <br>
 
-ระบบบริหารยานพาหนะ โรงพยาบาลสันทราย เวอร์ชันข้อมูลจำลองสำหรับงานวิชาการ
-
 **[อ่านเอกสารฉบับภาษาไทย →](docs/README.th.md)**
 
 </details>
 
-![SAND mascot and fleet](assets/sand/hero/hero-scene.webp)
+> **Mock build for academic use.** All personal data is replaced with mock data. This repository runs the original `gas/Code.gs` on Vercel, with Supabase in place of Google Sheets.
 
-## The problem
+---
 
-Vehicle use was recorded on paper. Drivers and managers had no shared, current view of vehicle status, mileage, refuelling or workload.
+## 🎨 SAND brand kit (mascot · icons · reminder widget)
 
-## The solution
+![SAND](assets/sand/hero/hero-scene.webp)
 
-SAND is a mobile web app that needs no installation. It covers:
+| Part | Details |
+|---|---|
+| Uninspected vehicle widget | Bottom right of the **home and duty roster pages** · shown only before 10:00 (Thai time) · 56px round button that expands into a list · "Hide for today" · moves clear of existing UI · uses the existing `getStatusSummary` API |
+| 12 icons | Menu cards, status cards and page headers |
+| 4 mascot poses | Greeting (home) · sign-in (swap) · no data (empty state) · success (modal) |
+| Animated WebP | `wave` hero · `loading` on all pages · `alert` widget (with `-still` versions for reduced motion) |
+| View all | Open `brand.html` |
 
-| Area | What it does | Pages |
-|---|---|---|
-| Trips | Start and end mileage, destination, fuel, photos | `startmile.html` |
-| Safety | Daily vehicle inspection, repair requests | `check.html`, `fixedcar.html` |
-| EMS | Ambulance equipment checks and dashboard | `EMScheck.html`, `emsDashboard.html` |
-| Data quality | Mileage correction with approval | `editmile.html` |
-| Staffing | Duty roster and shift swaps | `worktable.html`, `swap.html` |
-| Oversight | Vehicle status, statistics, route map | `dashboard.html`, `routemap.html` |
-| Communication | LINE notifications (simulated in this build) | `linecontrol.html` |
-| Feedback | Satisfaction survey with QR codes | `satisfaction.html`, `qr-satisfaction.html` |
+Files: `css/sand-brand.css`, `js/sand-brand.js`, `brand.html`, `assets/sand/`, `tools/slice_sheet.py`, `skills/sand-brand-kit/`
 
-## Solution design
+**Settings:** change the cut-off time and widget pages in `CFG` at the top of `js/sand-brand.js` (`cutoffMinutes`, `reminderPages`).<br>
+**Rebuild assets from the sprite sheet:** `pip install pillow numpy opencv-python && python3 tools/slice_sheet.py`
 
-The original system runs on Google Apps Script and Google Sheets. This build runs the **same backend file, `gas/Code.gs`**, on Vercel, with Supabase in place of Sheets.
+---
+
+## 📌 Overview
+
+SAND replaces paper records. Drivers and managers can see vehicle status, mileage, refuelling and workload in real time, from a mobile browser, with no app to install.
+
+| Aspect | Details |
+|---|---|
+| Users | Directors, deputy directors, drivers, administrative staff |
+| Architecture | Static front end (Vercel) + API (`/api/gas`) |
+| Database | Supabase (PostgreSQL) |
+| Notifications | LINE Messaging API (simulated in this build) |
+
+## ✨ Main features
+
+### 🚗 Vehicle use and maintenance
+- **Trip log** (`startmile.html`): start and end mileage, destination, refuelling, photos
+- **Daily inspection** (`check.html`): vehicle condition report with photos
+- **Repair requests** (`fixedcar.html`): report faults and track repair status
+- **Mileage correction** (`editmile.html`): approval steps for edits and deletions, and detection of unusual mileage
+- **Satisfaction survey** (`satisfaction.html`): feedback on vehicle use
+
+### 🚨 EMS
+- **EMS equipment check** (`EMScheck.html`): check and restock ambulance equipment
+- **EMS dashboard** (`emsDashboard.html`): inspection overview, password protected (SHA-256)
+
+### 📅 Duty roster and shift swaps
+- **Duty roster** (`worktable.html`): monthly roster and daily job schedule
+- **Driver shift swaps** (`swap.html`): request a swap, check conflicts on the server, approve or reject, and produce a memo and monthly summary (documents are not generated in this build)
+
+### 📊 Overview and maps
+- **Control panel** (`dashboard.html`): vehicle status and usage statistics
+- **Route map** (`routemap.html`): routes drawn with Leaflet + OSRM, with location pins
+- **Fuel station detection** from keywords in place names
+
+### 💬 LINE integration (original system)
+- Scheduled reports (vehicle inspection, daily job schedule at 07:30, weekly report)
+- **Rich Menu** replies: vehicle status and my schedule
+- Role-based access (admin / deputy director / driver) and a send history with a resend button (`linecontrol.html`)
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
-    U["Browser<br/>(mobile / desktop)"] --> FE["Static HTML + JS<br/>on Vercel"]
-    FE -->|"/api/gas"| API["api/gas.js"]
+    U["👤 User<br/>(mobile / desktop)"] -->|HTTPS| FE["Vercel<br/>Static HTML + JS"]
+    FE -->|"fetch /api/gas"| API["api/gas.js"]
     API --> RT["lib/runtime.js<br/>Apps Script emulator"]
-    RT --> CODE["gas/Code.gs<br/>business logic"]
-    RT --> MAP["lib/sheetmap.js<br/>sheet to table mapping"]
-    MAP --> DB[("Supabase<br/>PostgreSQL")]
+    RT --> GAS["gas/Code.gs"]
+    RT --> DB[("Supabase")]
 ```
 
-Each API request follows three steps:
+**Design principles**
+- `gas/Code.gs` is the API: `doGet` reads data and `doPost` saves it.
+- The emulator loads tables into in-memory sheets, runs the code, then writes back only the changes.
+- Columns are referenced by **header name**, not fixed position.
+- API access is logged (action, IP, authorisation result).
+- The server adds the API key itself, so `/api/gas` does not authenticate users.
 
-1. **Load:** read the mapped Supabase tables into in-memory sheets.
-2. **Run:** execute `doGet` or `doPost` synchronously, as Apps Script would.
-3. **Flush:** compare with the loaded snapshot and write only the changes back.
+## 🌐 Language support
 
-### Key decisions
+- A **TH | EN** toggle appears on each page. `/en` and `/th` also set the language.
+- English mode translates the interface and data values, shows CE dates and transliterates licence plates.
+- Stored data stays in Thai. Monthly report windows and map tiles are not translated.
 
-| Decision | Benefit | Trade-off |
-|---|---|---|
-| Emulate Apps Script instead of rewriting the backend | Business logic matches the original system | Tables are loaded on each request, which limits scale |
-| Keep the Supabase secret key on the server | The browser never accesses the database directly | All data access goes through `/api/gas` |
-| Translate in the display layer | Stored data and logic stay in Thai | The dictionary must be updated when UI text changes |
-| Set the timezone to `Asia/Bangkok` | Dates match Apps Script behaviour | The deployment assumes Thai local time |
+## 📁 Project structure
 
-## Quick start
-
-**Run the tests** (Node.js 20+, no network or database needed):
-
-```bash
-git clone https://github.com/developedsystemchtk/MOCK-SAND.git
-cd MOCK-SAND
-npm test
+```
+MOCK-SAND/
+├── index.html · dashboard.html · startmile.html · check.html · editmile.html
+├── fixedcar.html · EMScheck.html · emsDashboard.html · routemap.html
+├── worktable.html · swap.html · satisfaction.html · qr-satisfaction.html
+├── linecontrol.html · brand.html · credits.html     # web pages
+├── manifest.webmanifest  # PWA
+├── api/gas.js            # request handler
+├── lib/                  # Apps Script emulator, sheet mapping, Supabase client
+├── gas/Code.gs           # original backend, see gas/README.md
+├── supabase/schema.sql   # database schema
+├── css/ · js/            # styles and front-end scripts
+├── i18n-src/             # translation sources
+├── assets/               # images, mascot, icons, QR codes
+├── docs/                 # documentation
+├── tools/                # asset scripts (Python)
+├── skills/               # sand-brand-kit
+├── test/                 # tests
+└── archive/legacy-gas/   # old Apps Script files, do not deploy
 ```
 
-**Deploy:**
+## 🚀 Installation
 
-1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql). This creates the tables; load your own mock data.
-2. Import the repository into Vercel (Framework preset: **Other**).
-3. Add the environment variables:
+### 1) Database (Supabase)
+Create a project and run [`supabase/schema.sql`](supabase/schema.sql). It creates the tables only, so load your own mock data.
 
-   | Variable | Value |
+### 2) Deploy (Vercel)
+1. Import the repository (Framework preset: **Other**).
+2. Add the environment variables:
+
+   | Key | Description |
    |---|---|
-   | `SUPABASE_URL` | Your Supabase project URL |
-   | `SUPABASE_SERVICE_ROLE_KEY` | Secret key from Supabase → Settings → API Keys |
-   | `SAND_API_KEY` | Optional internal key used between the API and `Code.gs` |
+   | `SUPABASE_URL` | Supabase project URL |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Secret key. Never put it in front-end code |
+   | `SAND_API_KEY` | Optional internal key between the API and `Code.gs` |
 
-4. Deploy, then open `/en` for English or `/th` for Thai.
+3. Deploy and open `/en`.
 
-## Demo access
+### 3) Test locally
+`npm test` (Node.js 20+, no database needed)
 
-| Use | Code |
+### Demo codes
+Dashboard, EMS and admin: `sansai2569`
+
+## 🗂️ Main data sheets
+
+The backend keeps its Thai sheet names, which are mapped to Supabase tables.
+
+| Sheet | Purpose |
 |---|---|
-| Dashboard and EMS dashboard | `sansai2569` |
-| Admin (mileage and roster edits) | `sansai2569` |
+| `ตารางเวร` / `ตารางเวรถัดไป` | Monthly driver roster (current / next) |
+| `ตารางงาน` | Daily job assignments |
+| `คำขอแลกเวร` | Shift swap requests and history |
+| `LineUsers` | LINE recipients, roles, phone numbers |
+| `LineSendLog` | LINE message history |
 
-> ⚠️ These codes are public and `/api/gas` does not authenticate users. Use this build with mock data only.
+## 🔐 Security and PDPA
 
-## Mock data
+- The original system is designed for **internal use** by managers and drivers.
+- Mileage edits and deletions require an admin code or approval.
+- The EMS dashboard is protected by a SHA-256 hashed password.
+- Personal data is used only for fleet management.
+- This build has public demo codes, so **use mock data only**.
+- **Never commit** real tokens or secrets.
 
-The dataset is modelled on usage patterns from 30 May to 13 December 2026. Names, licence plates, phone numbers, LINE IDs, IP addresses and admin codes were replaced.
+## 🗺️ Route map on the vehicle card (index.html)
 
-It includes 10 vehicles, about 2,100 trips, about 1,350 inspections, 600 EMS rows, duty rosters for December 2026 and January 2027, and 4,000 access log entries.
+Tapping a vehicle **in use** shows the route from the hospital to the destination, with distance, estimated travel time, departure time, elapsed time, estimated arrival and driver.
 
-## Language support
+- Destination coordinates come from the `Locations` sheet, pinned on `routemap.html`. Unpinned destinations have no route, only a Google Maps button.
+- Road routes come from OSRM and map tiles from OpenStreetMap. No API key is needed.
+- Travel time is an estimate. The system has no GPS tracking.
+- Code: `js/route-card.js`, `css/route-card.css`
 
-- A **TH | EN** toggle appears on each page, and the choice is remembered.
-- English mode translates the interface and data values, shows CE dates and transliterates Thai licence plates.
-- Monthly report windows and map tiles are not translated.
-- The translator is `js/i18n.js`; its sources are in `i18n-src/`.
+## 📄 Monthly report (PDF)
 
-## Limitations
+In the original system, the dashboard builds an A4 PDF summarising trips, distance, fuel, vehicles, drivers, destinations, inspections and satisfaction, compares it with the previous month, and saves it to Google Drive.
 
-- LINE messages and email are not sent.
-- Uploaded photos are not stored; links are placeholders. Request bodies are limited to about 4.5 MB.
-- Monthly PDF reports and scheduled triggers do not work.
+**This feature does not work in the mock build.** Code: `js/monthly-report.js`, `js/monthly-gis.js`, `css/monthly-report.css`
 
-## Project structure
+## 🧪 Mock data
 
+Modelled on usage from 30 May to 13 December 2026: 10 vehicles, about 2,100 trips, about 1,350 inspections and 600 EMS rows. Names, plates, phone numbers, LINE IDs, IP addresses and admin codes were replaced.
+
+Also in this build: LINE and email are not sent, photos are not stored (request limit about 4.5 MB) and scheduled triggers do not run.
+
+## 📈 Usage statistics
+
+Pages include a visitor counter from SAND Office Tools, which uses no cookies and stores no IP addresses.
+
+```html
+<script defer src="https://sandtools.vercel.app/t.js" data-site="prnskn2arc"></script>
 ```
-├── *.html          # web pages
-├── api/gas.js      # request handler
-├── lib/            # Apps Script emulator, sheet mapping, Supabase client
-├── gas/            # original backend (Code.gs)
-├── supabase/       # database schema
-├── js/ · css/      # front-end scripts and styles
-├── assets/         # images, mascot, icons, QR codes
-├── i18n-src/       # translation sources
-├── test/           # tests
-└── docs/           # documentation
-```
 
-## Credits
+## 🛠️ Technology
 
-**Chanthakon Chikan (จันทกรณ์ จีกัน)**<br>
+Vercel · Node.js · Supabase · Google Apps Script code · HTML5 · CSS3 · Vanilla JavaScript · Leaflet · OSRM · LINE Messaging API
+
+## 👥 Credits
+
+**Chanthakon Chikan (นายจันทกรณ์ จีกัน)**<br>
 Public Health Technical Officer, Professional Level<br>
-Service Quality and Standards Development Group, Sansai Hospital, Chiang Mai<br>
+Service Quality and Standards Development Group<br>
+Sansai Hospital, Chiang Mai<br>
 Tel. +66 53 921 199 ext. 168
 
-## License
+## 📄 License
 
-[MIT License](LICENSE), Copyright © 2026 Chanthakon Chikan
+Released under the [MIT License](LICENSE). Copyright © 2026 Chanthakon Chikan
+
+---
+
+<div align="center">
+<sub>© 2026 Chanthakon Chikan · Sansai Hospital · <a href="LICENSE">MIT License</a></sub>
+</div>
