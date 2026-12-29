@@ -135,7 +135,7 @@ MOCK-SAND/
 ## 🚀 Installation
 
 ### 1) Database (Supabase)
-Create a project and run [`supabase/schema.sql`](supabase/schema.sql). It creates the tables only, so load your own mock data.
+Create a project and run [`supabase/schema.sql`](supabase/schema.sql). It creates the tables only, so load your own mock data. [`supabase/demo_media.sql`](supabase/demo_media.sql) adds sample photos to recent records.
 
 ### 2) Deploy (Vercel)
 1. Import the repository (Framework preset: **Other**).
@@ -189,13 +189,13 @@ Tapping a vehicle **in use** shows the route from the hospital to the destinatio
 
 In the original system, the dashboard builds an A4 PDF summarising trips, distance, fuel, vehicles, drivers, destinations, inspections and satisfaction, compares it with the previous month, and saves it to Google Drive.
 
-**This feature does not work in the mock build.** Code: `js/monthly-report.js`, `js/monthly-gis.js`, `css/monthly-report.css`
+The mock build stores these PDFs in the Supabase table `sand_reports` (`lib/reports.js`). Code: `js/monthly-report.js`, `js/monthly-gis.js`, `css/monthly-report.css`
 
 ## 🧪 Mock data
 
 Modelled on usage from 30 May to 13 December 2026: 10 vehicles, about 2,100 trips, about 1,350 inspections and 600 EMS rows. Names, plates, phone numbers, LINE IDs, IP addresses and admin codes were replaced.
 
-Also in this build: LINE and email are not sent, photos are not stored (request limit about 4.5 MB) and scheduled triggers do not run.
+Also in this build: LINE and email are not sent, new uploads are not stored (request limit about 4.5 MB) and scheduled triggers do not run.
 
 ## 📈 Usage statistics
 

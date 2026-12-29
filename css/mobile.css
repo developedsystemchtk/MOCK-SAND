@@ -1,0 +1,22 @@
+/* ปรับการแสดงผลบนมือถือ */
+@media (max-width: 640px) {
+  /* หัวการ์ด: ให้ปุ่มตกบรรทัดใหม่ แทนการบีบหัวข้อจนเรียงตัวอักษรแนวตั้ง */
+  .card-header { flex-wrap: wrap !important; row-gap: 8px !important; }
+  .card-header h2, .card-header-title { flex: 1 1 auto; min-width: 9em; }
+  .card-header > div[style*="margin-left:auto"] { flex-wrap: wrap; margin-left: auto; }
+  .card-header button, .card-header .badge { white-space: nowrap; flex-shrink: 0; }
+  .card-header select { min-width: 0 !important; max-width: 100%; }
+  /* ส่วนหัวหน้า: ชื่อยาวตัดด้วย … */
+  .header-titles .main-title, .header-titles .sub-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-inner .sand-page-ico { display: none; }
+  .header-right button, .header-right a { white-space: nowrap; }
+  /* ตารางเลื่อนแนวนอน: ตรึงคอลัมน์แรกไว้ให้รู้ว่าเป็นรถคันไหน */
+  .table-scroll { -webkit-overflow-scrolling: touch; }
+  .table-scroll th:first-child, .table-scroll td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 2px 0 4px rgba(15,23,42,.08); }
+  .table-scroll td[colspan] { position: static; box-shadow: none; }
+  /* ปุ่ม Feedback: ย่อเป็นวงกลมมุมล่างขวา บังข้อมูลน้อยลง */
+  .fab-feedback { position: fixed !important; top: auto !important; left: auto !important; right: 12px !important; bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; transform: none !important; }
+  .fab-feedback .fab-feedback-btn { position: relative; width: 48px; height: 48px; padding: 0; border-radius: 50%; font-size: 0; justify-content: center; writing-mode: horizontal-tb; transform: none; }
+  .fab-feedback .fab-feedback-btn svg { width: 20px; height: 20px; }
+  .fab-feedback .fab-badge { position: absolute; top: -2px; right: -2px; font-size: 11px; }
+}

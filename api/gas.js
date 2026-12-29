@@ -7,6 +7,7 @@
  */
 const { Runtime } = require('../lib/runtime');
 const store = require('../lib/supabase');
+const reports = require('../lib/reports');
 
 function readRaw(req) {
   return new Promise((resolve, reject) => {
@@ -53,8 +54,15 @@ module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
 
-  const rt = new Runtime(store);
   try {
+    const query = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams);
+    const body = req.method === 'POST' ? await readRaw(req) : '';
+    let p = query;
+    if (req.method === 'POST') { try { p = JSON.parse(normalizeBody(body, '')); } catch (_) { p = {}; } }
+    const report = await reports.handle(store, p.action, p);
+    if (report) return res.status(200).send(JSON.stringify(report));
+
+    const rt = new Runtime(store);
     await rt.load();
     const apiKey = rt.props.API_KEY;
     const url = new URL(req.url, 'http://localhost');
@@ -65,7 +73,7 @@ module.exports = async (req, res) => {
     let method = 'GET';
     if (req.method === 'POST') {
       method = 'POST';
-      const raw = normalizeBody(await readRaw(req), apiKey);
+      const raw = normalizeBody(body, apiKey);
       e.postData = { contents: raw, length: raw.length, type: 'text/plain', name: 'postData' };
       e.contentLength = raw.length;
     } else {

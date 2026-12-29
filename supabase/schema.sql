@@ -30,3 +30,7 @@ create index on public.sand_fuel_logs (plate, logged_at desc); create index on p
 create index on public.sand_repairs (plate, report_date desc); create index on public.sand_satisfaction (sat_date desc);
 create index on public.sand_jobs (job_date desc); create index on public.sand_schedule (year_be, month, day); create index on public.sand_access_logs (logged_at desc);
 do $$ declare t text; begin for t in select tablename from pg_tables where schemaname='public' and tablename like 'sand\_%' loop execute format('alter table public.%I enable row level security', t); end loop; end $$;
+
+-- รายงานประจำเดือน (PDF) ของโหมดจำลอง แทนการเก็บบน Google Drive
+create table if not exists public.sand_reports (ym text primary key, pdf_base64 text not null, updated_at timestamptz not null default now());
+alter table public.sand_reports enable row level security;
