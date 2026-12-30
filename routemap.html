@@ -282,7 +282,7 @@
   .import-log .skip { color: var(--text-light); }
   .import-log .err { color: var(--danger); }
 
-  /* ✅ NEW: มือถือ — แผนที่/สถิติ/ตาราง/โมดัล ปรับให้ใช้งานสะดวกบนจอแคบ */
+  /* NEW: มือถือ — แผนที่/สถิติ/ตาราง/โมดัล ปรับให้ใช้งานสะดวกบนจอแคบ */
   @media (max-width: 640px) {
     .header-inner { padding: 0 12px; gap: 8px; }
     .header-titles .main-title { font-size: 12.5px; }
@@ -497,7 +497,7 @@
   <!-- ═══════════ ตารางระยะเวลาที่ใช้ต่อทริป (รายทริป — ล่าสุดก่อน) ═══════════ -->
   <div class="duration-panel" id="durationPanel">
     <div class="duration-head">
-      <div><span class="title">⏱ ระยะเวลาที่ใช้ต่อทริป</span><span class="sub">แยกตามจุดหมาย · แสดงทีละทริป (ล่าสุดก่อน) — ใช้ตรวจสอบความเหมาะสมของภารกิจ/การเดินทางแต่ละครั้ง</span></div>
+      <div><span class="title">ระยะเวลาที่ใช้ต่อทริป</span><span class="sub">แยกตามจุดหมาย · แสดงทีละทริป (ล่าสุดก่อน) — ใช้ตรวจสอบความเหมาะสมของภารกิจ/การเดินทางแต่ละครั้ง</span></div>
       <span id="durationCount" style="font-size:11.5px;color:var(--text-light);"></span>
     </div>
     <div class="duration-summary" id="durationSummary">กำลังคำนวณ...</div>
@@ -620,7 +620,7 @@
 // ════════════════════════════════════════════════════════════
 //  CONFIG
 // ════════════════════════════════════════════════════════════
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 
 // ศูนย์กลางแผนที่เริ่มต้น: โรงพยาบาลสันทราย เชียงใหม่ (พิกัดยืนยันแล้ว)
 const HOSPITAL_LOCATION = { lat: 18.9209926, lng: 98.9942253 };
@@ -917,7 +917,7 @@ function renderMarkers() {
   destFreq.forEach((d, i) => {
     const pin = allPins[normName(d.name)];
     if (!pin) return;
-    // ✅ ขนาดหมุดอิงตามช่วงจำนวนทริปจริง (ดู SIZE_TIERS) แทนสัดส่วนต่อเนื่อง
+    // ขนาดหมุดอิงตามช่วงจำนวนทริปจริง (ดู SIZE_TIERS) แทนสัดส่วนต่อเนื่อง
     // เพื่อให้ความแตกต่างระหว่างช่วงความถี่ (เช่น 1–5 กับ 100+) มองเห็นชัดในทันที
     const size = sizeTierFor(d.count).size;
     const color = markerColorFor(d);
@@ -1511,7 +1511,7 @@ function renderMissionModalList() {
   listEl.innerHTML = tally.map(r => {
     const checked = missionModalSelected.has(r.raw) ? ' checked' : '';
     const statusClass = r.isMission ? 'group-item-current' : 'group-item-current group-item-current-auto';
-    const statusText = r.isMission ? '🧭 ' + r.current : r.current;
+    const statusText = r.isMission ? '' + r.current : r.current;
     return '<label class="group-item">'
       + '<input type="checkbox" value="' + escAttr(r.raw) + '"' + checked + ' onchange="toggleMissionSelect(this)">'
       + '<span class="group-item-name">' + escHtml(r.raw) + '</span>'
@@ -1743,7 +1743,7 @@ function updateRouteInfoBar(count) {
       + escHtml(plate) + '</span>');
   });
 
-  txt.innerHTML = '🛣️ กำลังแสดงเส้นทางรถที่เดินทางอยู่ ' + count + ' คัน แยกสีตามคันรถ (เส้นประไล่ตามถนนจริงจาก OpenStreetMap โดยประมาณ)'
+  txt.innerHTML = 'กำลังแสดงเส้นทางรถที่เดินทางอยู่ ' + count + ' คัน แยกสีตามคันรถ (เส้นประไล่ตามถนนจริงจาก OpenStreetMap โดยประมาณ)'
     + chips.join('');
   btn.textContent = liveRoutesVisible ? 'ซ่อนเส้นทาง' : 'แสดงเส้นทาง';
 }

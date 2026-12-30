@@ -125,12 +125,12 @@
 124|Not ready / missing / defective
 125|Does not modify source sheet data
 126|— Loading vehicle list... —
-127|⛽ Fuel added (liters)
+127|Fuel added (liters)
 128|✓ Upload successful — link on Google Drive
 129|✕ Close
 130|✕ Delete photo
-131|💰 Fuel price (THB)
-132|🔍 View full photo
+131|Fuel price (THB)
+132|View full photo
 133|(from inspection)
 134|(password required)
 135|(only the last 4 characters are stored for identification; the full token is never stored) with recipients, message count, quota used, and status · click "View full message" to read, copy, or

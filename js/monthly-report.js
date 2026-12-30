@@ -539,7 +539,7 @@
         var url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
         if (w) w.location.href = url; else window.open(url, '_blank');
         setTimeout(function () { URL.revokeObjectURL(url); }, 600000);
-        setStatus('เปิดรายงาน HTML เดือน ' + S.label + ' แล้ว — กด "💾 บันทึกไฟล์" ในหน้ารายงานเพื่อเก็บไว้ ✓', 'ok');
+        setStatus('เปิดรายงาน HTML เดือน ' + S.label + ' แล้ว — กด "บันทึกไฟล์" ในหน้ารายงานเพื่อเก็บไว้ ✓', 'ok');
       });
     }).catch(function (e) {
       if (w) try { w.close(); } catch (_) {}

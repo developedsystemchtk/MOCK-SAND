@@ -1,7 +1,7 @@
 0|No data in the filtered range
 1|5 vehicles remaining not yet inspected today
 2|Never inspected
-3|No items expiring within 30 days 🎉
+3|No items expiring within 30 days 
 4|0 inspections for the current filter (latest first)
 5|No data for the selected filter
 6|Repair items, e.g. replace brake pads...
@@ -36,7 +36,7 @@
 35|Low usage
 36|No vehicle with a garage/repair destination found in all data
 37|Tap for details
-38|🚗 Start odometer (departing)
+38|Start odometer (departing)
 39|Inspected by Mr. Thanakorn Srisuk
 40|Inspected by Mr. Surasak Khamkaew
 41|Updated 20/12/2026 at 09.06
@@ -70,11 +70,11 @@
 69|Khon Tan Hospital
 70|Ruam Phaet Hospital
 71|Mae Ai Hospital
-72|🏥 Sansai Hospital missions (routine work)
+72|Sansai Hospital missions (routine work)
 73|Within Sansai area (specify in remarks)
 74|In the city (specify in remarks)
 75|Mae Taeng Transport Office (tax renewal)
-76|🚑 EMS — frequent incident locations
+76|EMS — frequent incident locations
 77|EMS Khon Tan Bridge
 78|EMS in front of the old-building 7-Eleven
 79|EMS in front of the Pa Bong 7-Eleven
@@ -88,11 +88,11 @@
 87|Bank, Mae Jo Police Station
 88|Cheque payment, Vehicle Act insurance
 89|Cheque payment, post office / Sansai electricity
-90|🏥 Community hospitals — Chiang Mai
+90|Community hospitals — Chiang Mai
 91|Chiang Dao Community Hospital
 92|Chai Prakan Community Hospital
-93|🏨 General / regional hospitals
-94|🏥 Other / private / out-of-province hospitals
+93|General / regional hospitals
+94|Other / private / out-of-province hospitals
 95|McCormick Hospital
 96|Bangkok Hospital Chiang Mai
 97|Pa Sang Hospital (Lamphun)
@@ -101,11 +101,11 @@
 100|Chai Prakan District Health Office
 101|Chiang Mai Rajabhat University
 102|Boromarajonani College of Nursing, Chiang Mai
-103|🏢 Government agencies / municipalities
+103|Government agencies / municipalities
 104|Chiang Mai Provincial Administrative Organization
 105|80th Anniversary Auditorium, Provincial Administrative Organization
 106|Chiang Mai City Municipality
-107|🏨 Hotels / convention centers
+107|Hotels / convention centers
 108|Duang Tawan Hotel, Chiang Mai
 109|Chiang Mai Grandview Hotel
 110|Dusit D2 Hotel, Chiang Mai
@@ -134,8 +134,8 @@
 133|Previous trip end odometer 100,569 → this trip start odometer 100,960
 134|⚠ Missing 391 km
 135|Continues from 100,569
-136|🚗 In use
-137|⛽ 24.1 liters · ฿1,000
+136|In use
+137|24.1 liters · ฿1,000
 138|Updated — 10 vehicles | 41 history entries
 139|Alert: vehicles not yet inspected
 140|List of vehicles not yet inspected
@@ -161,7 +161,7 @@
 160|Kitti · Driver
 161|Weera · Driver
 162|Category 1 — Airway equipment
-163|✅ Pass the rest
+163|Pass the rest
 164|Adult and child — check valves and flaps
 165|✕ Not ready
 166|Assorted sizes with lubricant
@@ -206,7 +206,7 @@
 205|Battery full
 206|Check pressure ≥ 10 bar — not past expiry
 207|SAND mascot carrying the progress
-208|⏰ Appointment time approaching
+208|Appointment time approaching
 209|Has jobs
 210|Items with appointments within the next 1 hour
 211|8 vehicles not yet inspected · inspect before 10:00

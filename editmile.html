@@ -193,7 +193,7 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
 .photo-empty-note { font-size: 11.5px; color: var(--text-light); padding: 10px 0; }
 
 /* ══════════════════════════════════════════════════════════════
-   ✅ NEW: MOBILE UX — หน้านี้เดิมไม่มี @media เลยแม้แต่จุดเดียว ทำให้บนมือถือ:
+   NEW: MOBILE UX — หน้านี้เดิมไม่มี @media เลยแม้แต่จุดเดียว ทำให้บนมือถือ:
    - โมดัลแก้ไข/ลบ กว้างเกิน + ปุ่มด้านล่างโดนคีย์บอร์ดบัง เลื่อนดูลำบาก
    - ช่อง input กด focus แล้ว iOS ซูมจอ (font-size < 16px)
    - ปุ่ม/แถวตารางเล็กเกินกดแม่นบนจอสัมผัส
@@ -370,8 +370,8 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
       <div class="gate-sub">หน้านี้ใช้แก้ไขข้อมูลใน MileLog ที่ลงผิด ทุกการแก้ไขจะถูกบันทึกไว้ตรวจสอบย้อนหลังได้เสมอ</div>
 
       <div class="role-toggle">
-        <button class="role-btn active" id="roleBtnDriver" onclick="selectRole('driver')">🧑‍✈️ พขร.</button>
-        <button class="role-btn" id="roleBtnAdmin" onclick="selectRole('admin')">🔑 แอดมิน</button>
+        <button class="role-btn active" id="roleBtnDriver" onclick="selectRole('driver')">พขร.</button>
+        <button class="role-btn" id="roleBtnAdmin" onclick="selectRole('admin')">แอดมิน</button>
       </div>
 
       <div id="driverGateFields">
@@ -405,7 +405,7 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
     <div class="card" id="pendingCard" style="display:none;">
       <div class="card-header" onclick="toggleCard('pendingCardBody', this)">
         <div>
-          <span class="card-header-title">📋 คำขอแก้ไขที่รออนุมัติ</span>
+          <span class="card-header-title">คำขอแก้ไขที่รออนุมัติ</span>
           <span class="badge-count" id="pendingBadge" style="display:none;">0</span>
         </div>
         <svg class="chevron open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
@@ -415,11 +415,11 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
       </div>
     </div>
 
-    <!-- ✅ NEW: Fuel backlog — ทริปที่จบแล้วแต่ยังไม่ได้ลงบิลน้ำมัน (สำหรับเติมย้อนหลัง) -->
+    <!-- NEW: Fuel backlog — ทริปที่จบแล้วแต่ยังไม่ได้ลงบิลน้ำมัน (สำหรับเติมย้อนหลัง) -->
     <div class="card" id="fuelBacklogCard">
       <div class="card-header" onclick="toggleCard('fuelBacklogCardBody', this)">
         <div>
-          <span class="card-header-title">🛢️ ทริปที่ยังไม่ได้ลงบิลน้ำมัน</span>
+          <span class="card-header-title">ทริปที่ยังไม่ได้ลงบิลน้ำมัน</span>
           <span class="badge-count" id="fuelBacklogBadge" style="display:none; background:var(--amber);">0</span>
           <span class="card-header-sub">รายการทริปที่ปลายทางเป็นปั๊มน้ำมันและกลับรถแล้ว แต่ยังไม่มีข้อมูลลิตร/ราคาน้ำมัน — เติมย้อนหลังได้จากที่นี่</span>
         </div>
@@ -430,11 +430,11 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
           <div style="font-size:12.5px; color:var(--text-mid); line-height:1.6;">
             ไม่เจอทริปที่ต้องการในรายการด้านล่าง หรือ <b>ไม่มีทริปนี้บันทึกไว้เลย</b> (เช่น พขร. ลืมกดออกรถ/กลับรถทั้งทริป มีแต่ใบเสร็จน้ำมัน)?
           </div>
-          <button class="btn btn-primary" onclick="openAddFuelModal()" style="white-space:nowrap;">➕ เพิ่มรายการน้ำมันย้อนหลัง (ไม่มีทริปเดิม)</button>
+          <button class="btn btn-primary" onclick="openAddFuelModal()" style="white-space:nowrap;">เพิ่มรายการน้ำมันย้อนหลัง (ไม่มีทริปเดิม)</button>
         </div>
-        <!-- ✅ NEW: ตัวกรอง/ค้นหา + จัดกลุ่มตามทะเบียน เพื่อลดความรกเวลามีรายการค้างเยอะ -->
+        <!-- NEW: ตัวกรอง/ค้นหา + จัดกลุ่มตามทะเบียน เพื่อลดความรกเวลามีรายการค้างเยอะ -->
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-          <input type="text" id="fbSearch" placeholder="🔍 ค้นหา: ทะเบียน / พขร. / ปลายทาง..." oninput="renderFuelBacklogFiltered()" style="flex:1; min-width:200px; padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:13px;">
+          <input type="text" id="fbSearch" placeholder="ค้นหา: ทะเบียน / พขร. / ปลายทาง..." oninput="renderFuelBacklogFiltered()" style="flex:1; min-width:200px; padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:13px;">
           <input type="date" id="fbFrom" onchange="renderFuelBacklogFiltered()" style="padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:13px;">
           <span style="font-size:12px; color:var(--text-light);">ถึง</span>
           <input type="date" id="fbTo" onchange="renderFuelBacklogFiltered()" style="padding:9px 12px; border:1.5px solid var(--border); border-radius:var(--radius-sm); font-family:inherit; font-size:13px;">
@@ -508,20 +508,20 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
         <div class="form-group"><label>เวลากลับ</label><input type="time" id="edTimeIn"></div>
         <div class="form-group span2"><label>จุดขอใช้รถ</label><input type="text" id="edPickup" placeholder="เช่น หน้าอาคารผู้ป่วยนอก"></div>
         <div class="form-group span2" style="border-top:1.5px dashed var(--border); padding-top:12px; margin-top:2px;">
-          <label style="color:var(--teal); font-weight:700;">🛢️ ข้อมูลน้ำมัน (กรอกเพื่อลงบิลย้อนหลัง ถ้ายังไม่มี)</label>
+          <label style="color:var(--teal); font-weight:700;">ข้อมูลน้ำมัน (กรอกเพื่อลงบิลย้อนหลัง ถ้ายังไม่มี)</label>
         </div>
-        <div class="form-group span2" style="font-size:12px; font-weight:700; color:var(--text-mid);">⬆️ เติมตอนออกรถ</div>
+        <div class="form-group span2" style="font-size:12px; font-weight:700; color:var(--text-mid);">⬆ เติมตอนออกรถ</div>
         <div class="form-group"><label>น้ำมันที่เติม (ลิตร)</label><input type="number" id="edFuelLiters" min="0" max="500" step="0.01" placeholder="เช่น 25.5" oninput="updateFuelTotal()"></div>
         <div class="form-group"><label>ราคาน้ำมัน (บาท)</label><input type="number" id="edFuelPrice" min="0" step="1" placeholder="เช่น 950" oninput="updateFuelTotal()"></div>
-        <div class="form-group span2" style="font-size:12px; font-weight:700; color:var(--text-mid);">⬇️ เติมตอนกลับ (คอลัมน์ "ลิตรเติมขากลับ" / "ราคาเติมขากลับ" — หน้าประวัติรวมกับตอนออกแสดงเป็นยอดเดียว)</div>
+        <div class="form-group span2" style="font-size:12px; font-weight:700; color:var(--text-mid);">⬇ เติมตอนกลับ (คอลัมน์ "ลิตรเติมขากลับ" / "ราคาเติมขากลับ" — หน้าประวัติรวมกับตอนออกแสดงเป็นยอดเดียว)</div>
         <div class="form-group"><label>ลิตรที่เติมตอนกลับ</label><input type="number" id="edRetFuelLiters" min="0" max="500" step="0.01" placeholder="เช่น 24.08" oninput="updateFuelTotal()"></div>
         <div class="form-group"><label>ราคาที่เติมตอนกลับ (บาท)</label><input type="number" id="edRetFuelPrice" min="0" step="1" placeholder="เช่น 1000" oninput="updateFuelTotal()"></div>
         <div class="form-group span2" id="edFuelTotal" style="font-size:12.5px; font-weight:700; color:var(--success); display:none;"></div>
         <div class="form-group span2" id="edFuelHint" style="display:none; font-size:12.5px; font-weight:600; color:var(--amber); background:var(--amber-soft); padding:7px 10px; border-radius:var(--radius-sm);"></div>
         <label class="form-group span2" style="flex-direction:row; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--text-mid); cursor:pointer;"><input type="checkbox" id="edNoFuel" onchange="toggleEdNoFuel()" style="width:16px; height:16px; padding:0;"> ไม่ได้เติมน้ำมันจริงในทริปนี้ (บันทึกเป็น "ไม่เติม")</label>
-        <div class="form-group span2" style="font-size:12px; color:var(--text-light);">💡 ถ้ามีรูปบิลน้ำมันด้วย ให้แนบเพิ่มได้จากแท็บ "รูปบิลน้ำมันออกรถ / ขากลับ" ด้านล่าง</div>
+        <div class="form-group span2" style="font-size:12px; color:var(--text-light);">ถ้ามีรูปบิลน้ำมันด้วย ให้แนบเพิ่มได้จากแท็บ "รูปบิลน้ำมันออกรถ / ขากลับ" ด้านล่าง</div>
         <div class="form-group span2"><label>หมายเหตุ</label><input type="text" id="edNote"></div>
-        <div class="form-group span2" id="edOdoWarning" style="display:none; color:var(--danger); font-size:12.5px; font-weight:600;">⚠️ เลขไมล์ปลายต้องไม่น้อยกว่าเลขไมล์ต้น</div>
+        <div class="form-group span2" id="edOdoWarning" style="display:none; color:var(--danger); font-size:12.5px; font-weight:600;">⚠ เลขไมล์ปลายต้องไม่น้อยกว่าเลขไมล์ต้น</div>
         <div class="form-group span2">
           <label>เหตุผลในการแก้ไข <span style="color:var(--danger);">*</span></label>
           <textarea id="edReason" placeholder="เช่น พขร. ลืมลงเลขไมล์ปลาย, พิมพ์เลขไมล์ผิด ฯลฯ"></textarea>
@@ -530,7 +530,7 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
 
       <!-- ═══ แนบรูปย้อนหลัง ═══ -->
       <div class="photo-section">
-        <div class="photo-section-title">📷 แนบรูปย้อนหลัง</div>
+        <div class="photo-section-title">แนบรูปย้อนหลัง</div>
         <div class="photo-section-sub">ใช้ในกรณีที่ทริปนี้ยังไม่มีรูป หรือลืมถ่ายรูปตอนออก/กลับรถ — เลือกประเภทรูปแล้วแนบเพิ่มได้เลย รูปจะถูกบันทึกทันทีโดยไม่ต้องกด "บันทึก" ด้านบน</div>
 
         <div class="photo-cat-tabs" id="photoCatTabs">
@@ -559,11 +559,11 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
   </div>
 </div>
 
-<!-- ✅ NEW: Add fuel-only backlog entry modal — สำหรับกรณี "ไม่มีทริปนี้บันทึกไว้เลย" -->
+<!-- NEW: Add fuel-only backlog entry modal — สำหรับกรณี "ไม่มีทริปนี้บันทึกไว้เลย" -->
 <div class="modal-overlay" id="addFuelModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>🛢️ เพิ่มรายการเติมน้ำมันย้อนหลัง</h3>
+      <h3>เพิ่มรายการเติมน้ำมันย้อนหลัง</h3>
       <button class="modal-close" onclick="closeAddFuelModal()">×</button>
     </div>
     <div class="modal-body">
@@ -573,7 +573,7 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
         ระบบจะสร้างรายการใหม่ให้โดยไม่กระทบระยะทาง/สถานะรถปัจจุบัน — ถ้าทริปมีอยู่แล้วในตารางด้านล่าง
         ให้กด "แก้ไข" ที่แถวนั้นแทน จะแม่นยำกว่า
       </div>
-      <!-- ✅ NEW: คำเตือนบิลน้ำมันซ้ำซ้อน — โชว์ทันทีตอนกรอกวันที่/ทะเบียน ก่อนกดบันทึกจริง -->
+      <!-- NEW: คำเตือนบิลน้ำมันซ้ำซ้อน — โชว์ทันทีตอนกรอกวันที่/ทะเบียน ก่อนกดบันทึกจริง -->
       <div id="afDupWarning" style="display:none; background:#fff3e0; border:1px solid var(--amber, #f0ad4e); border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:12.5px; color:#7a4a00; white-space:pre-line; line-height:1.6;"></div>
       <div class="form-grid">
         <div class="form-group"><label>วันที่เติมน้ำมัน <span style="color:var(--danger);">*</span></label><input type="date" id="afDate" oninput="scheduleAfDupCheck()" onchange="scheduleAfDupCheck()"></div>
@@ -600,7 +600,7 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
 <div class="modal-overlay" id="deleteModal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>🗑️ ลบทริปนี้</h3>
+      <h3>ลบทริปนี้</h3>
       <button class="modal-close" onclick="closeDeleteModal()">×</button>
     </div>
     <div class="modal-body">
@@ -622,7 +622,7 @@ body { font-family: 'Noto Sans Thai', sans-serif; background: var(--bg); color: 
 
 
 <script>
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 
 let role = 'driver';        // 'driver' | 'admin'
 let currentUserName = '';   // ชื่อ พขร. ที่เลือก หรือ 'แอดมิน' เมื่อเป็นแอดมิน
@@ -757,7 +757,7 @@ function enterApp() {
   document.getElementById('appScreen').classList.add('show');
   const chip = document.getElementById('sessionChip');
   chip.classList.add('show');
-  chip.innerHTML = (role === 'admin' ? '🔑 แอดมิน' : '🧑‍✈️ ' + escHtml(currentUserName)) + ' <button onclick="location.reload()">ออกจากระบบ</button>';
+  chip.innerHTML = (role === 'admin' ? 'แอดมิน' : '' + escHtml(currentUserName)) + ' <button onclick="location.reload()">ออกจากระบบ</button>';
   if (role === 'admin') {
     document.getElementById('pendingCard').style.display = 'block';
     loadPendingEdits();
@@ -799,7 +799,7 @@ function tripHasNoFuel(t) {
 function toYMD(v) {
   if (!v) return '';
   const s = String(v).trim();
-  // ✅ FIX: เดิมใช้ new Date(v) ตรงๆ ซึ่ง parse รูปแบบ "dd/MM/yyyy" หรือ "dd/MM/yyyy HH:mm:ss"
+  // FIX: เดิมใช้ new Date(v) ตรงๆ ซึ่ง parse รูปแบบ "dd/MM/yyyy" หรือ "dd/MM/yyyy HH:mm:ss"
   // ที่ getMileData() ส่งมาจริง (เช่น "13/07/2026 00:00:00") ไม่ได้ → คืนค่าว่างเสมอ
   // ทำให้คอลัมน์ "วันที่" ในตารางว่างเปล่าทุกแถว
   // รองรับ dd/MM/yyyy (มีเวลาต่อท้ายหรือไม่ก็ได้) ก่อน
@@ -825,7 +825,7 @@ function renderTrips() {
   const noFuelOnly = document.getElementById('fNoFuel').checked;
   const tbody = document.getElementById('tripTbody');
 
-  // ✅ FIX: เดิมเทียบ String(t['วันที่']) ตรงๆ (รูปแบบ dd/MM/yyyy) ซึ่งเรียงลำดับผิด
+  // FIX: เดิมเทียบ String(t['วันที่']) ตรงๆ (รูปแบบ dd/MM/yyyy) ซึ่งเรียงลำดับผิด
   // เพราะเทียบแบบ string ไม่ใช่แบบวันที่จริง (เช่น "31/01/2026" มาก่อน "05/02/2026" ทั้งที่ 05/02 ใหม่กว่า)
   // ใหม่: แปลงเป็น yyyy-MM-dd ก่อนเทียบ ซึ่งเรียงแบบ string ได้ถูกต้องตรงกับลำดับวันที่จริง
   let rows = allTrips.slice().sort((a, b) => toYMD(b['วันที่']).localeCompare(toYMD(a['วันที่'])));
@@ -883,7 +883,7 @@ function renderTrips() {
 
 // ════════════════════════════════════════════════════════════
 //  FUEL BACKLOG — ทริปที่ยังไม่ได้ลงบิลน้ำมัน (สำหรับเติมย้อนหลัง)
-//  ✅ NEW: จัดกลุ่มตามทะเบียนรถ + ค้นหา/กรองวันที่ + จำกัดจำนวนแถวต่อกลุ่ม
+//  NEW: จัดกลุ่มตามทะเบียนรถ + ค้นหา/กรองวันที่ + จำกัดจำนวนแถวต่อกลุ่ม
 //  แก้ปัญหาเดิมที่โชว์ทุกแถว (หลักร้อย-พัน) เป็น list ยาวรวดเดียวจนหาอะไรไม่เจอ
 // ════════════════════════════════════════════════════════════
 let fuelBacklogAll = [];              // ข้อมูลดิบทั้งหมดจาก server (ไม่กรอง)
@@ -942,7 +942,7 @@ function renderFuelBacklogFiltered() {
   const countEl = document.getElementById('fbResultCount');
 
   if (!fuelBacklogAll.length) {
-    listEl.innerHTML = '<div class="loading-note">✅ ทุกทริปมีข้อมูลน้ำมันครบแล้ว</div>';
+    listEl.innerHTML = '<div class="loading-note">ทุกทริปมีข้อมูลน้ำมันครบแล้ว</div>';
     if (countEl) countEl.textContent = '';
     return;
   }
@@ -997,7 +997,7 @@ function renderFuelBacklogFiltered() {
         +   '<div>' + escHtml(SandDate.date(r.date) || r.date) + ' · ' + escHtml(r.driver || '—') + ' → ' + escHtml(r.dest || '—') + '</div>'
         + '</div>'
         + '<div class="pending-actions">'
-        +   '<button class="btn btn-primary" onclick="openEditModal(\'' + escHtml(r.tripId) + '\', true)">🛢️ เติมน้ำมันย้อนหลัง</button>'
+        +   '<button class="btn btn-primary" onclick="openEditModal(\'' + escHtml(r.tripId) + '\', true)">เติมน้ำมันย้อนหลัง</button>'
         + '</div>'
         + '</div>';
     }).join('');
@@ -1093,7 +1093,7 @@ function openEditModal(tripId, focusFuel) {
   document.getElementById('edOdoStart').value = editingOldValues['เลขไมล์ต้น'];
   document.getElementById('edOdoEnd').value = editingOldValues['เลขไมล์ปลาย'];
   document.getElementById('edDist').value = editingOldValues['ระยะทาง(กม.)'];
-  // ✅ FIX: 'สถานะ' ตอนนี้เป็น <select> ที่มีแค่ 2 ค่าที่ระบบยอมรับจริง
+  // FIX: 'สถานะ' ตอนนี้เป็น <select> ที่มีแค่ 2 ค่าที่ระบบยอมรับจริง
   // (กันแอดมินพิมพ์สถานะแปลกๆ ที่หน้าอื่น เช่น dashboard/startmile จะไม่รู้จักและกรองไม่เจอ)
   // ถ้าค่าที่บันทึกไว้เดิมไม่ตรงกับ 2 ค่านี้ (ข้อมูลเก่าที่อาจเพี้ยนมาก่อน) ให้ตั้งเป็น "พร้อมใช้งาน" ไว้ก่อน
   const validStatuses = ['กำลังใช้งาน', 'พร้อมใช้งาน'];
@@ -1115,7 +1115,7 @@ function openEditModal(tripId, focusFuel) {
   // เตือนเฉพาะเมื่อ marker 'auto' และยังไม่มีลิตรตอนกลับ/ตอนออกจริง (ไม่งั้นหน้านี้จะขัดกับหน้าประวัติที่รวมสองชุด)
   if (fk === 'marker' && !tripFuel(t).liters) {
     hint.style.display = 'block';
-    hint.textContent = '⚠️ ระบบตรวจพบว่าทริปนี้ไปปั๊มน้ำมัน (ค่าในชีท: "' + String(editingFuelRaw) + '") แต่ยังไม่มีจำนวนลิตรจริง — กรอกลิตร/ราคาเพื่อลงบิล หรือติ๊ก "ไม่ได้เติมน้ำมันจริง"';
+    hint.textContent = '⚠ ระบบตรวจพบว่าทริปนี้ไปปั๊มน้ำมัน (ค่าในชีท: "' + String(editingFuelRaw) + '") แต่ยังไม่มีจำนวนลิตรจริง — กรอกลิตร/ราคาเพื่อลงบิล หรือติ๊ก "ไม่ได้เติมน้ำมันจริง"';
   } else { hint.style.display = 'none'; hint.textContent = ''; }
   document.getElementById('edReason').value = '';
   recalcEdDist();
@@ -1172,14 +1172,14 @@ function closeAddFuelModal() {
   document.getElementById('addFuelModal').classList.remove('show');
 }
 
-// ✅ NEW: เช็กบิลน้ำมันซ้ำซ้อน — เก็บผลลัพธ์ล่าสุดไว้ใน afDupFound เพื่อใช้ตอนกดบันทึกจริงด้วย
+// NEW: เช็กบิลน้ำมันซ้ำซ้อน — เก็บผลลัพธ์ล่าสุดไว้ใน afDupFound เพื่อใช้ตอนกดบันทึกจริงด้วย
 let afDupFound = [];
 let afDupCheckSeq = 0;    // กันผลเก่ามาทับผลใหม่ ถ้าผู้ใช้พิมพ์เปลี่ยนวันที่/ทะเบียนเร็วๆ
 let afDupCheckTimer = null; // debounce — เช็กหลังผู้ใช้หยุดพิมพ์ ไม่ใช่ทุกตัวอักษร
 
 /**
  * scheduleAfDupCheck — เรียกทุกครั้งที่ผู้ใช้แก้ "วันที่" หรือ "ทะเบียน" (แม้ยังไม่ blur ออกจากช่อง)
- * ✅ FIX: เดิมใช้ onchange (fire ตอน blur เท่านั้น) ทำให้ถ้าผู้ใช้ลบ/พิมพ์ทะเบียนใหม่ทับโดยไม่คลิกออกจากช่อง
+ * FIX: เดิมใช้ onchange (fire ตอน blur เท่านั้น) ทำให้ถ้าผู้ใช้ลบ/พิมพ์ทะเบียนใหม่ทับโดยไม่คลิกออกจากช่อง
  * คำเตือนที่ค้างอยู่จากทะเบียน/วันที่เดิมจะไม่ถูกเช็กซ้ำหรือเคลียร์ทิ้งเลย ทำให้เห็นรายการซ้ำของทะเบียนเก่า
  * ค้างอยู่ทั้งที่กำลังกรอกทะเบียนใหม่แล้ว — เปลี่ยนมาเช็กทุกครั้งที่พิมพ์ (debounce) แทน และเคลียร์คำเตือนเดิม
  * ทิ้งทันทีที่เริ่มแก้ไข เพื่อไม่ให้ข้อมูลของทะเบียน/วันที่เดิมค้างโชว์ผิดๆ ระหว่างรอผลเช็กใหม่
@@ -1206,7 +1206,7 @@ async function checkAfDuplicate() {
 
   const seq = afDupCheckSeq; // seq ปัจจุบันถูกตั้งไว้แล้วจาก scheduleAfDupCheck() ตอนเรียกฟังก์ชันนี้
 
-  // ✅ NEW: โชว์สถานะ "กำลังตรวจสอบ..." ทันทีที่เริ่มยิงคำขอ กันดูเหมือนเว็บค้าง/ไม่ตอบสนองระหว่างรอผลจากเซิร์ฟเวอร์
+  // NEW: โชว์สถานะ "กำลังตรวจสอบ..." ทันทีที่เริ่มยิงคำขอ กันดูเหมือนเว็บค้าง/ไม่ตอบสนองระหว่างรอผลจากเซิร์ฟเวอร์
   dupWarnEl.style.display = 'block';
   dupWarnEl.style.background = '#eef2f7';
   dupWarnEl.style.borderColor = '#d5dce8';
@@ -1226,7 +1226,7 @@ async function checkAfDuplicate() {
       dupWarnEl.style.background = '#fff3e0';
       dupWarnEl.style.borderColor = '#f0ad4e';
       dupWarnEl.style.color = '#7a4a00';
-      dupWarnEl.textContent = '⚠️ ' + json.message;
+      dupWarnEl.textContent = '⚠ ' + json.message;
       dupWarnEl.style.display = 'block';
     } else {
       afDupFound = [];
@@ -1234,13 +1234,13 @@ async function checkAfDuplicate() {
     }
   } catch (err) {
     if (seq !== afDupCheckSeq) return; // ค่าฟิลด์เปลี่ยนไปแล้วระหว่างรอ — ไม่ต้องโชว์ error ของค่าเก่า
-    // ✅ FIX: เดิม catch ไม่ทำอะไรเลย ถ้าเช็กพัง (เช่น เน็ตหลุด) กล่อง "กำลังตรวจสอบ..." จะค้างอยู่แบบนั้นตลอดไป
+    // FIX: เดิม catch ไม่ทำอะไรเลย ถ้าเช็กพัง (เช่น เน็ตหลุด) กล่อง "กำลังตรวจสอบ..." จะค้างอยู่แบบนั้นตลอดไป
     // ดูเหมือนเว็บค้าง — ตอนนี้เปลี่ยนเป็นแจ้งชัดเจนว่าตรวจสอบไม่สำเร็จ แต่ไม่บล็อกไม่ให้กรอก/บันทึกต่อ
     afDupFound = [];
     dupWarnEl.style.background = '#fdecea';
     dupWarnEl.style.borderColor = '#c0392b';
     dupWarnEl.style.color = '#c0392b';
-    dupWarnEl.textContent = '⚠️ ตรวจสอบรายการซ้ำไม่สำเร็จ (เช่น เน็ตหลุด) — ยังกรอกและบันทึกต่อได้ตามปกติ';
+    dupWarnEl.textContent = '⚠ ตรวจสอบรายการซ้ำไม่สำเร็จ (เช่น เน็ตหลุด) — ยังกรอกและบันทึกต่อได้ตามปกติ';
     dupWarnEl.style.display = 'block';
   }
 }
@@ -1256,7 +1256,7 @@ async function submitAddFuelBacklog() {
   if (!fuelLiters || Number(fuelLiters) <= 0) { showToast('กรุณาระบุจำนวนน้ำมันที่เติม (ลิตร) มากกว่า 0', 'err'); return; }
   if (!reason) { showToast('กรุณาระบุเหตุผล/ที่มาของรายการนี้', 'err'); return; }
 
-  // ✅ NEW: ถ้าเจอคำเตือนบิลซ้ำซ้อนค้างอยู่ ให้ถามยืนยันอีกครั้งก่อนบันทึกจริง (ผู้ใช้ยังยกเลิกได้)
+  // NEW: ถ้าเจอคำเตือนบิลซ้ำซ้อนค้างอยู่ ให้ถามยืนยันอีกครั้งก่อนบันทึกจริง (ผู้ใช้ยังยกเลิกได้)
   let confirmDuplicate = false;
   if (afDupFound.length > 0) {
     const ok = confirm('พบว่าทะเบียนนี้มีบิลน้ำมันลงไว้แล้วใกล้เคียงวันที่นี้ ต้องการบันทึกรายการนี้เพิ่ม (ซ้อนกับรายการเดิม) หรือไม่?');
@@ -1288,7 +1288,7 @@ async function submitAddFuelBacklog() {
       body: JSON.stringify(payload)
     });
     const json = await res.json();
-    // ✅ NEW: เผื่อกรณี frontend ไม่ทันเช็ก (หรือมีคนอื่นลงบิลแทรกมาระหว่างนั้น) — backend เช็กซ้ำอีกชั้น
+    // NEW: เผื่อกรณี frontend ไม่ทันเช็ก (หรือมีคนอื่นลงบิลแทรกมาระหว่างนั้น) — backend เช็กซ้ำอีกชั้น
     // ถ้าเจอซ้ำและยังไม่ได้ confirm ให้ถามยืนยันแล้วส่งซ้ำอีกครั้งพร้อม confirmDuplicate:true
     if (json && json.status === 'confirm_needed') {
       restoreBtn(btn);
@@ -1321,7 +1321,7 @@ async function submitAddFuelBacklog() {
 }
 
 /** คำนวณ "ระยะทาง (กม.)" อัตโนมัติจาก เลขไมล์ต้น/ปลาย ทุกครั้งที่มีการแก้ไขค่าใดค่าหนึ่ง
- *  ✅ FIX: เดิมช่อง "ระยะทาง (กม.)" เป็น text ที่แก้เองได้อิสระ — แอดมินอาจพิมพ์ระยะทาง
+ *  FIX: เดิมช่อง "ระยะทาง (กม.)" เป็น text ที่แก้เองได้อิสระ — แอดมินอาจพิมพ์ระยะทาง
  *  ที่ไม่ตรงกับผลต่างของเลขไมล์จริง ทำให้ข้อมูลไม่สอดคล้องกัน (เช่น เลขไมล์ต่างกัน 50 กม.
  *  แต่ระยะทางที่บันทึกบอก 20 กม.) เปลี่ยนเป็นคำนวณให้เสมอ + แจ้งเตือนถ้าเลขไมล์ปลาย < เลขไมล์ต้น */
 function recalcEdDist() {
@@ -1352,7 +1352,7 @@ async function submitEdit() {
   const reason = document.getElementById('edReason').value.trim();
   if (!reason) { showToast('กรุณาระบุเหตุผลในการแก้ไข', 'err'); return; }
 
-  // ✅ FIX: กันส่งข้อมูลที่ไม่สอดคล้องกัน (เลขไมล์ปลาย < เลขไมล์ต้น) ตั้งแต่ฝั่งหน้าเว็บ
+  // FIX: กันส่งข้อมูลที่ไม่สอดคล้องกัน (เลขไมล์ปลาย < เลขไมล์ต้น) ตั้งแต่ฝั่งหน้าเว็บ
   // ก่อนหน้านี้ไม่มีการตรวจเลย ปล่อยให้เขียนระยะทางติดลบ/ผิดพลาดลง MileLog ได้
   if (!recalcEdDist()) {
     showToast('เลขไมล์ปลายต้องไม่น้อยกว่าเลขไมล์ต้น กรุณาแก้ไขก่อนบันทึก', 'err');
@@ -1709,12 +1709,12 @@ function renderPendingEdits(list) {
     let diffRows;
     if (isDelete) {
       const snap = r.oldValues || {};
-      diffRows = '<div style="color:var(--danger); font-weight:700; margin-bottom:6px;">🗑️ ต้องการลบทริปนี้ทั้งหมด</div>'
+      diffRows = '<div style="color:var(--danger); font-weight:700; margin-bottom:6px;">ต้องการลบทริปนี้ทั้งหมด</div>'
         + '<div>วันที่: ' + escHtml(SandDate.date(snap['วันที่']) || snap['วันที่']) + ' · ' + escHtml(snap['พนักงานขับรถ']) + ' → ' + escHtml(snap['ปลายทาง']) + '</div>'
         + '<div>ไมล์ ' + escHtml(snap['เลขไมล์ต้น']) + ' - ' + escHtml(snap['เลขไมล์ปลาย']) + ' (' + escHtml(snap['ระยะทาง(กม.)']) + ' กม.)</div>';
     } else if (isAddFuel) {
       const f = r.newValues || {};
-      diffRows = '<div style="color:var(--teal); font-weight:700; margin-bottom:6px;">🛢️ เพิ่มรายการน้ำมันย้อนหลังใหม่ (ไม่มีทริปเดิม)</div>'
+      diffRows = '<div style="color:var(--teal); font-weight:700; margin-bottom:6px;">เพิ่มรายการน้ำมันย้อนหลังใหม่ (ไม่มีทริปเดิม)</div>'
         + '<div>วันที่: ' + escHtml(SandDate.date(f.date) || f.date) + ' · ทะเบียน: ' + escHtml(f.plate) + (f.driver ? ' · พขร.: ' + escHtml(f.driver) : '') + '</div>'
         + '<div>เติม ' + escHtml(f.fuelLiters) + ' ลิตร' + (f.fuelPrice ? ' · ' + escHtml(f.fuelPrice) + ' บาท' : '') + (f.odoAt ? ' · เลขไมล์ ' + escHtml(f.odoAt) : '') + '</div>'
         + (f.note ? '<div>หมายเหตุ: ' + escHtml(f.note) + '</div>' : '');

@@ -1139,14 +1139,14 @@ body {
   #fuelTrackerGrid { grid-template-columns: 1fr !important; }
   /* card-body padding reduction */
   .card-body { padding: 12px; }
-  /* ✅ NEW: กัน iOS ซูมจอตอน focus input/select ทั่วหน้า (รวม input type=date/month ที่ font-size เดิม < 16px) */
+  /* NEW: กัน iOS ซูมจอตอน focus input/select ทั่วหน้า (รวม input type=date/month ที่ font-size เดิม < 16px) */
   input, select { font-size: 16px !important; }
 }
 @media(max-width:480px) {
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .live-veh-grid { grid-template-columns: 1fr 1fr; }
   .filter-bar { padding: 10px 12px; gap: 6px; }
-  /* ✅ FIX: เดิมลด font-size เหลือ 12px ตรงนี้ ทำให้ iOS ซูมจอทุกครั้งที่แตะช่องนี้ (เกณฑ์ iOS คือ >=16px) */
+  /* FIX: เดิมลด font-size เหลือ 12px ตรงนี้ ทำให้ iOS ซูมจอทุกครั้งที่แตะช่องนี้ (เกณฑ์ iOS คือ >=16px) */
   .filter-bar select, .filter-bar input { font-size: 16px; padding: 8px 10px; }
   .filter-actions { width: 100%; }
 }
@@ -2339,7 +2339,7 @@ function logoutDash() {
     function escJs(v) {
       return esc(String(v == null ? '' : v).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
     }
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 
 // ── เร่งการโหลดแรกเข้า ──────────────────────────────────────────────
 // เดิม startDashboard ยิงคำขอ Apps Script ต่อคิวทีละอัน (และ getVehicles/getMileData ซ้ำ) → เวลารอบวกกันหมด
@@ -2634,10 +2634,10 @@ function renderKPIs(data) {
       return nd === todayStr && r.fuelFill === 'เติม';
     }).map(r => extractPlate(r.carType))
   );
-  // ✅ v2.1: รวม plate ที่ตรวจจับอัตโนมัติจาก MileLog ปลายทาง (auto marker)
+  // v2.1: รวม plate ที่ตรวจจับอัตโนมัติจาก MileLog ปลายทาง (auto marker)
   const fueledAutoPlates = new Set(
     (_mileLogToday || []).filter(r => {
-      const f = tripFuel(r);                          // ✅ รวมน้ำมันตอนกลับด้วย
+      const f = tripFuel(r);                          // รวมน้ำมันตอนกลับด้วย
       return fuelMarker(r) === 'auto' || f.liters > 0 || f.price > 0;
     }).map(r => String(r['ทะเบียน/รถ'] || '').split(' ')[0].trim()).filter(Boolean)
   );
@@ -3024,7 +3024,7 @@ function openMissingCheckModal(plate) {
     `ช่วงวันที่ ${formatThaiDate(start)} — ${formatThaiDate(end)} (นับเฉพาะวันจันทร์-ศุกร์)`;
   const responsible = getVehicleResponsible(plate);
   document.getElementById('mc-responsible').textContent =
-    responsible ? `👤 ผู้รับผิดชอบ: ${responsible}` : '';
+    responsible ? `ผู้รับผิดชอบ: ${responsible}` : '';
   document.getElementById('mc-summary').innerHTML =
     `ตรวจแล้ว <b style="color:var(--success);">${checkedOnRange}</b> วัน จากทั้งหมด <b>${allDays.length}</b> วันทำการ · ` +
     `ไม่ได้ตรวจ <b style="color:var(--danger);">${missingDays.length}</b> วัน`;
@@ -3064,7 +3064,7 @@ function renderFuelSummary(_unused) {
 
   // ดึงจาก MileLog — เฉพาะแถวที่มีการเติมน้ำมัน
   const mileRows = (_mileLogAll || []).filter(r => {
-    // ✅ FIX: นับเฉพาะทริปที่มีลิตร/ราคาจริง (ตอนออก+ตอนกลับ) — เดิมนับทริป 'auto'/'ไม่เติม' ด้วย และตกหล่นทริปที่เติมตอนกลับ
+    // FIX: นับเฉพาะทริปที่มีลิตร/ราคาจริง (ตอนออก+ตอนกลับ) — เดิมนับทริป 'auto'/'ไม่เติม' ด้วย และตกหล่นทริปที่เติมตอนกลับ
     const _f = tripFuel(r);
     if (!_f.liters && !_f.price) return false;
     if (monF) {
@@ -3075,7 +3075,7 @@ function renderFuelSummary(_unused) {
     return true;
   });
 
-  // ✅ NEW: ระยะทางรวมที่รถแต่ละคัน "วิ่งจริง" ในช่วงเวลาเดียวกัน — ต้องนับจากทริปทั้งหมด
+  // NEW: ระยะทางรวมที่รถแต่ละคัน "วิ่งจริง" ในช่วงเวลาเดียวกัน — ต้องนับจากทริปทั้งหมด
   // ไม่ใช่แค่ทริปที่เติมน้ำมัน ไม่งั้นอัตราสิ้นเปลืองจะคลาดเคลื่อนมาก (ทริปที่ไม่ได้เติมน้ำมันก็ยังกินน้ำมันอยู่)
   const distByPlate = {};
   (_mileLogAll || []).forEach(r => {
@@ -3368,7 +3368,7 @@ function renderFuelCostSummary(dateStr) {
     const plate  = raw.split(' ')[0].trim();
     if (!plate) return;
 
-    const _tf = tripFuel(t);          // ✅ ตอนออก + ตอนกลับ (เดิม parseFloat('auto') = NaN และไม่อ่านตอนกลับ)
+    const _tf = tripFuel(t);          // ตอนออก + ตอนกลับ (เดิม parseFloat('auto') = NaN และไม่อ่านตอนกลับ)
     const liters = _tf.liters;
     const price  = _tf.price;
     if (!liters && !price) return; // ไม่มีการเติม
@@ -3686,7 +3686,7 @@ function renderRecentRecords(data) {
   const btn = document.getElementById('issueFilterBtn');
   if (btn) {
     const issuesTotal = data.filter(r => issueCount(r) > 0).length;
-    btn.textContent = showOnlyIssues ? `✕ แสดงทั้งหมด (${issuesTotal} ปัญหา)` : `🔺 เฉพาะที่มีปัญหา (${issuesTotal})`;
+    btn.textContent = showOnlyIssues ? `✕ แสดงทั้งหมด (${issuesTotal} ปัญหา)` : `เฉพาะที่มีปัญหา (${issuesTotal})`;
     btn.style.background = showOnlyIssues ? 'var(--danger)' : 'rgba(255,255,255,.10)';
     btn.style.borderColor = showOnlyIssues ? 'var(--danger)' : 'rgba(255,255,255,.14)';
     btn.style.color = '#fff';
@@ -4370,7 +4370,7 @@ function renderFuelTrackerFromCheckLog() {
     const nd = r._normDate || normalizeInspDate(r.inspDate || r.timestamp || '');
     return nd === todayStr;
   });
-  // ✅ FIX: cross-match รูปบิลน้ำมันจาก _mileLogToday เพื่อให้ card แสดงรูปได้
+  // FIX: cross-match รูปบิลน้ำมันจาก _mileLogToday เพื่อให้ card แสดงรูปได้
   const mileFuelPhotoMap = {};
   (_mileLogToday || []).forEach(r => {
     const plate = String(r['\u0e17\u0e30\u0e40บียน/รถ'] || r['carType'] || '').split(' ')[0].trim();
@@ -4426,10 +4426,10 @@ function renderFuelTracker(json) {
   const cards = ALL_VEHICLES.map(v => {
     const fd = fueledMap[v.plate];
     const filled = !!fd;
-    const sourceLabel = fd?.source === 'check' ? '🔍 ตรวจรถ'
-      : fd?.source === 'mile' ? '🚗 ออกรถ (มีบิล)'
+    const sourceLabel = fd?.source === 'check' ? 'ตรวจรถ'
+      : fd?.source === 'mile' ? 'ออกรถ (มีบิล)'
       : fd?.source === 'destination'
-        ? ('⛽ ตรวจจับอัตโนมัติ' + (fd?.destination ? ' · ' + esc(String(fd.destination).substring(0, 16)) : ''))
+        ? ('ตรวจจับอัตโนมัติ' + (fd?.destination ? ' · ' + esc(String(fd.destination).substring(0, 16)) : ''))
       : '';
     const litersLabel = fd?.fuelLiters ? fd.fuelLiters + ' ลิตร' : '';
     const priceLabel  = fd?.fuelPrice  ? parseFloat(fd.fuelPrice).toLocaleString() + ' บาท' : '';
@@ -4463,8 +4463,8 @@ function renderFuelTracker(json) {
              ${label}
            </a>`;
       }
-      const outBtn    = makeBillBtn(fd?.fuelPhotoUrl,        '🚗 ขาไป');
-      const returnBtn = makeBillBtn(fd?.returnFuelPhotoUrl,  '🏠 ขากลับ');
+      const outBtn    = makeBillBtn(fd?.fuelPhotoUrl,        'ขาไป');
+      const returnBtn = makeBillBtn(fd?.returnFuelPhotoUrl,  'ขากลับ');
       const noBill    = (!outBtn && !returnBtn)
         ? `<div class="ft-no-bill">
              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
@@ -4522,7 +4522,7 @@ function renderFuelTrackerFromMileLog() {
   // กรอง MileLog วันนี้ที่มีการเติมน้ำมัน (น้ำมันที่เติม(ลิตร) มีค่า หรือ = 'ใช่')
   const todayFueled = [];
   const seenPlate = new Set(); // kept for backward compat
-  const plateFuelAccum = {}; // ✅ FIX: plate → accumulated fuel info (merge ทุก trip)
+  const plateFuelAccum = {}; // FIX: plate → accumulated fuel info (merge ทุก trip)
 
   // helper: แกะ URL จาก plain URL หรือ =HYPERLINK formula
   function extractDriveUrl(val) {
@@ -4535,10 +4535,10 @@ function renderFuelTrackerFromMileLog() {
   }
 
   (_mileLogToday || []).forEach(r => {
-    // ✅ FIX: ลิตร/ราคาจริง = ตอนออก + ตอนกลับ ('auto' ไม่ใช่ลิตร, 'ไม่เติม' ไม่ใช่การเติม — เดิมถูกนับเป็นเติมและขึ้น "auto ลิตร")
+    // FIX: ลิตร/ราคาจริง = ตอนออก + ตอนกลับ ('auto' ไม่ใช่ลิตร, 'ไม่เติม' ไม่ใช่การเติม — เดิมถูกนับเป็นเติมและขึ้น "auto ลิตร")
     const _tf = tripFuel(r);
     const hasFuelVal = _tf.liters > 0 || _tf.price > 0;
-    // ✅ v2.1: รองรับ 'auto' marker จาก endMile() ที่ตรวจจับปลายทางเป็นปั๊มน้ำมัน
+    // v2.1: รองรับ 'auto' marker จาก endMile() ที่ตรวจจับปลายทางเป็นปั๊มน้ำมัน
     const hasAutoMarker = fuelMarker(r) === 'auto';
     // แยก URL ขาไป / ขากลับ อย่างชัดเจน
     const outPhotoUrl    = extractDriveUrl(r['fuelPhotoUrl'])
@@ -4550,7 +4550,7 @@ function renderFuelTrackerFromMileLog() {
                         || '';
     if (!hasFuelVal && !hasAutoMarker && !outPhotoUrl && !returnPhotoUrl) return;
     const plate = (String(r['ทะเบียน/รถ'] || r['carType'] || '')).split(' ')[0].trim();
-    // ✅ FIX: accumulate รูปข้าม trip คู่เดียวกัน (ขาไป+ขากลับ)
+    // FIX: accumulate รูปข้าม trip คู่เดียวกัน (ขาไป+ขากลับ)
     if (!plateFuelAccum[plate]) {
       plateFuelAccum[plate] = {
         carType   : r['ทะเบียน/รถ'] || r['carType'] || plate,
@@ -4695,11 +4695,11 @@ function renderLiveVehicleGrid(json) {
       if (activeTrip && Number(activeTrip['เลขไมล์ต้น']||0) > 0) {
         mileOdo      = Number(activeTrip['เลขไมล์ต้น']);
         mileOdoLabel = mileOdo.toLocaleString() + ' กม.';
-        mileOdoSub   = '🚗 ไมล์ต้น (กำลังออก)';
+        mileOdoSub   = 'ไมล์ต้น (กำลังออก)';
       } else if (withEnd.length > 0) {
         mileOdo      = Number(withEnd[0]['เลขไมล์ปลาย']);
         mileOdoLabel = mileOdo.toLocaleString() + ' กม.';
-        mileOdoSub   = '✅ ไมล์ปลาย ' + extractTimeOnly(withEnd[0]['เวลากลับ']||'');
+        mileOdoSub   = 'ไมล์ปลาย ' + extractTimeOnly(withEnd[0]['เวลากลับ']||'');
       }
     }
     // fallback → CheckLog
@@ -4707,7 +4707,7 @@ function renderLiveVehicleGrid(json) {
     const displayOdo      = mileOdo   || chkOdo;
     const displayOdoLabel = mileOdoLabel || (chkOdo ? chkOdo.toLocaleString() + ' กม.' : '');
     const displayOdoSub   = mileOdoLabel ? mileOdoSub
-                            : (chkOdo && chkData_?.inspTime ? '🔍 ตรวจ ' + extractTimeOnly(chkData_.inspTime) : '');
+                            : (chkOdo && chkData_?.inspTime ? 'ตรวจ ' + extractTimeOnly(chkData_.inspTime) : '');
     // hasIssue: ดูเฉพาะ CheckLog วันนี้เท่านั้น ไม่นับประวัติเก่า
     const todayStrHI = bkkDateStr();
     const todayRecord = (window.allData||[]).filter(r => {
@@ -5144,7 +5144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     driveBtn.id = 'driveAuthBtn';
     driveBtn.className = 'refresh-btn';
     driveBtn.style.cssText = 'background:linear-gradient(135deg,#0f9d58,#34a853);margin-left:4px;font-size:0.72rem;';
-    driveBtn.innerHTML = '📁 ตรวจสอบ Drive';
+    driveBtn.innerHTML = 'ตรวจสอบ Drive';
     driveBtn.onclick = () => checkDriveAuth(true);
     filterActions.appendChild(driveBtn);
   }
@@ -5160,20 +5160,20 @@ document.addEventListener('DOMContentLoaded', () => {
 // ══════ LIVE VEHICLE DETAIL POPUP ══════
 // หมายเหตุ: ใช้ STATUS_KEYS (ที่ตรงกับ headerToKey ใน Code.gs) แทน STATUS_KEYS_MAP ที่มี key ผิด
 const CHECK_ITEMS_LVM = [
-  { key: 'brake',         label: '🛑 ระบบเบรค' },
-  { key: 'mirror',        label: '🪟 กระจกมองข้าง' },
-  { key: 'coolant',       label: '💧 น้ำในหม้อน้ำ' },
-  { key: 'suspension',    label: '🔧 ช่วงล่าง' },
-  { key: 'oilLevel',      label: '🛢️ ระดับน้ำมันเครื่อง' },
-  { key: 'tirePressure',  label: '⚙️ ลมยาง' },
-  { key: 'headlight',     label: '💡 ไฟหน้า' },
-  { key: 'taillight',     label: '🔴 ไฟท้าย/ไฟเบรค' },
-  { key: 'reverseLight',  label: '🔦 ไฟถอย' },
-  { key: 'horn',          label: '📣 เสียงแตร' },
-  { key: 'wiper',         label: '🌧️ ที่ปัดน้ำฝน' },
-  { key: 'aircon',        label: '❄️ เครื่องปรับอากาศ' },
-  { key: 'exteriorClean', label: '🚿 ความสะอาดภายนอก' },
-  { key: 'interiorClean', label: '🧹 ความสะอาดภายใน' },
+  { key: 'brake',         label: 'ระบบเบรค' },
+  { key: 'mirror',        label: 'กระจกมองข้าง' },
+  { key: 'coolant',       label: 'น้ำในหม้อน้ำ' },
+  { key: 'suspension',    label: 'ช่วงล่าง' },
+  { key: 'oilLevel',      label: 'ระดับน้ำมันเครื่อง' },
+  { key: 'tirePressure',  label: '⚙ ลมยาง' },
+  { key: 'headlight',     label: 'ไฟหน้า' },
+  { key: 'taillight',     label: 'ไฟท้าย/ไฟเบรค' },
+  { key: 'reverseLight',  label: 'ไฟถอย' },
+  { key: 'horn',          label: 'เสียงแตร' },
+  { key: 'wiper',         label: 'ที่ปัดน้ำฝน' },
+  { key: 'aircon',        label: '❄ เครื่องปรับอากาศ' },
+  { key: 'exteriorClean', label: 'ความสะอาดภายนอก' },
+  { key: 'interiorClean', label: 'ความสะอาดภายใน' },
 ];
 
 function openLiveVehicleDetail(plate) {
@@ -5188,26 +5188,26 @@ function openLiveVehicleDetail(plate) {
   const _sheetSt = d.sheetStatus || '';
   if (d.isInUse || _sheetSt === 'กำลังใช้งาน') {
     headerBg   = 'linear-gradient(135deg,var(--navy-mid),var(--navy-light))';
-    statusLine = '🚗 กำลังออกปฏิบัติงาน' + (d.inUseData?.destination ? ' → ' + d.inUseData.destination : '');
+    statusLine = 'กำลังออกปฏิบัติงาน' + (d.inUseData?.destination ? ' → ' + d.inUseData.destination : '');
   } else if (_sheetSt === 'พร้อมใช้งาน') {
     // admin ตั้งสถานะ พร้อมใช้งาน → override hasIssue เสมอ
     headerBg   = 'linear-gradient(135deg,var(--teal),#0d9488)';
-    statusLine = '✅ สถานะ: พร้อมใช้งาน';
+    statusLine = 'สถานะ: พร้อมใช้งาน';
   } else if (_sheetSt === 'รอซ่อม') {
     headerBg   = 'linear-gradient(135deg,#991b1b,#b91c1c)';
-    statusLine = '🔧 รอซ่อมบำรุง';
+    statusLine = 'รอซ่อมบำรุง';
   } else if (_sheetSt === 'รอตรวจสภาพรถ') {
     headerBg   = 'linear-gradient(135deg,#475569,#64748b)';
-    statusLine = '⏳ รอตรวจสภาพรถ';
+    statusLine = 'รอตรวจสภาพรถ';
   } else if (d.hasIssue && d.isChecked) {
     headerBg   = 'linear-gradient(135deg,#991b1b,#ef4444)';
-    statusLine = '⚠️ ตรวจสภาพแล้ว — พบจุดผิดปกติ';
+    statusLine = '⚠ ตรวจสภาพแล้ว — พบจุดผิดปกติ';
   } else if (d.isChecked) {
     headerBg   = 'linear-gradient(135deg,var(--teal),#0d9488)';
-    statusLine = '✅ ตรวจสภาพแล้ว — พร้อมใช้งาน';
+    statusLine = 'ตรวจสภาพแล้ว — พร้อมใช้งาน';
   } else {
     headerBg   = 'linear-gradient(135deg,#475569,#94a3b8)';
-    statusLine = '⏳ ยังไม่ได้ตรวจสภาพวันนี้';
+    statusLine = 'ยังไม่ได้ตรวจสภาพวันนี้';
   }
 
   document.getElementById('lvmHeader').style.background = headerBg;
@@ -5362,7 +5362,7 @@ function openLiveVehicleDetail(plate) {
     const renderLvmCheckRow = (sk, val) => {
       if (!val || val === 'ไม่ตรวจ') {
         return `<div class="lvm-issue-item skip">
-          <span style="font-size:0.85rem;">➖</span> ${sk.label}
+          <span style="font-size:0.85rem;">•</span> ${sk.label}
           <span style="margin-left:auto;font-size:0.72rem;color:var(--text-light);">ไม่ตรวจ</span>
         </div>`;
       }
@@ -5631,7 +5631,7 @@ function confirmVehStatus() {
       _lvmPendingStatus = '';
 
       msgEl.style.color = 'var(--success)';
-      msgEl.textContent = '✅ บันทึกสถานะ "' + newStatus + '" เรียบร้อยแล้ว';
+      msgEl.textContent = 'บันทึกสถานะ "' + newStatus + '" เรียบร้อยแล้ว';
 
       // อัปเดต local map ทันที
       if (window.liveVehicleDetailMap?.[plate]) {
@@ -5654,10 +5654,10 @@ function confirmVehStatus() {
         'รอตรวจสภาพรถ': 'linear-gradient(135deg,#475569,#64748b)',
       };
       const statusLineMap = {
-        'พร้อมใช้งาน' : '✅ สถานะ: พร้อมใช้งาน',
-        'กำลังใช้งาน' : '🚗 กำลังออกปฏิบัติงาน',
-        'รอซ่อม'      : '🔧 รอซ่อมบำรุง',
-        'รอตรวจสภาพรถ': '⏳ รอตรวจสภาพรถ',
+        'พร้อมใช้งาน' : 'สถานะ: พร้อมใช้งาน',
+        'กำลังใช้งาน' : 'กำลังออกปฏิบัติงาน',
+        'รอซ่อม'      : 'รอซ่อมบำรุง',
+        'รอตรวจสภาพรถ': 'รอตรวจสภาพรถ',
       };
       document.getElementById('lvmHeader').style.background = headerBgMap[newStatus] || '';
       document.getElementById('lvmStatusLine').textContent   = statusLineMap[newStatus] || newStatus;
@@ -5686,7 +5686,7 @@ function confirmVehStatus() {
 
     } else {
       msgEl.style.color = 'var(--danger)';
-      msgEl.textContent = '❌ ' + (res.message || 'เกิดข้อผิดพลาด');
+      msgEl.textContent = '' + (res.message || 'เกิดข้อผิดพลาด');
     }
   })
   .catch(err => {
@@ -5694,7 +5694,7 @@ function confirmVehStatus() {
     submitBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ยืนยันเปลี่ยนสถานะ';
     const msgEl = document.getElementById('lvmStatusMsg');
     msgEl.style.color = 'var(--danger)';
-    msgEl.textContent = '❌ ไม่สามารถเชื่อมต่อได้: ' + err.message;
+    msgEl.textContent = 'ไม่สามารถเชื่อมต่อได้: ' + err.message;
   });
 }
 
@@ -5716,28 +5716,28 @@ const _origRenderDash = typeof renderDashboard !== 'undefined' ? renderDashboard
 
 async function checkDriveAuth(showAlert = false) {
   const btn = document.getElementById('driveAuthBtn');
-  if (btn) btn.innerHTML = '⏳ กำลังตรวจสอบ...';
+  if (btn) btn.innerHTML = 'กำลังตรวจสอบ...';
   try {
     const res  = await fetch(GAS_URL + '?action=authorizeUpload');
     const json = await res.json();
     if (json.status === 'ok' && json.authorized) {
       window._driveFolderId = json.folderId;
       if (btn) {
-        btn.innerHTML = '✅ Drive พร้อม';
+        btn.innerHTML = 'Drive พร้อม';
         btn.style.background = 'linear-gradient(135deg,#0f9d58,#34a853)';
         btn.title = `Folder ID: ${json.folderId}`;
       }
-      if (showAlert) showMockToast('✅ Drive พร้อมรับไฟล์ · ' + (json.message || ''));
+      if (showAlert) showMockToast('Drive พร้อมรับไฟล์ · ' + (json.message || ''));
     } else {
       if (btn) {
-        btn.innerHTML = '⚠️ Drive ไม่พร้อม';
+        btn.innerHTML = '⚠ Drive ไม่พร้อม';
         btn.style.background = 'linear-gradient(135deg,#f59e0b,#d97706)';
       }
-      if (showAlert) showMockToast('⚠️ Drive ไม่พร้อม: ' + (json.message || ''));
+      if (showAlert) showMockToast('⚠ Drive ไม่พร้อม: ' + (json.message || ''));
     }
   } catch (_) {
     if (btn) {
-      btn.innerHTML = '❌ Drive Error';
+      btn.innerHTML = 'Drive Error';
       btn.style.background = 'linear-gradient(135deg,#ef4444,#dc2626)';
     }
   }
@@ -5928,7 +5928,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="exp-stat-num" style="color:var(--violet);" id="expStatMileGap">—</div>
           <div class="exp-stat-lbl">กม. หายไป (ทริป)</div>
         </div>
-        <div class="exp-stat" title="✅ NEW: ไมล์ปลายทริปก่อนหน้า ไม่ตรงกับไมล์ต้นทริปถัดไปของรถคันเดียวกัน — แปลว่ามีระยะทางที่วิ่งจริงแต่ไม่มีทริปบันทึกไว้เลย นี่คือ 'ระยะหายจริง' ที่ตรงจุดที่สุด">
+        <div class="exp-stat" title="NEW: ไมล์ปลายทริปก่อนหน้า ไม่ตรงกับไมล์ต้นทริปถัดไปของรถคันเดียวกัน — แปลว่ามีระยะทางที่วิ่งจริงแต่ไม่มีทริปบันทึกไว้เลย นี่คือ 'ระยะหายจริง' ที่ตรงจุดที่สุด">
           <div class="exp-stat-num" style="color:#c0392b;" id="expStatChainGap">—</div>
           <div class="exp-stat-lbl">กม. หายจริง (ระหว่างทริป)</div>
         </div>
@@ -5942,7 +5942,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
 
-      <!-- ✅ NEW: ชี้จุดตรงๆ ว่ารถคันไหน ช่วงไหน หายมากที่สุด -->
+      <!-- NEW: ชี้จุดตรงๆ ว่ารถคันไหน ช่วงไหน หายมากที่สุด -->
       <div id="expChainTopHint" style="display:none; margin:-8px 0 16px; padding:10px 14px; background:#fdecea; border:1px solid #f5b7b1; border-radius:8px; font-size:12.5px; color:#922b21; line-height:1.6;"></div>
 
       <!-- 1. เลือกชุดข้อมูล -->
@@ -6135,7 +6135,7 @@ async function expLoadAll() {
     expLoadDataset('repair')
   ]);
 
-  // ✅ FIX: สร้าง checkIndex และ enrich ทุก mile row ทันทีหลังข้อมูลพร้อม
+  // FIX: สร้าง checkIndex และ enrich ทุก mile row ทันทีหลังข้อมูลพร้อม
   // เพื่อให้ gap fields (__gapTripNum, __gapCheckNum ฯลฯ) มีค่าก่อนที่
   // expUpdateAnalytics / expGetFilteredRows จะเรียกใช้
   _expCheckIndex = expBuildCheckIndex(EXP.cache.check || []);
@@ -6144,7 +6144,7 @@ async function expLoadAll() {
     delete r.__gapFlag;
     expEnrichMileRow(r);
   });
-  // ✅ NEW: คำนวณระยะหายจริงระหว่างทริป (ต้องทำหลัง mile โหลดครบ + เรียงตามลำดับเวลาได้)
+  // NEW: คำนวณระยะหายจริงระหว่างทริป (ต้องทำหลัง mile โหลดครบ + เรียงตามลำดับเวลาได้)
   _expChainFindings = expBuildTripChainGaps(EXP.cache.mile || []);
 
   expUpdateAnalytics();
@@ -6254,7 +6254,7 @@ function expGetLastCheckOdoBefore(checkIndex, plate, tripDate) {
 }
 
 // ══════════════════════════════════════════════════════════════
-//  ✅ NEW: ระยะหายจริงระหว่างทริป (Trip-to-Trip Chain Gap)
+//  NEW: ระยะหายจริงระหว่างทริป (Trip-to-Trip Chain Gap)
 //  ══════════════════════════════════════════════════════════════
 //  เดิมระบบตรวจ "ระยะหาย" แค่ 2 มิติ:
 //    1) ในทริปเดียวกัน: ไมล์ปลาย−ไมล์ต้น ตรงกับระยะที่บันทึกไหม (เช็คแค่ความสอดคล้องข้อมูล ไม่ใช่ระยะหายจริง)
@@ -6436,11 +6436,11 @@ function expComputeMileGap(r, checkIndex) {
   // ── Flag รวม ─────────────────────────────────────────────────
   const hasGapTrip  = gapTripNum  !== null && Math.abs(gapTripNum)  > 2;
   const hasGapCheck = gapCheckNum !== null && Math.abs(gapCheckNum) > 5;
-  let flag = '✅ ปกติ';
+  let flag = 'ปกติ';
   if (isDataError)               flag = '⚠ เลขไมล์ตรวจสภาพผิดปกติ';
-  else if (hasGapTrip && hasGapCheck) flag = '🔴 ผิดปกติทั้งคู่';
-  else if (hasGapTrip)           flag = '🟡 ระยะหาย (ออกรถ→รพ.)';
-  else if (hasGapCheck)          flag = '🟠 ระยะหาย (ก่อนออกรถ)';
+  else if (hasGapTrip && hasGapCheck) flag = 'ผิดปกติทั้งคู่';
+  else if (hasGapTrip)           flag = 'ระยะหาย (ออกรถ→รพ.)';
+  else if (hasGapCheck)          flag = 'ระยะหาย (ก่อนออกรถ)';
 
   return {
     __gapTripKm     : gapTrip,
@@ -6527,7 +6527,7 @@ function expUpdateAnalytics() {
   document.getElementById('expStatCheckGap').textContent =
     suspectTrips > 0 ? suspectTrips.toLocaleString() + ' ทริป' : '—';
 
-  // ✅ NEW: ระยะหายจริงระหว่างทริป — สรุปรวม + ชี้จุดที่แย่ที่สุดตรงๆ
+  // NEW: ระยะหายจริงระหว่างทริป — สรุปรวม + ชี้จุดที่แย่ที่สุดตรงๆ
   const totalChainGapKm = (_expChainFindings || []).reduce(function (s, f) { return s + Math.abs(f.gapKm); }, 0);
   const chainStatEl = document.getElementById('expStatChainGap');
   if (chainStatEl) {
@@ -6611,7 +6611,7 @@ function expGetFilteredRows() {
   const to   = document.getElementById('expDateTo').value;
   const issueOnly = document.getElementById('expOptIssueOnly').checked;
 
-  // ✅ FIX: enrich gap fields สำหรับ mile dataset ก่อน filter เสมอ
+  // FIX: enrich gap fields สำหรับ mile dataset ก่อน filter เสมอ
   // ป้องกันกรณีที่ expLoadAll ยังไม่ได้ enrich (เช่น data โหลดจาก cache)
   if (EXP.selectedCard === 'mile') {
     if (!_expCheckIndex) {
@@ -6863,7 +6863,7 @@ function expCellPreviewValue(r, col) {
   const v = expCellValue(r, col);
   if (col.isDriveLink && v) {
     const n = v.split('\n').filter(Boolean).length;
-    return n > 1 ? `📎 ${n} ไฟล์` : (v ? '📎 1 ไฟล์' : '');
+    return n > 1 ? `${n} ไฟล์` : (v ? '1 ไฟล์' : '');
   }
   return v;
 }
@@ -7117,7 +7117,7 @@ function expDownloadXLSX(rows, cols, addHdr, addSum) {
       { label: '6–10 กม.',   min: 6,  max: 10,  color: 'FDEBD0', hdr: 'E67E22' },  // ส้มอ่อน
       { label: '11–20 กม.',  min: 11, max: 20,  color: 'FDEDEC', hdr: 'C0392B' },  // แดงอ่อน
       { label: '20+ กม.',    min: 21, max: Infinity, color: 'F4ECF7', hdr: '7D3C98' },  // ม่วงอ่อน = ร้ายแรงมาก
-      // ✅ FIX: เดิม max:9999 ทำให้ทริปที่ระยะหายเกิน 9,999 กม. (ซึ่งเกิดจากเลขไมล์ตรวจสภาพ
+      // FIX: เดิม max:9999 ทำให้ทริปที่ระยะหายเกิน 9,999 กม. (ซึ่งเกิดจากเลขไมล์ตรวจสภาพ
       // พิมพ์ผิดหลักแสน-ล้าน) ไม่ตกอยู่ใน tier ไหนเลย จึงหายไปจากรายงานโดยไม่มีร่องรอย
       // ทั้งที่ยังถูกนับรวมใน "กม. หายไป" ของสรุปด้านบน — ทำให้ตัวเลขสรุปดูผิดปกติมหาศาล
       // โดยไม่มีทางตรวจสอบย้อนกลับได้ในรายงานเลย ตอนนี้แก้ที่ต้นตอแล้ว (กรอง outlier
@@ -7178,7 +7178,7 @@ function expDownloadXLSX(rows, cols, addHdr, addSum) {
                           rows.some(function(r){ return r.__isDataError; });
 
     if (gapRows.length === 0 && !hasAnyDataErr) {
-      gapAoa.push(['✅ ไม่พบทริปที่มีระยะหายผิดปกติในช่วงที่เลือก']);
+      gapAoa.push(['ไม่พบทริปที่มีระยะหายผิดปกติในช่วงที่เลือก']);
     } else {
       // ── แถว 0: ชื่อรายงาน ──
       gapAoa.push(['รายงานวิเคราะห์ระยะทางหาย — ระบบ SAND โรงพยาบาลสันทราย']);
@@ -7399,7 +7399,7 @@ function expDownloadXLSX(rows, cols, addHdr, addSum) {
 
     XLSX.utils.book_append_sheet(wb, wsGap, 'วิเคราะห์ระยะหาย');
 
-    // ── ✅ NEW Sheet 2b: "จุดระยะหายมากที่สุด" ──────────────────────
+    // ── NEW Sheet 2b: "จุดระยะหายมากที่สุด" ──────────────────────
     // ชี้จุดตรงๆ ว่า "รถคันไหน" "ช่วงระหว่างทริปไหน" ที่ระยะทางหายไปเยอะที่สุด
     // (ไมล์ปลายทริปก่อนหน้า ไม่ตรงกับไมล์ต้นทริปถัดไปของรถคันเดียวกัน = วิ่งจริงแต่ไม่มีทริปบันทึก)
     if (_expChainFindings && _expChainFindings.length) {
@@ -7442,7 +7442,7 @@ function expDownloadXLSX(rows, cols, addHdr, addSum) {
     }
   }
 
-  // ── ✅ NEW Sheet 3: วิเคราะห์อัตราการใช้น้ำมันรายคัน (เฉพาะ mile + checkbox เปิด) ──
+  // ── NEW Sheet 3: วิเคราะห์อัตราการใช้น้ำมันรายคัน (เฉพาะ mile + checkbox เปิด) ──
   // ตอบโจทย์ "อัตราการใช้น้ำมันเทียบกับระยะทางที่ใช้งานของรถแต่ละคัน" — สรุปเป็นรายคัน
   // ระยะทางรวม ÷ น้ำมันที่เติมรวม = กม./ลิตร (สิ้นเปลืองน้อย = ตัวเลขสูง) พร้อมเทียบกับค่ากลางกองรถ
   const addFuelSheet = document.getElementById('expOptFuelEff') &&
@@ -7456,7 +7456,7 @@ function expDownloadXLSX(rows, cols, addHdr, addSum) {
       if (!plate) return;
       if (!fuelByPlate[plate]) fuelByPlate[plate] = { trips: 0, dist: 0, liters: 0, price: 0, fillCount: 0 };
       const dist   = parseFloat(String(r['ระยะทาง(กม.)'] || 0).replace(/[^0-9.]/g, '')) || 0;
-      const _tf    = tripFuel(r);          // ✅ ตอนออก + ตอนกลับ (เดิมอ่านเฉพาะตอนออก → กม./ลิตร คลาดเคลื่อน/ไม่มีข้อมูล)
+      const _tf    = tripFuel(r);          // ตอนออก + ตอนกลับ (เดิมอ่านเฉพาะตอนออก → กม./ลิตร คลาดเคลื่อน/ไม่มีข้อมูล)
       const liters = _tf.liters;
       const price  = _tf.price;
       fuelByPlate[plate].trips += 1;
@@ -7483,7 +7483,7 @@ function expDownloadXLSX(rows, cols, addHdr, addSum) {
       else {
         const ratio = f.kmPerLiter / medianRate;
         f.status = ratio < 0.7 ? '⚠ สิ้นเปลืองผิดปกติ (ต่ำกว่าค่ากลางกองรถ)'
-                 : ratio > 1.3 ? '✅ ประหยัดกว่าค่าเฉลี่ย' : 'ปกติ';
+                 : ratio > 1.3 ? 'ประหยัดกว่าค่าเฉลี่ย' : 'ปกติ';
       }
     });
     // เรียงแย่สุดก่อน (สิ้นเปลืองมากสุด) — ไม่มีข้อมูลไปท้ายสุด
@@ -7571,7 +7571,7 @@ function expCellForSheet(r, col) {
   if (EXP_DATE_KEYS.indexOf(col.key) !== -1 || EXP_DATETIME_KEYS.indexOf(col.key) !== -1) return String(expFmtDateCell(col.key, v));
 
   // คอลัมน์ที่ควรเป็นข้อความเสมอ แม้ค่าจะดูเหมือนตัวเลข (เลขทะเบียน, รหัส, เวลา, เบอร์โทร ฯลฯ)
-  // ✅ FIX: เพิ่ม senderPhone/receiverPhone — เบอร์โทรไทยขึ้นต้นด้วย 0 เสมอ (เช่น 0800000113)
+  // FIX: เพิ่ม senderPhone/receiverPhone — เบอร์โทรไทยขึ้นต้นด้วย 0 เสมอ (เช่น 0800000113)
   // เดิมไม่อยู่ในลิสต์นี้ ทำให้ regex ด้านล่างตีความเป็นตัวเลขแล้วส่งให้ SheetJS เก็บเป็น Number
   // ซึ่ง Excel จะตัดเลข 0 นำหน้าทิ้งทันที (แสดงเป็น 891234567 แทน 0800000113) เบอร์โทรผิดทั้งหมด
   const forceTextKeys = ['carType', 'ทะเบียน/รถ', 'carPlate', 'TripID', 'id',
@@ -8476,7 +8476,7 @@ document.addEventListener('keydown', function(e) {
             mediaHtml += `<div class="fp-media-thumb" onclick="fpOpenLightbox('photo','${safeOpen}','${safeLarge}','${escHtml(fname)}')" title="${escHtml(fname)}">
               <img src="${safeThumb}" alt="${escHtml(fname)}"
                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-              <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px;background:#1a1035;">🖼️</div>
+              <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:22px;background:#1a1035;">•</div>
               <span class="fp-media-badge">IMG</span>
             </div>`;
           });

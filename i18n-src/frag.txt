@@ -30,14 +30,14 @@ O₂ ต่ำ|Low O₂
 เลือกเดือน|Select month
 เดือนนี้ — ยังไม่ครบเดือน|this month — incomplete
 กำลังโหลดรายการ…|Loading list…
-⏳ กำลังตรวจสอบ...|⏳ Checking...
+กำลังตรวจสอบ...|Checking...
 — ไม่มีรถที่กำลังออกปฏิบัติงาน —|— No vehicle currently on duty —
 — เลือกชื่อพขร. —|— Select driver name —
 ⭐ รายการจากระบบ|⭐ Items from the system
-✅ เสร็จแล้ว|✅ Done
+เสร็จแล้ว|Done
 (ไม่มีรูป)|(no photo)
 แก้ไขเวร|Edit shift
-🔄 ครั้งก่อน|🔄 Previous inspection
+ครั้งก่อน|Previous inspection
 ใช้งานได้ปกติ|Working normally
 — เลือกชื่อ —|— Select name —
 ยังไม่ได้ตรวจ|Not inspected yet

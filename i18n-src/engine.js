@@ -75,6 +75,8 @@ function fixTruncNames(s){
 var PATS=DICT.pats.map(function(p){return [new RegExp(p[0],'g'),p[1]];});
 var GLOSS=Object.create(null); DICT.gloss.forEach(function(p){ GLOSS[p[0]]=p[1]; });
 var UNITS=[[/(\d[\d,.]*)\s*คัน/g,'$1 vehicles'],[/(\d[\d,.]*)\s*กม\./g,'$1 km'],[/(\d[\d,.]*)\s*ลิตร/g,'$1 L'],[/(\d[\d,.]*)\s*ล\.(?![ก-๙])/g,'$1 L'],[/(\d[\d,.]*)\s*บาท/g,'$1 THB'],[/(\d[\d,.]*)\s*ครั้ง/g,'$1 times'],[/(\d[\d,.]*)\s*รายการ/g,'$1 items'],[/(\d[\d,.]*)\s*เที่ยว/g,'$1 trips'],[/(\d[\d,.]*)\s*นาที/g,'$1 min'],[/(\d[\d,.]*)\s*วัน(?![ก-๙])/g,'$1 days'],[/(\d[\d,.]*)\s*คน(?![ก-๙])/g,'$1 people'],[/(\d{1,2}[:.]\d{2}(?::\d{2})?)\s*น\.(?![ก-๙])/g,'$1']];
+var RC={'ก':'k','ข':'kh','ฃ':'kh','ค':'kh','ฅ':'kh','ฆ':'kh','ง':'ng','จ':'ch','ฉ':'ch','ช':'ch','ซ':'s','ฌ':'ch','ญ':'y','ฎ':'d','ฏ':'t','ฐ':'th','ฑ':'th','ฒ':'th','ณ':'n','ด':'d','ต':'t','ถ':'th','ท':'th','ธ':'th','น':'n','บ':'b','ป':'p','ผ':'ph','ฝ':'f','พ':'ph','ฟ':'f','ภ':'ph','ม':'m','ย':'y','ร':'r','ฤ':'rue','ล':'l','ฦ':'lue','ว':'w','ศ':'s','ษ':'s','ส':'s','ห':'h','ฬ':'l','อ':'o','ฮ':'h','ะ':'a','ั':'a','า':'a','ำ':'am','ิ':'i','ี':'i','ึ':'ue','ื':'ue','ุ':'u','ู':'u','เ':'e','แ':'ae','โ':'o','ใ':'ai','ไ':'ai','ๆ':'','ฯ':'','ฺ':'','฿':'THB'};
+function romanize(s){ return s.replace(/[ก-๛]+/g,function(w){ w=w.replace(/.์/g,'').replace(/([เแโใไ])([ก-ฮ])/g,'$2$1'); var o=w.split('').map(function(c){ var d=c.charCodeAt(0)-0x0E50; if(d>=0&&d<10) return String(d); return RC[c]!==undefined?RC[c]:''; }).join(''); return o.charAt(0).toUpperCase()+o.slice(1); }); }
 var cache=Object.create(null);
 function tr(raw){
   if(typeof raw!=='string'||(!TH.test(raw)&&!BEDATE.test(raw))) return raw;
@@ -98,6 +100,8 @@ function tr(raw){
     }
   }
   out=out.replace(/(^|[^\d.,])1 (Trips|trips|vehicles|items|times|days|people|Items)\b/g,function(m,p,w){ var s={Trips:'Trip',trips:'trip',vehicles:'vehicle',items:'item',Items:'Item',times:'time',days:'day',people:'person'}[w]; return p+'1 '+s; });
+  out=out.replace(/(\d+)\s*วันล่าสุด/g,'last $1 days');
+  if(TH.test(out)) out=romanize(out);
   cache[core]=out; if(window.SAND_I18N_LOG) window.SAND_I18N_LOG[core]=out; return lead+out+trail;
 }
 window.sandTr=tr;

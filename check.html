@@ -172,7 +172,7 @@ body {
 @media (max-width: 600px) {
   .field-row, .field-row.three { grid-template-columns: 1fr; }
 
-  /* ✅ NEW: มือถือ — header/ปุ่ม/ตาราง/input ปรับให้กดง่าย พิมพ์ง่าย ไม่ล้นจอ */
+  /* NEW: มือถือ — header/ปุ่ม/ตาราง/input ปรับให้กดง่าย พิมพ์ง่าย ไม่ล้นจอ */
   .header-inner { padding: 0 12px; gap: 8px; }
   .header-titles .main-title { font-size: 12.5px; }
   .header-titles .sub-title { font-size: 10px; }
@@ -614,7 +614,7 @@ textarea { resize: vertical; min-height: 80px; }
 .check-table tr.ems-row:nth-child(even) { background: rgba(0,122,110,0.07) !important; }
 .check-table tr.ems-row td:first-child { color: var(--teal); font-weight: 600; }
 .check-table tr.ems-row td:first-child::before {
-  content: '🚑 ';
+  content: '';
   font-size: 0.8em;
 }
 
@@ -642,7 +642,7 @@ textarea { resize: vertical; min-height: 80px; }
   background: var(--text-light); color: #fff; border-color: transparent;
 }
 
-/* ⚡ MOBILE-FIRST (v2.1) */
+/* MOBILE-FIRST (v2.1) */
 html{-webkit-text-size-adjust:100%;} button,select,input,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 @media (max-width:700px){
   input[type=text],input[type=number],input[type=tel],input[type=time],input[type=date],select,textarea{font-size:16px !important;min-height:50px;border-radius:12px;}
@@ -1045,7 +1045,7 @@ html{-webkit-text-size-adjust:100%;} button,select,input,textarea,label{touch-ac
 // ============================================================
 // CONFIG — แก้ไข URL ตรงนี้หลัง deploy Google Apps Script
 // ============================================================
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 // API_KEY removed — hidden in Proxy
 
 // ============================================================
@@ -1082,7 +1082,7 @@ function _ckLsGet(k, ttl){ try{ const o=JSON.parse(localStorage.getItem(k)||'nul
 function _ckLsSet(k, d){ try{ localStorage.setItem(k, JSON.stringify({ts:Date.now(), data:d})); }catch(_){} }
 let _ckBootstrapUnsupported = false;
 
-// ⚡ วาดรายการรถ/พขร. โดยคงค่าที่ผู้ใช้เลือกไว้แล้ว (กัน refresh ทับฟอร์มที่กรอกอยู่)
+// วาดรายการรถ/พขร. โดยคงค่าที่ผู้ใช้เลือกไว้แล้ว (กัน refresh ทับฟอร์มที่กรอกอยู่)
 function _ckApply(vehicles, driversApi, todayChecked) {
   const carEl = document.getElementById('carType'), drvEl = document.getElementById('driverName');
   const prevCar = carEl ? carEl.value : '', prevDrv = drvEl ? drvEl.value : '';
@@ -1093,7 +1093,7 @@ function _ckApply(vehicles, driversApi, todayChecked) {
 }
 
 // ── loadMasterData: โหลด vehicles + drivers + today-checked ──────────
-// ⚡ 1) วาดจากแคชเครื่องทันที  2) ดึงข้อมูลสดแบบ 1 request (getCheckBootstrap)  3) ถ้า backend เก่า → วิธีเดิม 3 request
+// 1) วาดจากแคชเครื่องทันที  2) ดึงข้อมูลสดแบบ 1 request (getCheckBootstrap)  3) ถ้า backend เก่า → วิธีเดิม 3 request
 async function loadMasterData() {
   const cached = _ckLsGet('ck_master', 10*60*1000);
   if (cached) { try { _ckApply(cached.vehicles, cached.drivers, cached.checked || []); } catch(_) {} }
@@ -1555,7 +1555,7 @@ document.getElementById('inspectionForm').addEventListener('submit', async (e) =
     const photoMsg = savedPhotos > 0 ? '<br><small style="color:var(--text-light)">แนบรูป ' + savedPhotos + ' รูปใน Google Drive</small>' : '';
     showModal('บันทึกข้อมูลเรียบร้อยแล้ว' + photoMsg);
     resetForm();
-    try { localStorage.removeItem('ck_master'); loadMasterData(); } catch(_) {}   // ⚡ รีเฟรชรายการ "ตรวจแล้ว" ทันที
+    try { localStorage.removeItem('ck_master'); loadMasterData(); } catch(_) {}   // รีเฟรชรายการ "ตรวจแล้ว" ทันที
 
   } catch (err) {
     showToast('ไม่สามารถส่งข้อมูลได้: ' + err.message, 'error');
@@ -1676,8 +1676,8 @@ async function uploadCheckPhoto(idx, name, base64, mimeType) {
     const inspDate = document.getElementById('inspDate')?.value || new Date().toISOString().slice(0, 10);
 
     const uploadPayload = JSON.stringify({
-      action    : 'uploadPhotoPost',   // ✅ แก้จาก 'uploadRepairPhoto' → ใช้ buffer ลง CheckLog
-      // ✅ เพิ่ม — ป้องกัน Unauthorized
+      action    : 'uploadPhotoPost',   // แก้จาก 'uploadRepairPhoto' → ใช้ buffer ลง CheckLog
+      // เพิ่ม — ป้องกัน Unauthorized
       subFolder : 'CheckPhotos',       // บอก GAS ว่าเป็นรูปตรวจสภาพ (ไม่ใช่ FuelReceipts)
       carType   : carType,             // ใช้สร้าง buffer key
       inspDate  : inspDate,            // ใช้สร้าง buffer key
@@ -1719,7 +1719,7 @@ function updateCheckUploadProgress() {
   const errors    = checkPhotos.filter(p => p.status === 'err').length;
   if (total === 0 || uploading === 0) {
     wrap.style.display = 'none';
-    if (errors > 0)     { note.textContent = '⚠️ อัปโหลดไม่สำเร็จ ' + errors + ' รูป — กรุณาลองใหม่'; note.style.color = 'var(--danger,#c0392b)'; }
+    if (errors > 0)     { note.textContent = '⚠ อัปโหลดไม่สำเร็จ ' + errors + ' รูป — กรุณาลองใหม่'; note.style.color = 'var(--danger,#c0392b)'; }
     else if (done > 0)  { note.textContent = '✓ อัปโหลดสำเร็จ ' + done + ' รูป'; note.style.color = 'var(--success,#1a8a4a)'; }
     else                { note.textContent = 'รูปภาพจะถูกอัปโหลดไป Google Drive อัตโนมัติ — สูงสุด 10 รูป'; note.style.color = ''; }
     return;
@@ -1798,12 +1798,12 @@ document.getElementById('carType').addEventListener('change', function() {
 // Init
 updateProgress();
 
-// ✅ REAL-TIME: poll reloadSignal ทุก 20 วินาที — ถ้า check/startMile ถูกบันทึก → auto reload หน้า
+// REAL-TIME: poll reloadSignal ทุก 20 วินาที — ถ้า check/startMile ถูกบันทึก → auto reload หน้า
 // ทำให้ผู้ตรวจเห็นสถานะรถที่อัปเดตแล้วโดยไม่ต้อง refresh มือ
 (function initCheckReloadPoll() {
   let _lastSig = null;
   const poll = async () => {
-    if (document.hidden) return;   // ⚡ แท็บเบื้องหลังไม่ poll
+    if (document.hidden) return;   // แท็บเบื้องหลังไม่ poll
     try {
       const res = await fetch(GAS_URL, {
         method: 'POST',

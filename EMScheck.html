@@ -490,7 +490,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
   .progress-wrap { top: 60px; }
   .item-name { font-size: 15px; line-height: 1.35; }
 
-  /* ✅ NEW: กัน iOS ซูมจอตอน focus input/select (font-size ต้อง >= 16px) + header ไม่ล้นจอแคบ */
+  /* NEW: กัน iOS ซูมจอตอน focus input/select (font-size ต้อง >= 16px) + header ไม่ล้นจอแคบ */
   input[type="text"], input[type="date"], input[type="time"], input[type="number"],
   select, textarea { font-size: 16px !important; }
   .header-inner { padding: 0 12px; gap: 8px; }
@@ -543,7 +543,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
 
   <!-- แดชบอร์ด EMS Check -->
   <a href="emsDashboard.html" class="dashboard-bar-btn">
-    <span class="dbb-icon">📊</span>
+    <span class="dbb-icon">•</span>
     <span class="dbb-text">
       <span class="dbb-title">แดชบอร์ด EMS Check</span>
       <span class="dbb-sub">ดูสรุปผลตรวจ อัตราความพร้อมรายคัน รายการใกล้หมดอายุ และรายงานสำหรับหัวหน้าพยาบาลฉุกเฉิน</span>
@@ -608,7 +608,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
 
   <!-- แจ้งเตือนข้อมูลเดิม / draft ค้าง -->
   <div class="info-banner" id="carryBanner">
-    <div class="info-banner-icon">🔄</div>
+    <div class="info-banner-icon">•</div>
     <div class="info-banner-text" id="carryBannerText"></div>
     <div class="info-banner-actions">
       <button class="ib-btn dismiss" onclick="dismissCarryBanner()">เริ่มตรวจใหม่</button>
@@ -616,7 +616,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
     </div>
   </div>
   <div class="info-banner draft" id="draftBanner">
-    <div class="info-banner-icon">📝</div>
+    <div class="info-banner-icon">•</div>
     <div class="info-banner-text" id="draftBannerText"></div>
     <div class="info-banner-actions">
       <button class="ib-btn dismiss" onclick="dismissDraftBanner()">ไม่เอา ลบทิ้ง</button>
@@ -626,10 +626,10 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
 
   <!-- QUICK ACTIONS -->
   <div class="quick-actions">
-    <button class="qa-btn pass" onclick="quickPassRemaining()">✅ ผ่านรายการที่เหลือทั้งหมด</button>
-    <button class="qa-btn" id="hidePassedBtn" onclick="toggleHidePassed()">👁 ซ่อนรายการที่ผ่านแล้ว</button>
+    <button class="qa-btn pass" onclick="quickPassRemaining()">ผ่านรายการที่เหลือทั้งหมด</button>
+    <button class="qa-btn" id="hidePassedBtn" onclick="toggleHidePassed()">ซ่อนรายการที่ผ่านแล้ว</button>
     <button class="qa-btn clear" onclick="clearAllStatuses()">↺ ล้างสถานะทั้งหมด</button>
-    <div class="qa-timer">⏱ <span id="sessionTimer">00:00</span></div>
+    <div class="qa-timer">•<span id="sessionTimer">00:00</span></div>
   </div>
 
   <!-- PROGRESS -->
@@ -732,7 +732,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
     <div class="cam-preview" id="camPreview"></div>
     <div class="cam-actions">
       <button class="cam-btn capture" onclick="capturePhoto()"> ถ่ายรูป</button>
-      <button class="cam-btn upload" onclick="document.getElementById('camFileInput').click()">📁 เลือกไฟล์</button>
+      <button class="cam-btn upload" onclick="document.getElementById('camFileInput').click()">เลือกไฟล์</button>
       <button class="cam-btn done" onclick="closeCamera()">เสร็จ</button>
     </div>
     <input type="file" id="camFileInput" class="cam-file-input" multiple accept="image/*" onchange="handleFileUpload(event)">
@@ -743,7 +743,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
 
 <script>
 // ─────────────────────────────────────────────
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 // const API_KEY — removed: key is now hidden inside GAS Proxy ScriptProperties
 
 // ─────────────────────────────────────────────
@@ -752,7 +752,7 @@ input:focus, select:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba
 // ─────────────────────────────────────────────
 const EMS_CATEGORIES = [
   {
-    id: 'airway', icon: '🫁', name: 'หมวดที่ 1 — อุปกรณ์ทางเดินหายใจ',
+    id: 'airway', icon: '•', name: 'หมวดที่ 1 — อุปกรณ์ทางเดินหายใจ',
     items: [
       { id:'a1', name:'กระเป๋า BVM (Bag-Valve Mask)', detail:'ผู้ใหญ่ และ เด็ก — ตรวจสอบลิ้นและวาล์ว', hasExpiry: false },
       { id:'a2', name:'Oropharyngeal Airway (OPA)', detail:'Size 0, 1, 2, 3, 4, 5 ครบ', hasExpiry: false },
@@ -765,7 +765,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'oxygen', icon: '🟦', name: 'หมวดที่ 2 — ระบบออกซิเจน',
+    id: 'oxygen', icon: '•', name: 'หมวดที่ 2 — ระบบออกซิเจน',
     items: [
       { id:'o1', name:'ถังออกซิเจนหลัก', detail:'ตรวจแรงดัน ≥ 1,200 PSI', hasExpiry: false },
       { id:'o2', name:'ถังออกซิเจนสำรอง (D-cylinder)', detail:'พร้อมใช้งาน แรงดัน ≥ 500 PSI', hasExpiry: false },
@@ -776,7 +776,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'cardiac', icon: '❤️', name: 'หมวดที่ 3 — อุปกรณ์ระบบหัวใจ',
+    id: 'cardiac', icon: '❤', name: 'หมวดที่ 3 — อุปกรณ์ระบบหัวใจ',
     items: [
       { id:'c1', name:'Defibrillator / AED', detail:'ตรวจ Self-test ผ่าน แบตเต็ม', hasExpiry: false },
       { id:'c2', name:'Monitor — ECG, SpO₂, NIBP', detail:'ตรวจ Leads, Probe, Cuff ครบ', hasExpiry: false },
@@ -786,7 +786,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'iv', icon: '💉', name: 'หมวดที่ 4 — อุปกรณ์ให้สารน้ำทางหลอดเลือด',
+    id: 'iv', icon: '•', name: 'หมวดที่ 4 — อุปกรณ์ให้สารน้ำทางหลอดเลือด',
     items: [
       { id:'iv1', name:'IV Catheter', detail:'G18, G20, G22 อย่างละ ≥ 5 ชิ้น', hasExpiry: true },
       { id:'iv2', name:'สารน้ำ NSS 0.9% 1,000 mL', detail:'≥ 4 ถุง', hasExpiry: true },
@@ -797,7 +797,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'wound', icon: '🩹', name: 'หมวดที่ 5 — อุปกรณ์ดูแลบาดแผล',
+    id: 'wound', icon: '•', name: 'หมวดที่ 5 — อุปกรณ์ดูแลบาดแผล',
     items: [
       { id:'w1', name:'Sterile Gauze ขนาดต่างๆ', detail:'4×4", 2×2" ≥ 10 ชิ้น', hasExpiry: false },
       { id:'w2', name:'Bandage (Roller Gauze)', detail:'3", 4", 6" ≥ 5 ม้วน', hasExpiry: false },
@@ -821,7 +821,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'immob', icon: '🦴', name: 'หมวดที่ 7 — อุปกรณ์พยุงดาม',
+    id: 'immob', icon: '•', name: 'หมวดที่ 7 — อุปกรณ์พยุงดาม',
     items: [
       { id:'im1', name:'Cervical Collar (Philadelphia Collar)', detail:'S, M, L ครบ', hasExpiry: false },
       { id:'im2', name:'Long Spine Board + Straps', detail:'ตรวจความแข็งแรง สายรัดครบ', hasExpiry: false },
@@ -832,7 +832,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'delivery', icon: '👶', name: 'หมวดที่ 8 — ชุดคลอดฉุกเฉิน',
+    id: 'delivery', icon: '•', name: 'หมวดที่ 8 — ชุดคลอดฉุกเฉิน',
     items: [
       { id:'del1', name:'OB Kit (Emergency Delivery Set)', detail:'ครบชุด Sterile — ตรวจวันหมดอายุ', hasExpiry: true },
       { id:'del2', name:'Baby Bulb Syringe', detail:'≥ 2 ชิ้น', hasExpiry: false },
@@ -840,14 +840,14 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'burn', icon: '🔥', name: 'หมวดที่ 9 — อุปกรณ์รักษาแผลไหม้',
+    id: 'burn', icon: '•', name: 'หมวดที่ 9 — อุปกรณ์รักษาแผลไหม้',
     items: [
       { id:'b1', name:'Burn Sheet (ผ้าสำหรับแผลไหม้)', detail:'≥ 2 ชิ้น', hasExpiry: false },
       { id:'b2', name:'Water-based Burn Gel', detail:'≥ 1 ขวด/ถุง', hasExpiry: true },
     ]
   },
   {
-    id: 'glucose', icon: '🩸', name: 'หมวดที่ 10 — อุปกรณ์ตรวจวัด',
+    id: 'glucose', icon: '•', name: 'หมวดที่ 10 — อุปกรณ์ตรวจวัด',
     items: [
       { id:'g1', name:'Glucometer พร้อม Test Strip', detail:'ตรวจสอบ Strip วันหมดอายุ', hasExpiry: true },
       { id:'g2', name:'Pulse Oximeter', detail:'ตรวจค่าและแบตเตอรี่', hasExpiry: false },
@@ -856,7 +856,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'ppe', icon: '🥼', name: 'หมวดที่ 11 — อุปกรณ์ป้องกันส่วนบุคคล (PPE)',
+    id: 'ppe', icon: '•', name: 'หมวดที่ 11 — อุปกรณ์ป้องกันส่วนบุคคล (PPE)',
     items: [
       { id:'p1', name:'ถุงมือ Nitrile (ไม่มีแป้ง)', detail:'≥ 20 คู่ ขนาด S, M, L', hasExpiry: false },
       { id:'p2', name:'หน้ากาก N95', detail:'≥ 5 ชิ้น', hasExpiry: false },
@@ -866,7 +866,7 @@ const EMS_CATEGORIES = [
     ]
   },
   {
-    id: 'docs', icon: '📄', name: 'หมวดที่ 12 — เอกสาร/ทะเบียน/อุปกรณ์รถ',
+    id: 'docs', icon: '•', name: 'หมวดที่ 12 — เอกสาร/ทะเบียน/อุปกรณ์รถ',
     items: [
       { id:'doc1', name:'แบบฟอร์ม PCR (Pre-hospital Care Report)', detail:'≥ 10 ชุด', hasExpiry: false },
       { id:'doc2', name:'ทะเบียนรถ + ใบอนุญาตขับขี่ พขร.', detail:'ยังไม่หมดอายุ', hasExpiry: true },
@@ -902,7 +902,7 @@ function buildCategories() {
         <span class="cat-icon">${cat.icon}</span>
         <span class="cat-title">${cat.name}</span>
         <span class="cat-badge" id="catBadge_${cat.id}">0/${cat.items.length}</span>
-        <button class="cat-quick-btn" onclick="event.stopPropagation(); quickPassCategory('${cat.id}')">✅ ผ่านที่เหลือ</button>
+        <button class="cat-quick-btn" onclick="event.stopPropagation(); quickPassCategory('${cat.id}')">ผ่านที่เหลือ</button>
         <svg class="cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="6 9 12 15 18 9"/>
         </svg>
@@ -914,17 +914,17 @@ function buildCategories() {
         <div class="item-main">
           <div class="item-num">${ii + 1}</div>
           <div class="item-info">
-            <div class="item-name">${item.name}<span class="carried-tag" id="carriedTag_${item.id}" style="display:none;">🔄 ครั้งก่อน</span></div>
+            <div class="item-name">${item.name}<span class="carried-tag" id="carriedTag_${item.id}" style="display:none;">ครั้งก่อน</span></div>
             <div class="item-detail">${item.detail}</div>
             ${item.hasExpiry ? `<div class="item-expiry">
-              📅 วันหมดอายุ:
+              วันหมดอายุ:
               <input type="date" id="exp_${item.id}" onchange="onExpiryChange('${item.id}', this.value)">
             </div>` : ''}
           </div>
         </div>
         <div class="item-controls">
           <div class="status-pills" id="pills_${item.id}">
-            ${[['พร้อม','✓'],['ไม่พร้อม','✕'],['ชำรุด','⚠'],['หมดอายุ','⏰'],['ขาด','⊘']].map(([s,ic]) =>
+            ${[['พร้อม','✓'],['ไม่พร้อม','✕'],['ชำรุด','⚠'],['หมดอายุ',''],['ขาด','⊘']].map(([s,ic]) =>
               `<button class="status-pill" data-status="${s}" onclick="setStatus('${item.id}', '${s}', this)">${ic} ${s}</button>`
             ).join('')}
           </div>
@@ -994,7 +994,7 @@ function onExpiryChange(itemId, val) {
   const days = Math.ceil((exp - now) / 86400000);
   if (days < 0)  setStatus(itemId, 'หมดอายุ', null);
   else if (days <= 30 && !itemStatus[itemId]) {
-    showToast(`⏰ ${getItemById(itemId)?.name || ''} — หมดอายุใน ${days} วัน`, 'error');
+    showToast(`${getItemById(itemId)?.name || ''} — หมดอายุใน ${days} วัน`, 'error');
   }
 }
 
@@ -1076,7 +1076,7 @@ function showMissingItemsModal() {
   document.getElementById('miSub').textContent = `${total} รายการ`;
 
   if (!total) {
-    body.innerHTML = `<div class="mi-empty">✅ ไม่มีรายการที่ขาด — อุปกรณ์ครบถ้วน</div>`;
+    body.innerHTML = `<div class="mi-empty">ไม่มีรายการที่ขาด — อุปกรณ์ครบถ้วน</div>`;
   } else {
     body.innerHTML = missingByCategory.map(g => `
       <div class="mi-cat-label">${g.cat.icon} ${g.cat.name}</div>
@@ -1086,7 +1086,7 @@ function showMissingItemsModal() {
           <div>
             <div class="mi-item-name">${i.name}</div>
             <div class="mi-item-detail">${i.detail}</div>
-            ${itemNotes[i.id] ? `<div class="mi-item-note">📝 ${itemNotes[i.id]}</div>` : ''}
+            ${itemNotes[i.id] ? `<div class="mi-item-note">${itemNotes[i.id]}</div>` : ''}
           </div>
         </div>
       `).join('')}
@@ -1108,7 +1108,7 @@ function quickPassRemaining() {
   if (!targets.length) { showToast('ตรวจครบทุกรายการแล้ว'); return; }
   if (!confirm(`ทำเครื่องหมาย "พร้อม" ให้รายการที่ยังไม่ได้ตรวจทั้งหมด ${targets.length} รายการ?\n(รายการที่ตรวจ/ระบุปัญหาไว้แล้วจะไม่ถูกแตะต้อง)`)) return;
   targets.forEach(id => setStatus(id, 'พร้อม', null));
-  showToast(`✅ ผ่านรายการที่เหลือ ${targets.length} รายการแล้ว`, 'success');
+  showToast(`ผ่านรายการที่เหลือ ${targets.length} รายการแล้ว`, 'success');
 }
 
 function quickPassCategory(catId) {
@@ -1117,7 +1117,7 @@ function quickPassCategory(catId) {
   const targets = cat.items.map(i => i.id).filter(id => !itemStatus[id]);
   if (!targets.length) { showToast('หมวดนี้ตรวจครบแล้ว'); return; }
   targets.forEach(id => setStatus(id, 'พร้อม', null));
-  showToast(`✅ ผ่าน "${cat.name}" ที่เหลือ ${targets.length} รายการแล้ว`, 'success');
+  showToast(`ผ่าน "${cat.name}" ที่เหลือ ${targets.length} รายการแล้ว`, 'success');
 }
 
 function clearAllStatuses() {
@@ -1138,7 +1138,7 @@ function toggleHidePassed() {
   hidePassed = !hidePassed;
   document.getElementById('categoriesWrap').classList.toggle('hide-passed', hidePassed);
   document.getElementById('hidePassedBtn').classList.toggle('toggle-active', hidePassed);
-  document.getElementById('hidePassedBtn').textContent = hidePassed ? '👁 แสดงทั้งหมด' : '👁 ซ่อนรายการที่ผ่านแล้ว';
+  document.getElementById('hidePassedBtn').textContent = hidePassed ? 'แสดงทั้งหมด' : 'ซ่อนรายการที่ผ่านแล้ว';
 }
 
 // ─────────────────────────────────────────────
@@ -1262,7 +1262,7 @@ function applyCarryForward() {
     }
   });
   document.getElementById('carryBanner').classList.remove('show');
-  showToast(`📋 นำสถานะจากครั้งก่อนมาให้แล้ว ${n} รายการ — กรุณาตรวจสอบซ้ำและปรับปรุงตามจริง`, 'success');
+  showToast(`นำสถานะจากครั้งก่อนมาให้แล้ว ${n} รายการ — กรุณาตรวจสอบซ้ำและปรับปรุงตามจริง`, 'success');
   pendingPreviousCheck = null;
   saveDraft();
 }
@@ -1497,7 +1497,7 @@ function resetForm() {
   hidePassed = false;
   document.getElementById('categoriesWrap').classList.remove('hide-passed');
   const hpBtn = document.getElementById('hidePassedBtn');
-  if (hpBtn) { hpBtn.classList.remove('toggle-active'); hpBtn.textContent = '👁 ซ่อนรายการที่ผ่านแล้ว'; }
+  if (hpBtn) { hpBtn.classList.remove('toggle-active'); hpBtn.textContent = 'ซ่อนรายการที่ผ่านแล้ว'; }
   sessionStart = Date.now();
   buildCategories();
   window.scrollTo({ top: 0, behavior: 'smooth' });

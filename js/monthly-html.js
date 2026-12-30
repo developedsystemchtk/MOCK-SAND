@@ -88,7 +88,7 @@
 
     // ── ตรวจสภาพ ──
     $('#c-kpi').innerHTML = kpi('ตรวจสภาพรถ', f0(C.checks), 'ครั้ง', delta(C.checks, D.PC.checks)) + kpi('พบความผิดปกติ', f0(C.withIssue), 'ครั้ง', C.checks ? f1(C.withIssue / C.checks * 100) + '% ของการตรวจ' : '') + kpi('รายการผิดปกติรวม', f0(C.issueItems), 'รายการ', '');
-    $('#c-bars').innerHTML = D.items.length ? bars(D.items.map(function (i) { return { name: i.name, v: i.count }; }), { unit: 'ครั้ง', c: 'var(--bad)' }) : '<p class="empty">ไม่พบรายการผิดปกติ 🎉</p>';
+    $('#c-bars').innerHTML = D.items.length ? bars(D.items.map(function (i) { return { name: i.name, v: i.count }; }), { unit: 'ครั้ง', c: 'var(--bad)' }) : '<p class="empty">ไม่พบรายการผิดปกติ </p>';
     var risk = D.vehicles.filter(function (v) { return v.issues > 0; }).sort(function (a, b) { return b.issues - a.issues; }).slice(0, 10);
     $('#c-risk').innerHTML = risk.length ? bars(risk.map(function (v) { return { name: v.plate, v: v.issues, extra: 'ตรวจ ' + v.checks + ' ครั้ง' }; }), { unit: 'ครั้งที่ผิดปกติ', c: 'var(--bad)' }) : '<p class="empty">ไม่มีรถที่พบความผิดปกติ</p>';
 
@@ -165,7 +165,7 @@
     var json = JSON.stringify(D).replace(/</g, '\\u003c');
     var tabs = [['ov', 'ภาพรวม'], ['veh', 'รถ'], ['drv', 'พขร. & ปลายทาง'], ['chk', 'ตรวจสภาพ'], ['gis', 'เส้นทาง (GIS)'], ['sat', 'ความพึงพอใจ']];
     return '<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>รายงานประจำเดือน ' + S.label + ' — SAND</title><style>' + CSS + '</style></head><body>'
-      + '<header><div class="tools"><button id="theme">🌓 โหมดมืด</button><button id="print">🖨 พิมพ์</button><button id="save">💾 บันทึกไฟล์</button></div><h1>รายงานสรุปการใช้งานระบบ SAND — ' + S.label + '</h1><p>กลุ่มงานยานพาหนะ โรงพยาบาลสันทราย · สร้างเมื่อ ' + D.made + '</p></header>'
+      + '<header><div class="tools"><button id="theme">โหมดมืด</button><button id="print">พิมพ์</button><button id="save">บันทึกไฟล์</button></div><h1>รายงานสรุปการใช้งานระบบ SAND — ' + S.label + '</h1><p>กลุ่มงานยานพาหนะ โรงพยาบาลสันทราย · สร้างเมื่อ ' + D.made + '</p></header>'
       + '<nav>' + tabs.map(function (t) { return '<button class="tab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</nav><main>'
       + '<section class="pane" id="tab-ov"><div class="grid" id="ov-kpi"></div><div class="card" style="margin-top:14px"><h2>สรุปประเด็นสำคัญ</h2><ul class="ins" id="ov-ins"></ul></div><div class="card"><h2>จำนวนเที่ยวรายวัน</h2><div id="ov-day"></div></div></section>'
       + '<section class="pane" id="tab-veh" hidden><div class="card"><div class="bar"><input id="v-q" placeholder="ค้นหาทะเบียน/ประเภท…"><select id="v-type"></select></div><div class="wrap"><table id="v-tbl"></table></div><p class="sub">คลิกที่แถวเพื่อดูรายละเอียดรถ · คลิกหัวตารางเพื่อเรียง</p><p id="v-idle" class="sub"></p></div></section>'

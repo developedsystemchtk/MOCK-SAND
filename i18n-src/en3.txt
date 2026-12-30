@@ -370,50 +370,50 @@
 890|↗ Open in Drive
 891|↺ Clear all statuses
 892|⊘ Missing items (need refill)
-893|⏱ Duration per trip
-894|⏳ Requests awaiting review
-895|⚠️ Check missing mileage
-896|⚠️ Missing / abnormal mileage entries
-897|⚠️ End odometer must not be less than start odometer
-898|✅ NEW: The previous trip's end odometer does not match the next trip's start odometer for the same vehicle — meaning distance was actually driven but no trip was recorded. This is the most accurate "truly missing distance".
-899|✅ Pass all remaining items
-900|➕ Add back-dated fuel entry (no original trip)
-901|⬆️ Refueled at departure
-902|⬇️ Complete duty roster Excel (Final)
-903|⬇️ Refueled on return (columns "liters added on return" / "price paid on return" — the history page combines it with departure fuel into a single total)
-904|🌅 Give morning only
-905|🌇 Give afternoon only
-906|🎁 Give the full shift
-907|🎁 Give shift away
-908|🎬 Choose video
-909|👀 Preview shift swap form —
-910|👁 Hide passed items
-911|👆 Press this button
-912|💡 If you also have a fuel receipt photo, attach it from the "Departure / return fuel receipt photo" tab below
-913|💰 Complete duty roster (Final)
-914|📁 Choose file
-915|📄 Shift swap form (submit to Finance)
-916|📅 Next month
-917|📅 This month
-918|📋 Edit requests awaiting approval
-919|📜 Shift swap history
-920|📱 Scan the QR code with your smartphone camera
-921|📷 Camera
-922|📷 Choose photo
-923|📷 Attach back-dated photo
-924|📸 Please always attach the fuel receipt photo
-925|📸 Take live photo
-926|🔄 Submit shift swap request
-927|🔄 Swap
-928|🔄 Swap shift
-929|🔍 Search: plate / driver / destination...
-930|🔑 Admin
-931|🔒 Confidential
-932|🔴 Record live video
-933|🖨️ Confirm, create PDF
-934|🗑️ Delete this trip
-935|🛠️ Edit/delete odometer data
-936|🛢️ Fuel data (fill in to log a back-dated receipt, if none yet)
-937|🛢️ Trips without a fuel receipt logged yet
-938|🛢️ Add back-dated refueling entry
-939|🧑‍✈️ Driver
+893|Duration per trip
+894|Requests awaiting review
+895|⚠ Check missing mileage
+896|⚠ Missing / abnormal mileage entries
+897|⚠ End odometer must not be less than start odometer
+898|NEW: The previous trip's end odometer does not match the next trip's start odometer for the same vehicle — meaning distance was actually driven but no trip was recorded. This is the most accurate "truly missing distance".
+899|Pass all remaining items
+900|Add back-dated fuel entry (no original trip)
+901|⬆ Refueled at departure
+902|⬇ Complete duty roster Excel (Final)
+903|⬇ Refueled on return (columns "liters added on return" / "price paid on return" — the history page combines it with departure fuel into a single total)
+904|Give morning only
+905|Give afternoon only
+906|Give the full shift
+907|Give shift away
+908|Choose video
+909|Preview shift swap form —
+910|Hide passed items
+911|Press this button
+912|If you also have a fuel receipt photo, attach it from the "Departure / return fuel receipt photo" tab below
+913|Complete duty roster (Final)
+914|Choose file
+915|Shift swap form (submit to Finance)
+916|Next month
+917|This month
+918|Edit requests awaiting approval
+919|Shift swap history
+920|Scan the QR code with your smartphone camera
+921|Camera
+922|Choose photo
+923|Attach back-dated photo
+924|Please always attach the fuel receipt photo
+925|Take live photo
+926|Submit shift swap request
+927|Swap
+928|Swap shift
+929|Search: plate / driver / destination...
+930|Admin
+931|Confidential
+932|Record live video
+933|Confirm, create PDF
+934|Delete this trip
+935|Edit/delete odometer data
+936|Fuel data (fill in to log a back-dated receipt, if none yet)
+937|Trips without a fuel receipt logged yet
+938|Add back-dated refueling entry
+939|Driver

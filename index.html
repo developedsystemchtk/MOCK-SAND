@@ -666,7 +666,7 @@
     border-left-color: var(--border-strong);
     background: var(--card);
   }
-  /* ── ⛽ เติมน้ำมันแล้ว (กลับมาจากปั๊มแล้ว) ── */
+  /* ── เติมน้ำมันแล้ว (กลับมาจากปั๊มแล้ว) ── */
   .vehicle-mini.vm-fueled {
     border-left-color: #16a34a;
     background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
@@ -701,7 +701,7 @@
     background: var(--bg2); color: var(--text-mid);
     border: 1px solid var(--border);
   }
-  /* ⛽ เติมน้ำมันแล้ว */
+  /* เติมน้ำมันแล้ว */
   .vm-status.st-fueled {
     background: #dcfce7; color: #14532d;
     border: 1px solid rgba(22,163,74,.28);
@@ -1206,7 +1206,7 @@
     <span class="sh-en">Today's Jobs</span>
   </div>
   <div class="tj-wrap" id="tjWrap">
-    <div class="tj-alert" id="tjAlert"><span class="tj-alert-icon">⏰</span><span id="tjAlertText"></span></div>
+    <div class="tj-alert" id="tjAlert"><span class="tj-alert-icon">•</span><span id="tjAlertText"></span></div>
     <div class="tj-toolbar">
       <span class="tj-date" id="tjDateLabel">—</span>
       <a class="tj-link" href="worktable.html" target="_blank" rel="noopener noreferrer">เปิดตารางงานทั้งหมด →</a>
@@ -1585,7 +1585,7 @@
 
 <script>
 // ─── CONFIG ────────────────────────────────────────────────────────────────
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 // API_KEY removed
 
 // ── ทะเบียนรถ + หมวดหมู่ที่ถูกต้อง ──────────────────────────────
@@ -1709,7 +1709,7 @@ function renderTodayJobs(jobs){
       <div class="tj-card${isSoon?' soon':''}">
         <div class="tj-time-col">
           <div class="tj-time">${tjEsc_(timeLabel)}</div>
-          ${isSoon?'<div class="tj-badge-soon">⏰ ใกล้ถึงเวลานัด</div>':''}
+          ${isSoon?'<div class="tj-badge-soon">ใกล้ถึงเวลานัด</div>':''}
         </div>
         <div class="tj-body">
           <div class="tj-title">${tjEsc_(j.requester)||'—'}</div>
@@ -1737,7 +1737,7 @@ async function loadStatus() {
   const pct  = document.getElementById('vehicleLoadPct');
   const sub  = document.getElementById('vehicleLoadSub');
   const wrap = document.getElementById('vehicleStatusWrap');
-  // ⚡ วาดจากแคชเครื่องทันที (เปิดครั้งถัดไปเห็นสถานะรถเลย ไม่ต้องรอ GAS) แล้วอัปเดตเบื้องหลัง
+  // วาดจากแคชเครื่องทันที (เปิดครั้งถัดไปเห็นสถานะรถเลย ไม่ต้องรอ GAS) แล้วอัปเดตเบื้องหลัง
   let _painted = !!window._idxPainted;
   if (!_painted) {
     try {
@@ -1832,7 +1832,7 @@ function renderVehicleCards(json) {
       sheetMeta[key] = v;
     });
     // อัปเดตเฉพาะ type จาก sheet (ถ้ามี)
-    // ⚠️ ห้าม override sys / category / isEms เด็ดขาด — ใช้ hardcoded เท่านั้น
+    // ⚠ ห้าม override sys / category / isEms เด็ดขาด — ใช้ hardcoded เท่านั้น
     // เพราะ GAS Vehicles sheet อาจส่ง sys:'ทั่วไป' สำหรับรถ Refer ที่ไม่ใช่ EMS จริง
     // ซึ่งจะทำให้รถ Refer หลุดไปอยู่กลุ่มทั่วไปแทนกลุ่ม REFER/EMS
     ALL_VEHICLES = ALL_VEHICLES.map(v => {
@@ -1933,22 +1933,22 @@ function renderVehicleCards(json) {
     let vmClass, statusHtml;
 
     if (isInUse) {
-      // ✅ รถออกปฏิบัติงานจาก MileLog
+      // รถออกปฏิบัติงานจาก MileLog
       const x = inUseMap[inUseKey];
       vmClass    = 'vm-inuse';
       statusHtml = '<span class="vm-status st-inuse"><span class="vm-status-dot inuse"></span>กำลังใช้งาน'
                  + (x && x.destination ? ' — ' + truncate(x.destination, 16) : '') + '</span>';
     } else if (isChecked) {
-      // ✅ ตรวจสภาพแล้ว / พร้อมใช้งาน
+      // ตรวจสภาพแล้ว / พร้อมใช้งาน
       vmClass    = 'vm-ready';
       statusHtml = '<span class="vm-status st-ready"><span class="vm-status-dot ready"></span>พร้อมใช้งาน</span>';
     } else if (sheetStatus === 'กำลังใช้งาน') {
-      // ✅ fallback จาก Vehicles sheet
+      // fallback จาก Vehicles sheet
       vmClass    = 'vm-inuse';
       statusHtml = '<span class="vm-status st-inuse"><span class="vm-status-dot inuse"></span>กำลังใช้งาน'
                  + (sheetDest ? ' — ' + truncate(sheetDest, 16) : '') + '</span>';
     } else if (sheetStatus === 'พร้อมใช้งาน') {
-      // ✅ fallback จาก Vehicles sheet
+      // fallback จาก Vehicles sheet
       vmClass    = 'vm-ready';
       statusHtml = '<span class="vm-status st-ready"><span class="vm-status-dot ready"></span>พร้อมใช้งาน</span>';
     } else if (sheetStatus === 'รอซ่อม' || sheetStatus === 'ส่งซ่อม') {
@@ -1965,7 +1965,7 @@ function renderVehicleCards(json) {
     const chkInfo = chkKey ? checkedMap[chkKey] : null;
     let chkSub;
     if (isInUse && inUseKey) {
-      // ✅ FIX: รถที่ "กำลังใช้งาน" ต้องโชว์ "พขร. ผู้ขับปัจจุบัน" ของทริปที่ออกอยู่จริง
+      // FIX: รถที่ "กำลังใช้งาน" ต้องโชว์ "พขร. ผู้ขับปัจจุบัน" ของทริปที่ออกอยู่จริง
       // (เดิม chkInfo ของการตรวจสภาพเช้าจะถูกอ่านก่อน ทำให้ขึ้นชื่อคนตรวจสภาพ
       //  แทนที่จะเป็นคนขับที่นำรถออกไปในทริปปัจจุบัน — ผิดกรณีคนตรวจ ≠ คนขับทริปนี้)
       const x = inUseMap[inUseKey];
@@ -2040,7 +2040,7 @@ function renderVehicleCards(json) {
     }
 
 
-    // ⛽ ลิตร + ราคา ที่เติม (จากบิล/ปั๊ม) — ไม่มีตัวเลข = เตือนให้ระบุ
+    // ลิตร + ราคา ที่เติม (จากบิล/ปั๊ม) — ไม่มีตัวเลข = เตือนให้ระบุ
     if (fueledInfo && fuelMarkHtml) {
       const _l = parseFloat(fueledInfo.fuelLiters) || 0, _p = parseFloat(fueledInfo.fuelPrice) || 0;
       fuelMarkHtml += (_l || _p)
@@ -2057,7 +2057,7 @@ function renderVehicleCards(json) {
       if (oxygenAlert.changed) {
         oxygenMarkHtml =
           '<div class="vm-fuel-row">' +
-            '<span style="font-size:11px;color:var(--text-light);">🅾️</span>' +
+            '<span style="font-size:11px;color:var(--text-light);">•</span>' +
             '<span style="font-size:11px;font-weight:700;color:#065f3a;">O₂</span>' +
             '<span style="font-size:11px;font-weight:800;background:#dcfce7;color:#15803d;' +
             'border:1px solid #86efac;border-radius:4px;padding:1px 5px;margin-left:4px;"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> เปลี่ยนแล้ว</span>' +
@@ -2065,7 +2065,7 @@ function renderVehicleCards(json) {
       } else if (oxygenAlert.o2Status === 'ไม่ตรวจ') {
         oxygenMarkHtml =
           '<div class="vm-fuel-row">' +
-            '<span style="font-size:11px;color:var(--text-light);">🅾️</span>' +
+            '<span style="font-size:11px;color:var(--text-light);">•</span>' +
             '<span style="font-size:11px;font-weight:700;color:var(--text-light);">O₂</span>' +
             '<span style="font-size:11px;font-weight:800;background:#e5e7eb;color:#4b5563;' +
             'border:1px solid #cbd5e1;border-radius:4px;padding:1px 5px;margin-left:4px;">— ไม่ตรวจ</span>' +
@@ -2074,7 +2074,7 @@ function renderVehicleCards(json) {
         // ผิดปกติ ยังไม่ได้เปลี่ยน
         oxygenMarkHtml =
           '<div class="vm-fuel-row">' +
-            '<span style="font-size:11px;color:var(--text-light);">🅾️</span>' +
+            '<span style="font-size:11px;color:var(--text-light);">•</span>' +
             '<span style="font-size:11px;font-weight:700;color:#b91c1c;">O₂ ต่ำ</span>' +
             '<span style="font-size:11px;font-weight:800;background:#fee2e2;color:#b91c1c;' +
             'border:1px solid #fca5a5;border-radius:4px;padding:1px 5px;margin-left:4px;"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.01"/></svg> ต้องเปลี่ยน</span>' +
@@ -2422,10 +2422,10 @@ function openSatisfaction() {
 document.addEventListener('DOMContentLoaded', () => {
   initIndex();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { smartIndexRefresh(); } catch(_){} } });
-  // ✅ REAL-TIME: smart poll — ตรวจ reloadSignal ก่อน ถ้าไม่เปลี่ยนไม่ fetch
+  // REAL-TIME: smart poll — ตรวจ reloadSignal ก่อน ถ้าไม่เปลี่ยนไม่ fetch
   let _indexLastSignal = null;
   async function smartIndexRefresh() {
-    if (document.hidden) return;   // ⚡ แท็บเบื้องหลังไม่ poll
+    if (document.hidden) return;   // แท็บเบื้องหลังไม่ poll
     try {
       const r   = await fetch(GAS_URL, {
         method: 'POST',

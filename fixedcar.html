@@ -559,7 +559,7 @@ textarea { resize: vertical; min-height: 80px; }
 .chip-blue    { background: var(--blue-soft);   color: var(--blue); }
 .chip-teal    { background: var(--teal-soft);   color: var(--teal); }
 
-/* ✅ NEW: มือถือ — header/ฟอร์ม/timeline ปรับให้ใช้งานง่ายบนจอแคบ */
+/* NEW: มือถือ — header/ฟอร์ม/timeline ปรับให้ใช้งานง่ายบนจอแคบ */
 @media (max-width: 640px) {
   .header-inner { padding: 0 12px; gap: 8px; }
   .form-wrapper { padding: 16px 10px 60px; }
@@ -1041,7 +1041,7 @@ textarea { resize: vertical; min-height: 80px; }
 // ============================================================
 // CONFIG
 // ============================================================
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 // const API_KEY — removed: key is now hidden inside GAS Proxy ScriptProperties
 
 const DEFAULT_VEHICLES = [
@@ -1261,7 +1261,7 @@ async function uploadRepairPhoto(idx, name, base64, mimeType) {
 
     const uploadPayload = JSON.stringify({
       action    : 'uploadRepairPhoto',
-      // ✅ เพิ่ม — ป้องกัน Unauthorized
+      // เพิ่ม — ป้องกัน Unauthorized
       fileName  : name  || ('repair_' + Date.now() + '.jpg'),
       mimeType  : mimeType || 'image/jpeg',
       base64Data: b64Clean   // ← ส่ง raw base64 เท่านั้น ไม่มี prefix
@@ -1311,7 +1311,7 @@ function updateUploadProgress() {
   if (total === 0 || uploading === 0) {
     prog.style.display = 'none';
     if (errors > 0) {
-      note.textContent = `⚠️ อัปโหลดไม่สำเร็จ ${errors} รูป — กรุณาลองใหม่`;
+      note.textContent = `⚠ อัปโหลดไม่สำเร็จ ${errors} รูป — กรุณาลองใหม่`;
       note.style.color = 'var(--danger)';
     } else if (done > 0) {
       note.textContent = `✓ อัปโหลดสำเร็จ ${done} รูป — บันทึกลง Google Drive แล้ว`;

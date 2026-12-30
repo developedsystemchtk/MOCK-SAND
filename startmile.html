@@ -278,7 +278,7 @@ input[readonly] { background: #f8fafb; color: var(--text-mid); cursor: default; 
   border-left: 4px solid var(--text-light);
 }
 .wait-block::before {
-  content: '⏳';
+  content: '';
   position: absolute;
   right: 12px; top: 10px;
   font-size: 28px;
@@ -300,7 +300,7 @@ input[readonly] { background: #f8fafb; color: var(--text-mid); cursor: default; 
   box-shadow: 0 2px 12px rgba(192,122,0,.12);
 }
 .active-block::before {
-  content: '🚗';
+  content: '';
   position: absolute;
   right: 12px; top: 10px;
   font-size: 28px;
@@ -528,7 +528,7 @@ input[readonly] { background: #f8fafb; color: var(--text-mid); cursor: default; 
   .form-group.span2, .form-group.span3 { grid-column: span 1; }
   .active-trip-grid { grid-template-columns: 1fr 1fr; }
 
-  /* ✅ NEW: กัน iOS ซูมจอตอน focus input/select/textarea (font-size ต้อง >= 16px) —
+  /* NEW: กัน iOS ซูมจอตอน focus input/select/textarea (font-size ต้อง >= 16px) —
      เดิม 14px ทำให้ พขร. โฟกัสช่องกรอกเลขไมล์/หมายเหตุแล้วจอซูมเข้าอัตโนมัติ ต้องซูมออกเอง */
   input, select, textarea { font-size: 16px; }
   #rp-toggle, #rp-search { font-size: 16px !important; }
@@ -989,7 +989,7 @@ input.odo-mismatch {
 .anomaly-empty { text-align: center; padding: 40px 20px; color: var(--text-light); font-size: 13px; }
 
 
-/* ═══════ ⚡ MOBILE-FIRST UX LAYER (v2.1) — ไม่แตะ logic ═══════ */
+/* ═══════ MOBILE-FIRST UX LAYER (v2.1) — ไม่แตะ logic ═══════ */
 html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
 button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .fuel-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; line-height:1.4; white-space:nowrap; }
@@ -1023,7 +1023,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
   .hist-table td::before { content:attr(data-label); flex:0 0 76px; font-size:11px; font-weight:700; color:var(--text-light); }
   .hist-table td[data-label=""]::before, .hist-table td:not([data-label])::before { display:none; }
   .hist-table td[data-label="ทะเบียน"] { order:-2; padding-bottom:8px !important; border-bottom:1px dashed var(--border) !important; margin-bottom:4px; }
-  .hist-table td[data-label="ทะเบียน"]::before { content:"🚗"; flex:0 0 auto; font-size:14px; }
+  .hist-table td[data-label="ทะเบียน"]::before { content:""; flex:0 0 auto; font-size:14px; }
   .hist-table td[data-label="สถานะ"] { flex-direction:column; align-items:flex-start; }
   .hist-table td[data-label="สถานะ"]::before { display:none; }
   .hist-table td .td-btn-detail { width:100%; min-height:44px; }
@@ -1178,7 +1178,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
   <div class="anomaly-box">
     <div class="anomaly-head">
       <div>
-        <h3>⚠️ รายการไมล์ที่หายไป / ผิดปกติ</h3>
+        <h3>⚠ รายการไมล์ที่หายไป / ผิดปกติ</h3>
         <p>เปรียบเทียบ "เลขไมล์กลับ" ของทริปก่อนหน้า กับ "เลขไมล์เริ่ม" ของทริปถัดไปในรถคันเดียวกัน — ถ้าตัวเลขไม่ต่อกัน แปลว่ามีระยะทางที่ไม่ได้ถูกบันทึกไว้ ช่วยกันสังเกตและลงไมล์ให้ครบทุกวันนะครับ</p>
       </div>
       <button class="anomaly-close" onclick="closeAnomalyModal()">×</button>
@@ -1209,9 +1209,9 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
 
   <!-- UTILITY ACTIONS — แก้ไข/ลบข้อมูลไมล์ + ตรวจไมล์ที่หายไป (วางใต้กล่องแจ้งเตือนด้านบน ธีมเดียวกัน) -->
   <div class="utility-actions-row standalone" id="utilityActionsRow">
-    <button class="editmile-fab" onclick="openEditMilePage()">🛠️ แก้ไข/ลบข้อมูลไมล์</button>
+    <button class="editmile-fab" onclick="openEditMilePage()">แก้ไข/ลบข้อมูลไมล์</button>
     <button class="anomaly-fab" onclick="openAnomalyModal()">
-      ⚠️ ตรวจไมล์ที่หายไป <span class="fab-badge" id="anomalyFabBadge">0</span>
+      ⚠ ตรวจไมล์ที่หายไป <span class="fab-badge" id="anomalyFabBadge">0</span>
     </button>
   </div>
 
@@ -1378,7 +1378,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
             <!-- ── ลิตรและราคาน้ำมัน ── -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
               <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">⛽ น้ำมันที่เติม (ลิตร)</label>
+                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">น้ำมันที่เติม (ลิตร)</label>
                 <input type="number" id="s_fuelLiters" min="0" max="200" step="0.1"
                        placeholder="เช่น 40.5"
                        style="width:100%;padding:9px 11px;border:1.5px solid #6ee7b7;border-radius:8px;
@@ -1388,7 +1388,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
                        onblur="this.style.borderColor='#6ee7b7'">
               </div>
               <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">💰 ราคาน้ำมัน (บาท)</label>
+                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">ราคาน้ำมัน (บาท)</label>
                 <input type="number" id="s_fuelPrice" min="0" step="1"
                        placeholder="เช่น 1200"
                        style="width:100%;padding:9px 11px;border:1.5px solid #6ee7b7;border-radius:8px;
@@ -1415,7 +1415,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
             <div class="fuel-photo-preview" id="fuelPhotoPreview">
               <img id="fuelPhotoImg" src="" alt="รูปบิลน้ำมัน" onclick="openLb('fuel',0)" style="cursor:pointer;">
               <div class="preview-actions">
-                <button class="preview-view-btn" onclick="openLb('fuel',0)">🔍 ดูรูปเต็ม</button>
+                <button class="preview-view-btn" onclick="openLb('fuel',0)">ดูรูปเต็ม</button>
                 <button class="preview-remove-btn" onclick="removeFuelPhoto()">✕ ลบรูป</button>
               </div>
             </div>
@@ -1582,19 +1582,19 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
             <!-- ลิตรและราคา -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
               <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">⛽ น้ำมันที่เติม (ลิตร)</label>
+                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">น้ำมันที่เติม (ลิตร)</label>
                 <input type="number" id="e_fuelLiters" min="0" max="200" step="0.1"
                   placeholder="เช่น 40.5" style="width:100%;">
               </div>
               <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">💰 ราคาน้ำมัน (บาท)</label>
+                <label style="display:block;font-size:12px;font-weight:700;color:#065f46;margin-bottom:5px;">ราคาน้ำมัน (บาท)</label>
                 <input type="number" id="e_fuelPrice" min="0" step="1"
                   placeholder="เช่น 1800" style="width:100%;">
               </div>
             </div>
 
             <p class="fuel-req-note">
-              📸 กรุณาแนบรูปบิลน้ำมันทุกครั้ง
+              กรุณาแนบรูปบิลน้ำมันทุกครั้ง
             </p>
 
             <label class="fuel-file-label" id="returnFuelFileLabel" for="e_fuelPhoto">
@@ -1607,7 +1607,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
             <div class="fuel-photo-preview" id="returnFuelPhotoPreview">
               <img id="returnFuelPhotoImg" src="" alt="รูปบิลน้ำมัน" onclick="openLb('returnFuel',0)" style="cursor:pointer;">
               <div class="preview-actions">
-                <button class="preview-view-btn" onclick="openLb('returnFuel',0)">🔍 ดูรูปเต็ม</button>
+                <button class="preview-view-btn" onclick="openLb('returnFuel',0)">ดูรูปเต็ม</button>
                 <button class="preview-remove-btn" onclick="removeReturnFuelPhoto()">✕ ลบรูป</button>
               </div>
             </div>
@@ -1747,7 +1747,7 @@ button, select, input, textarea, .tab-btn { touch-action:manipulation; -webkit-t
 // ════════════════════════════════════════════════════════
 //  CONFIG — แก้ URL นี้ถ้า deploy GAS ใหม่
 // ════════════════════════════════════════════════════════
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 // API_KEY removed — hidden in Proxy
 
 // ════════════════════════════════════════════════════════
@@ -1952,7 +1952,7 @@ document.addEventListener('DOMContentLoaded', () => {
 //  จะ poll แล้ว reload อัตโนมัติ เพื่อล้างข้อมูลค้าง (เลขไมล์/สถานะรถ)
 // ════════════════════════════════════════════════════════
 const RELOAD_SIGNAL_STORAGE_KEY = 'reloadSignal_mile';
-const RELOAD_SIGNAL_POLL_MS     = 25000; // ✅ REAL-TIME: ทุก 20 วินาที
+const RELOAD_SIGNAL_POLL_MS     = 25000; // REAL-TIME: ทุก 20 วินาที
 
 // ── ติดตาม "ผู้ใช้กำลังโต้ตอบกับฟอร์ม" ──────────────────────
 // ถ้า focus อยู่ใน input/select/textarea หรือเพิ่งพิมพ์ใน 60 วิที่ผ่านมา → ห้าม reload
@@ -1991,10 +1991,10 @@ function initReloadSignalPolling() {
 
   setInterval(async () => {
     if (_anyUploadActive) return;
-    if (document.hidden) return;   // ⚡ แท็บอยู่เบื้องหลัง → ไม่ poll (ประหยัดแบต/โควตา GAS)
+    if (document.hidden) return;   // แท็บอยู่เบื้องหลัง → ไม่ poll (ประหยัดแบต/โควตา GAS)
     if (typeof pendingAction !== 'undefined' && pendingAction) return;
     if (_justSubmitted) return;
-    // ✅ ถ้าผู้ใช้กำลังกรอกฟอร์ม / focus อยู่ที่ input / เพิ่งใช้งานใน 60 วิ → ห้าม reload
+    // ถ้าผู้ใช้กำลังกรอกฟอร์ม / focus อยู่ที่ input / เพิ่งใช้งานใน 60 วิ → ห้าม reload
     if (_isUserInteracting()) return;
 
     const sig = await fetchReloadSignal();
@@ -2003,7 +2003,7 @@ function initReloadSignalPolling() {
     if (last && sig !== last) {
       console.log('[ReloadSignal] mile data changed — refreshing data (no full reload)');
       localStorage.setItem(RELOAD_SIGNAL_STORAGE_KEY, sig);
-      // ✅ REAL-TIME: refresh แค่ข้อมูล ไม่ reload ทั้งหน้า (ไม่ขัดจังหวะฟอร์ม)
+      // REAL-TIME: refresh แค่ข้อมูล ไม่ reload ทั้งหน้า (ไม่ขัดจังหวะฟอร์ม)
       // ล้าง sessionStorage cache เพื่อให้ loadAllData ดึง initData ใหม่
       try { sessionStorage.removeItem('startmile_initData'); } catch(_) {}
       loadAllData();
@@ -2015,7 +2015,7 @@ function initReloadSignalPolling() {
 
 async function fetchReloadSignal() {
   try {
-    // ✅ FIX: เปลี่ยนจาก GET เป็น POST form-encoded เพื่อหลีกเลี่ยง CORS preflight
+    // FIX: เปลี่ยนจาก GET เป็น POST form-encoded เพื่อหลีกเลี่ยง CORS preflight
     // (GET request ถูก browser block เพราะ proxy ไม่ส่ง Access-Control-Allow-Origin header)
     const res  = await fetch(GAS_URL, {
       method : 'POST',
@@ -2179,7 +2179,7 @@ function onEndDTChange() {
 // ════════════════════════════════════════════════════════
 //  โหลดข้อมูลจาก Google Sheets
 // ════════════════════════════════════════════════════════
-// ⚡ localStorage cache (อยู่ข้ามการเปิดแอป → เปิดหน้าครั้งถัดไปเห็นข้อมูลทันที แล้วค่อยอัปเดตเบื้องหลัง)
+// localStorage cache (อยู่ข้ามการเปิดแอป → เปิดหน้าครั้งถัดไปเห็นข้อมูลทันที แล้วค่อยอัปเดตเบื้องหลัง)
 function _lsGet(k, ttl){ try{ const o=JSON.parse(localStorage.getItem(k)||'null'); if(o && Date.now()-o.ts<ttl) return o.data; }catch(_){} return null; }
 function _lsSet(k, d){ try{ localStorage.setItem(k, JSON.stringify({ts:Date.now(), data:d})); }catch(_){} }
 let _bootstrapUnsupported = false;
@@ -2253,7 +2253,7 @@ async function loadAllData() {
 async function loadAllDataLegacy() {
   setBanner('loading', 'กำลังโหลดข้อมูล...');
   try {
-    // ✅ FAST: โหลด initData (vehicles+drivers+config) จาก sessionStorage cache ก่อน
+    // FAST: โหลด initData (vehicles+drivers+config) จาก sessionStorage cache ก่อน
     // ถ้า cache ยังไม่หมดอายุ (ปรับเปลี่ยนทุก 30 นาที) ใช้ cache แทนดึงจาก GAS
     const CACHE_KEY = 'startmile_initData';
     const CACHE_TTL = 30 * 60 * 1000; // 30 นาที
@@ -2266,7 +2266,7 @@ async function loadAllDataLegacy() {
       }
     } catch(_) {}
 
-    // ✅ FAST: stale-while-revalidate สำหรับประวัติไมล์ — แสดงข้อมูลค้างไว้ (ถ้ามี) ทันที
+    // FAST: stale-while-revalidate สำหรับประวัติไมล์ — แสดงข้อมูลค้างไว้ (ถ้ามี) ทันที
     // ระหว่างรอข้อมูลสดจาก GAS เพื่อให้หน้าดูตอบสนองเร็วขึ้น แล้วค่อยสลับเป็นข้อมูลจริงทับ
     const HIST_CACHE_KEY = 'startmile_mileHistory';
     const HIST_CACHE_TTL = 10 * 60 * 1000; // 10 นาที — ใช้แค่โชว์ระหว่างรอ ไม่ใช่ข้อมูลจริง
@@ -2281,8 +2281,8 @@ async function loadAllDataLegacy() {
       }
     } catch(_) {}
 
-    // ✅ FAST: เรียก parallel เหลือ 2 calls ที่ "บล็อก" การแสดงผลจริง (initData + mileData)
-    // ✅ FIX: getStatusSummary ไม่ต้องรออีกต่อไป — ยิงแยกต่างหาก (fire-and-forget) ผ่าน loadStatusSummary()
+    // FAST: เรียก parallel เหลือ 2 calls ที่ "บล็อก" การแสดงผลจริง (initData + mileData)
+    // FIX: getStatusSummary ไม่ต้องรออีกต่อไป — ยิงแยกต่างหาก (fire-and-forget) ผ่าน loadStatusSummary()
     // เดิม getStatusSummary อยู่ใน Promise.allSettled เดียวกัน ทำให้ต้องรอ API ตัวนี้ให้เสร็จก่อน
     // ถึงจะแสดงส่วนที่เหลือของหน้า (ฟอร์ม/ประวัติ/แบนเนอร์สำเร็จ) ได้ ทั้งที่ไม่เกี่ยวกันโดยตรง
     // ตอนนี้ส่วนที่เหลือแสดงได้ทันทีโดยไม่ต้องรอ แล้วค่อยอัปเดตการ์ดสรุปสถานะรถทีหลังเมื่อ API นี้เสร็จ
@@ -2348,7 +2348,7 @@ async function loadAllDataLegacy() {
   }
 }
 
-// ✅ NEW: โหลด "สรุปสถานะรถ" (รอตรวจ/กำลังออก/พร้อมใช้งาน) แยกต่างหากจาก loadAllData()
+// NEW: โหลด "สรุปสถานะรถ" (รอตรวจ/กำลังออก/พร้อมใช้งาน) แยกต่างหากจาก loadAllData()
 // เพื่อไม่ให้ API นี้ (ที่บางทีช้า) บล็อกการแสดงฟอร์ม/ประวัติ/แบนเนอร์สำเร็จของส่วนอื่นในหน้า
 // เมื่อผลลัพธ์กลับมา จะอัปเดตการ์ดสรุปสถานะ + check-gate notice ให้เองโดยไม่กระทบส่วนที่แสดงไปแล้ว
 async function loadStatusSummary() {
@@ -2391,7 +2391,7 @@ async function loadStatusSummary() {
 
 // helper fetch GAS
 async function fetchGAS(action, params) {
-  // ✅ FIX: ใช้ POST แทน GET ทุก action — หลีกเลี่ยง CORS preflight block จาก proxy
+  // FIX: ใช้ POST แทน GET ทุก action — หลีกเลี่ยง CORS preflight block จาก proxy
   const body = Object.assign({ action: action }, params || {});
   const res = await fetch(GAS_URL, {
     method : 'POST',
@@ -2403,7 +2403,7 @@ async function fetchGAS(action, params) {
   return await res.json();
 }
 
-// ✅ FIX: fetchGASRaw — ใช้สำหรับ request ที่มี base64 รูปภาพ (ขนาดใหญ่)
+// FIX: fetchGASRaw — ใช้สำหรับ request ที่มี base64 รูปภาพ (ขนาดใหญ่)
 // เหตุผล: GAS มี hard limit ~2KB ต่อ URL parameter (e.parameter.payload)
 //   → เมื่อส่ง form-urlencoded + base64 → GAS auto-parse body ลง e.parameter
 //   → payload ถูกตัดกลางคัน → JSON.parse error หรือ base64Data ขาด → upload ล้มเหลว
@@ -2473,8 +2473,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏥 ภารกิจ รพ.สันทราย (งานประจำ)',
-    icon: '🏥',
+    label: 'ภารกิจ รพ.สันทราย (งานประจำ)',
+    icon: '•',
     items: [
       'ปั๊ม PT หน้า รพ.',
       'ส่งเลือด',
@@ -2497,8 +2497,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🚑 EMS — จุดเกิดเหตุที่พบบ่อย',
-    icon: '🚑',
+    label: 'EMS — จุดเกิดเหตุที่พบบ่อย',
+    icon: '•',
     items: [
       'EMS แม่แฝก',
       'EMS หนองจ๊อม',
@@ -2524,8 +2524,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🧪 ส่งแลป / ชันสูตร',
-    icon: '🧪',
+    label: 'ส่งแลป / ชันสูตร',
+    icon: '•',
     items: [
       'ส่งแลป',
       'ส่งแลป ในเมือง',
@@ -2541,8 +2541,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏦 การเงิน / ธนาคาร',
-    icon: '🏦',
+    label: 'การเงิน / ธนาคาร',
+    icon: '•',
     items: [
       'ธนาคาร',
       'ธนาคารแม่โจ้',
@@ -2555,8 +2555,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏥 โรงพยาบาลชุมชน (รพช.) — เชียงใหม่',
-    icon: '🏥',
+    label: 'โรงพยาบาลชุมชน (รพช.) — เชียงใหม่',
+    icon: '•',
     items: [
       'รพช.แม่แตง', 'รพช.สะเมิง', 'รพช.แม่ริม', 'รพช.ดอยสะเก็ด',
       'รพช.แม่วาง', 'รพช.สันกำแพง', 'รพช.สารภี', 'รพช.หางดง',
@@ -2567,15 +2567,15 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏨 โรงพยาบาลทั่วไป / ศูนย์ (รพท./รพศ.)',
-    icon: '🏨',
+    label: 'โรงพยาบาลทั่วไป / ศูนย์ (รพท./รพศ.)',
+    icon: '•',
     items: [
       'รพศ.นครพิงค์', 'รพท.จอมทอง', 'รพท.ฝาง',
     ]
   },
   {
-    label: '🏥 โรงพยาบาลอื่น / เอกชน / ต่างจังหวัด',
-    icon: '🏥',
+    label: 'โรงพยาบาลอื่น / เอกชน / ต่างจังหวัด',
+    icon: '•',
     items: [
       'รพ.มหาราชนครเชียงใหม่ (สวนดอก)', 'รพ.ประสาทเชียงใหม่',
       'ศูนย์มะเร็งขอนตาล โรงพยาบาลนครพิงค์',
@@ -2586,8 +2586,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏛️ สาธารณสุขจังหวัด / อำเภอ',
-    icon: '🏛️',
+    label: 'สาธารณสุขจังหวัด / อำเภอ',
+    icon: '•',
     items: [
       'สสจ.เชียงใหม่', 'กาชาด', 'ศาลากลางจังหวัดเชียงใหม่',
       'สำนักงานเขตสุขภาพที่ 1',
@@ -2599,8 +2599,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🎓 มหาวิทยาลัย / โรงเรียน',
-    icon: '🎓',
+    label: 'มหาวิทยาลัย / โรงเรียน',
+    icon: '•',
     items: [
       'มหาวิทยาลัยเชียงใหม่ (มช.)', 'มหาวิทยาลัยแม่โจ้',
       'มหาวิทยาลัยราชภัฏเชียงใหม่', 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา',
@@ -2611,8 +2611,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏢 หน่วยงานราชการ / เทศบาล',
-    icon: '🏢',
+    label: 'หน่วยงานราชการ / เทศบาล',
+    icon: '•',
     items: [
       'ที่ว่าการอำเภอสันทราย',
       'สำนักงานหลักประกันสุขภาพแห่งชาติ เขต 1',
@@ -2624,8 +2624,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '🏨 โรงแรม / ศูนย์ประชุม',
-    icon: '🏨',
+    label: 'โรงแรม / ศูนย์ประชุม',
+    icon: '•',
     items: [
       'โรงแรมดวงตะวัน เชียงใหม่',
       'โรงแรมดิเอ็มเพรส เชียงใหม่', 'โรงแรมเชียงใหม่แกรนด์วิว',
@@ -2639,8 +2639,8 @@ const DEST_GROUPS = [
     ]
   },
   {
-    label: '📍 อื่นๆ',
-    icon: '📍',
+    label: 'อื่นๆ',
+    icon: '•',
     items: [
       'สนามบินเชียงใหม่',
       'ประปาแม่ริม',
@@ -2932,7 +2932,7 @@ function appendCarOption(parent, v, isActive, disabled) {
 // ════════════════════════════════════════════════════════
 //  BANNERS
 // ════════════════════════════════════════════════════════
-// ✅ ลบการ์ดสรุปสถานะรถ (รอตรวจ/กำลังออก/พร้อมใช้งาน) ออกแล้วตามคำขอ
+// ลบการ์ดสรุปสถานะรถ (รอตรวจ/กำลังออก/พร้อมใช้งาน) ออกแล้วตามคำขอ
 // เก็บ renderActiveTripBanner() ไว้เป็น no-op เผื่อมีจุดอื่นเรียกอยู่ (กันโค้ด error) แต่ไม่ต้องทำอะไรแล้ว
 function renderActiveTripBanner() {
   // เดิมเรียก renderStatusSummary() เพื่ออัปเดตการ์ดสรุปสถานะ 3 ใบ — UI ส่วนนั้นถูกลบออกจากหน้าแล้ว
@@ -3001,19 +3001,19 @@ function renderMileHint(enteredVal) {
   if (diff < 0) {
     inp.classList.add('odo-mismatch');
     hint.className = 'odo-hint odo-alert';
-    hint.innerHTML = `<span class="mile-alert-icon">⚠️</span><span><b>เลขไมล์ต่ำกว่าอ้างอิง ${Math.abs(diff).toLocaleString()} กม.!</b><br>อ้างอิง: ${lastKnownOdo.toLocaleString()} กม. (${dateStr})<br><span style="font-size:11px;color:#7f1d1d;">กรุณาตรวจสอบ — อาจมีการนำรถออกใช้โดยไม่บันทึก</span></span>`;
+    hint.innerHTML = `<span class="mile-alert-icon">⚠</span><span><b>เลขไมล์ต่ำกว่าอ้างอิง ${Math.abs(diff).toLocaleString()} กม.!</b><br>อ้างอิง: ${lastKnownOdo.toLocaleString()} กม. (${dateStr})<br><span style="font-size:11px;color:#7f1d1d;">กรุณาตรวจสอบ — อาจมีการนำรถออกใช้โดยไม่บันทึก</span></span>`;
   } else if (diff === 0) {
     inp.classList.remove('odo-mismatch');
     hint.className = 'odo-hint';
-    hint.innerHTML = `✅ ตรงกับเลขไมล์อ้างอิง (${lastKnownOdo.toLocaleString()} กม.)`;
+    hint.innerHTML = `ตรงกับเลขไมล์อ้างอิง (${lastKnownOdo.toLocaleString()} กม.)`;
   } else if (diff <= 50) {
     inp.classList.remove('odo-mismatch');
     hint.className = 'odo-hint';
-    hint.innerHTML = `✅ เพิ่มขึ้น ${diff} กม. จากอ้างอิง (${lastKnownOdo.toLocaleString()} กม. · ${dateStr})`;
+    hint.innerHTML = `เพิ่มขึ้น ${diff} กม. จากอ้างอิง (${lastKnownOdo.toLocaleString()} กม. · ${dateStr})`;
   } else {
     inp.classList.add('odo-mismatch');
     hint.className = 'odo-hint odo-warn';
-    hint.innerHTML = `<span class="mile-alert-icon">⚠️</span><span><b>เลขไมล์สูงกว่าอ้างอิง ${diff.toLocaleString()} กม.</b><br>อ้างอิง: ${lastKnownOdo.toLocaleString()} กม. (${dateStr})<br><span style="font-size:11px;color:#78350f;">กรุณาตรวจสอบ — ระยะทางห่างมากผิดปกติ</span></span>`;
+    hint.innerHTML = `<span class="mile-alert-icon">⚠</span><span><b>เลขไมล์สูงกว่าอ้างอิง ${diff.toLocaleString()} กม.</b><br>อ้างอิง: ${lastKnownOdo.toLocaleString()} กม. (${dateStr})<br><span style="font-size:11px;color:#78350f;">กรุณาตรวจสอบ — ระยะทางห่างมากผิดปกติ</span></span>`;
   }
 }
 
@@ -3021,15 +3021,15 @@ async function onEndCarChange() {
   const carType = document.getElementById('e_carType').value;
   const hint    = document.getElementById('e_odoHint');
 
-  // ✅ FIX: เคลียร์รูปสภาพรถขากลับ/บิลน้ำมันขากลับที่อาจค้างจากรถคันก่อนหน้า
+  // FIX: เคลียร์รูปสภาพรถขากลับ/บิลน้ำมันขากลับที่อาจค้างจากรถคันก่อนหน้า
   // ป้องกันบัค: เลือกรถ A แนบรูป แล้วเปลี่ยนไปเลือกรถ B โดยไม่ได้ลบรูปออกก่อน
   // ทำให้รูปของรถ A ติดไปกับการบันทึกของรถ B
-  // ✅ FIX v2: ตรวจทุกครั้งที่ carType เปลี่ยน ไม่ใช่แค่เมื่อ carType !== _lastEndCarPlate
+  // FIX v2: ตรวจทุกครั้งที่ carType เปลี่ยน ไม่ใช่แค่เมื่อ carType !== _lastEndCarPlate
   // เพราะหลัง reload _lastEndCarPlate = '' เสมอ แต่ returnFuelPhotoUrl อาจยังค้างอยู่ใน memory
   // (กรณีที่ reload ถูกขัดจังหวะหรือ state ไม่ได้ถูกเคลียร์ก่อน reload)
   if (carType !== _lastEndCarPlate) {
     if (returnCarPhotos.length) clearAllReturnCarPhotos();
-    // ✅ FIX: เคลียร์ทุกกรณี ไม่ใช่แค่เมื่อมี B64 หรือ File
+    // FIX: เคลียร์ทุกกรณี ไม่ใช่แค่เมื่อมี B64 หรือ File
     // เพราะ returnFuelPhotoUrl อาจค้างจากทริปก่อนแม้ไม่มี B64/File แล้ว
     removeReturnFuelPhoto();
     _lastEndCarPlate = carType;
@@ -3122,14 +3122,14 @@ function calcDistance() {
 //  SUBMIT
 // ════════════════════════════════════════════════════════
 async function submitStart() {
-  // ✅ FIX: ป้องกันบัค "รูปขาออกหาย" — ถ้ายังมีรูปที่กำลังอ่านไฟล์ (FileReader)
+  // FIX: ป้องกันบัค "รูปขาออกหาย" — ถ้ายังมีรูปที่กำลังอ่านไฟล์ (FileReader)
   // หรือกำลังอัปโหลดอยู่ ต้องรอให้เสร็จก่อน ไม่ปล่อยให้ submit ไปอ่าน tripPhotos[]
   // ในจังหวะที่รูปยังไม่ถูกเพิ่มเข้า array (เคสทริประยะสั้นที่กดยืนยันเร็วมาก
   // จนรูปหายไปเงียบๆ โดยไม่มี error ใดๆ)
   if (isTripPhotoPipelineBusy() || isFuelPhotoPipelineBusy()) {
     const startBtn = document.getElementById('startBtn');
     if (startBtn) startBtn.disabled = true;
-    showToast('⏳ กำลังอัปโหลดรูป กรุณารอสักครู่...', 'info', 4000);
+    showToast('กำลังอัปโหลดรูป กรุณารอสักครู่...', 'info', 4000);
     const [settledTrip, settledFuel] = await Promise.all([
       waitForTripPhotoPipeline(15000),
       waitForFuelPhotoPipeline(15000)
@@ -3197,14 +3197,14 @@ async function submitStart() {
     fuelLiters: hasFuel ? (document.getElementById('s_fuelLiters').value.trim() || '') : '',
     fuelPrice:  hasFuel ? (document.getElementById('s_fuelPrice').value.trim()  || '') : '',
     fuelPhotoUrl  : fuelPhotoUrl || '',
-    // ✅ FIX: ส่ง base64 เฉพาะตอนที่ pre-upload ไม่สำเร็จ (ไม่มี URL) เท่านั้น
+    // FIX: ส่ง base64 เฉพาะตอนที่ pre-upload ไม่สำเร็จ (ไม่มี URL) เท่านั้น
     // → ปกติรูปจะถูกอัปโหลดขึ้น Drive ไปแล้วตอนเลือกรูป (uploadFuelPhoto)
     // → payload ตอนกดยืนยันจึงเบามาก ส่งแค่ URL string ไม่ใช่ base64 ก้อนใหญ่
     fuelPhotoB64  : (hasFuel && !fuelPhotoUrl && fuelPhotoB64) ? fuelPhotoB64 : '',
     fuelPhotoMime : (hasFuel && !fuelPhotoUrl && fuelPhotoB64) ? (fuelPhotoMime || 'image/jpeg') : '',
     fuelPhotoName : (hasFuel && !fuelPhotoUrl && fuelPhotoB64) ? (fuelPhotoName || ('fuel_' + Date.now() + '.jpg')) : '',
     // รูปสภาพรถขาออก
-    // ✅ FIX: เดิม tripPhotosB64 ส่ง "ทุกรูปที่มี .data" ซึ่งรวมรูปที่ pre-upload
+    // FIX: เดิม tripPhotosB64 ส่ง "ทุกรูปที่มี .data" ซึ่งรวมรูปที่ pre-upload
     // สำเร็จไปแล้วด้วย (driveUrl มีค่าแล้ว แต่ .data ไม่เคยถูกล้าง เพราะ UI ยังใช้
     // .data แสดง thumbnail/lightbox อยู่) ผลคือ startMile ใน GAS จะอัปโหลดรูปเดิม
     // ขึ้น Drive ซ้ำอีกรอบ กลายเป็นไฟล์ซ้ำ + ลิงก์ซ้ำในคอลัมน์ 'รูปสภาพรถขาออก'
@@ -3242,11 +3242,11 @@ async function submitStart() {
 }
 
 async function submitEnd() {
-  // ✅ FIX: รอ pipeline รูปสภาพรถขากลับ + รูปบิลน้ำมันขากลับให้เสร็จก่อน (กันรูปหายแบบเดียวกับรูปขาออก)
+  // FIX: รอ pipeline รูปสภาพรถขากลับ + รูปบิลน้ำมันขากลับให้เสร็จก่อน (กันรูปหายแบบเดียวกับรูปขาออก)
   if (isReturnCarPhotoPipelineBusy() || isReturnFuelPhotoPipelineBusy()) {
     const endBtn = document.getElementById('endBtn');
     if (endBtn) endBtn.disabled = true;
-    showToast('⏳ กำลังอัปโหลดรูป กรุณารอสักครู่...', 'info', 4000);
+    showToast('กำลังอัปโหลดรูป กรุณารอสักครู่...', 'info', 4000);
     const [settledCar, settledFuel] = await Promise.all([
       waitForReturnCarPhotoPipeline(15000),
       waitForReturnFuelPhotoPipeline(15000)
@@ -3302,7 +3302,7 @@ async function submitEnd() {
     returnFuelLiters: hasReturnFuel ? (document.getElementById('e_fuelLiters').value.trim() || '') : '',
     returnFuelPrice:  hasReturnFuel ? (document.getElementById('e_fuelPrice').value.trim()  || '') : '',
     returnFuelPhotoUrl  : returnFuelPhotoUrl || '',
-    // ✅ FIX: ส่ง B64 เฉพาะเมื่อไม่มี URL จาก pre-upload (อัปโหลดไม่สำเร็จ) และ session ID ยังตรงกัน
+    // FIX: ส่ง B64 เฉพาะเมื่อไม่มี URL จาก pre-upload (อัปโหลดไม่สำเร็จ) และ session ID ยังตรงกัน
     // ป้องกัน B64 ค้างจากทริปก่อนหน้าส่งไปกับทริปถัดไป + ทำให้ payload เบาเมื่อ pre-upload สำเร็จ
     returnFuelPhotoB64  : (hasReturnFuel && !returnFuelPhotoUrl && returnFuelPhotoB64 && _returnFuelSessionId) ? returnFuelPhotoB64 : '',
     returnFuelPhotoMime : (hasReturnFuel && !returnFuelPhotoUrl && returnFuelPhotoB64 && _returnFuelSessionId) ? (returnFuelPhotoMime || 'image/jpeg') : '',
@@ -3343,14 +3343,14 @@ async function doConfirm() {
 
     // ── ส่งทั้ง startMile และ endMile พร้อม CORS เพื่ออ่าน response ──
     // GAS จะอัพโหลดรูปบิล + เขียน URL ลง Sheet และ return URL กลับมา
-    // ✅ FIX: ใช้ fetchGASRaw (Content-Type: text/plain) เพราะ payload อาจมี fuelPhotoB64
+    // FIX: ใช้ fetchGASRaw (Content-Type: text/plain) เพราะ payload อาจมี fuelPhotoB64
     // ซึ่งเป็น base64 ขนาดใหญ่ → ถ้าส่งเป็น form-urlencoded จะถูก GAS ตัดกลางคัน
     let respOk = false;
     let gasJson = {};
     try {
       gasJson = await fetchGASRaw(payloadObj);
       if (gasJson.status === 'ok') respOk = true;
-      // ✅ รับ URL รูปบิลที่ GAS อัพโหลดสำเร็จ (กรณี fallback B64 — pre-upload ล้มเหลว)
+      // รับ URL รูปบิลที่ GAS อัพโหลดสำเร็จ (กรณี fallback B64 — pre-upload ล้มเหลว)
       // กรณีปกติ fuelPhotoUrl มีค่าอยู่แล้ว (pre-uploaded ตอนเลือกรูป) → ใช้ค่าเดิม
       const resolvedFuelUrl = gasJson.fuelPhotoUrl || fuelPhotoUrl;
       if (resolvedFuelUrl) {
@@ -3390,20 +3390,20 @@ async function doConfirm() {
 
     await new Promise(r => setTimeout(r, 600)); // รอ GAS ประมวลผล
 
-    // ✅ FIX: เคลียร์ state รูปภาพทันทีหลังบันทึกสำเร็จ ไม่รอให้ reload เพียงอย่างเดียว
+    // FIX: เคลียร์ state รูปภาพทันทีหลังบันทึกสำเร็จ ไม่รอให้ reload เพียงอย่างเดียว
     // (กันกรณี reload ถูกขัดจังหวะ/ล้มเหลว แล้วผู้ใช้ทำรายการถัดไปก่อนหน้าจะ reload จริง
     // ซึ่งจะทำให้รูปของทริป/รถคันก่อนติดไปกับทริปถัดไป)
-    // ✅ FIX v2: เคลียร์เสมอสำหรับ type=end ไม่ว่า respOk จะเป็น true หรือไม่ก็ตาม
+    // FIX v2: เคลียร์เสมอสำหรับ type=end ไม่ว่า respOk จะเป็น true หรือไม่ก็ตาม
     // เพราะถ้า network ช้า respOk=false แต่ GAS อาจบันทึกสำเร็จแล้ว
     // → รูปไม่ควรค้างในฟอร์มเพื่อรอส่งซ้ำ (GAS ก็มี isDuplicateReturnFuelUrl guard อยู่แล้ว)
     if (type === 'end') {
       clearAllReturnCarPhotos();
-      removeReturnFuelPhoto(); // ✅ เคลียร์ sessionId + ทุก state พร้อมกัน
+      removeReturnFuelPhoto(); // เคลียร์ sessionId + ทุก state พร้อมกัน
     }
     if (respOk) {
       if (type === 'start') {
-        // ✅ FIX: link รูปที่ pre-upload ไว้แล้ว → เขียนลง MileLog ด้วย tripId ที่เพิ่งได้
-        // ✅ PERF FIX: เดิมส่งทีละรูป เรียงคิว (await ทีละใบ) ทำให้ยิ่งมีรูปเยอะยิ่งช้าเป็นเส้นตรง
+        // FIX: link รูปที่ pre-upload ไว้แล้ว → เขียนลง MileLog ด้วย tripId ที่เพิ่งได้
+        // PERF FIX: เดิมส่งทีละรูป เรียงคิว (await ทีละใบ) ทำให้ยิ่งมีรูปเยอะยิ่งช้าเป็นเส้นตรง
         //    เปลี่ยนเป็นยิงพร้อมกันทุกใบด้วย Promise.allSettled — เร็วขึ้นมาก (โดยเฉพาะมี 2-3+ รูป)
         //    ยังคงพฤติกรรมเดิม: รูปไหน link ไม่สำเร็จแค่ warn ไม่หยุดรูปอื่น
         if (gasJson.tripId) {
@@ -3417,7 +3417,7 @@ async function doConfirm() {
             }).catch(le => console.warn('linkTripPhoto error:', le.message))
           ));
         }
-        // ✅ FIX: reset ทั้ง array + counters + progress UI ให้ครบ
+        // FIX: reset ทั้ง array + counters + progress UI ให้ครบ
         // ป้องกัน driveUrl เก่าติดไปกับทริปถัดไปเมื่อหน้ายัง reload ไม่ทัน
         tripPhotos = [];
         _tripUploadTotal = 0;
@@ -3433,22 +3433,22 @@ async function doConfirm() {
     const plate = data.carType ? data.carType.split(' ')[0] : '';
     let msg;
     if (type === 'start') {
-      msg = `✅ บันทึกออกรถสำเร็จ — ${plate} ไปยัง ${data.destination}`;
+      msg = `บันทึกออกรถสำเร็จ — ${plate} ไปยัง ${data.destination}`;
       if (data.hasFuel === 'ใช่' || data.hasFuel) {
         if (data.fuelPhotoUrl) {
-          msg += _fuelMsg(data.fuelLiters, data.fuelPrice) + ` · <a href="${data.fuelPhotoUrl}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">🧾 ดูบิลน้ำมัน</a>`;
+          msg += _fuelMsg(data.fuelLiters, data.fuelPrice) + ` · <a href="${data.fuelPhotoUrl}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">ดูบิลน้ำมัน</a>`;
         } else {
-          msg += ' · ⛽ บันทึกการเติมน้ำมัน' + _fuelMsg(data.fuelLiters, data.fuelPrice);
+          msg += ' · บันทึกการเติมน้ำมัน' + _fuelMsg(data.fuelLiters, data.fuelPrice);
         }
       }
     } else {
-      msg = `✅ บันทึกกลับ รพ. สำเร็จ`;
+      msg = `บันทึกกลับ รพ. สำเร็จ`;
       if (data.hasReturnFuel === 'ใช่') {
         const rfUrl = data.returnFuelPhotoUrl;
         if (rfUrl) {
-          msg += _fuelMsg(data.returnFuelLiters, data.returnFuelPrice) + ` · <a href="${rfUrl}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">🧾 ดูบิลน้ำมัน</a>`;
+          msg += _fuelMsg(data.returnFuelLiters, data.returnFuelPrice) + ` · <a href="${rfUrl}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">ดูบิลน้ำมัน</a>`;
         } else {
-          msg += ' · ⛽ บันทึกการเติมน้ำมันขากลับ' + _fuelMsg(data.returnFuelLiters, data.returnFuelPrice);
+          msg += ' · บันทึกการเติมน้ำมันขากลับ' + _fuelMsg(data.returnFuelLiters, data.returnFuelPrice);
         }
       }
     }
@@ -3489,7 +3489,7 @@ function renderHistory() {
 
   // ── parse Timestamp/วันที่ → milliseconds (รองรับทุก format ที่ GAS ส่งมา) ──
   function parseRowMs(r) {
-    // ✅ FIX: เพิ่ม r['timestamp'] (alias ที่ GAS ส่งมาจากคอลัมน์จริง 'timestamps') เข้าไปด้วย
+    // FIX: เพิ่ม r['timestamp'] (alias ที่ GAS ส่งมาจากคอลัมน์จริง 'timestamps') เข้าไปด้วย
     // เดิมเช็คแค่ r['Timestamp'] (ตัว T ใหญ่) ซึ่งไม่มีอยู่จริงในข้อมูลที่ส่งมาเลย จึง fallback
     // ไปใช้ r['วันที่'] (มีแค่วันที่ ไม่มีเวลา) เสมอ ทำให้เรียงลำดับภายในวันเดียวกันไม่แม่นยำ
     const raw = String(r['timestamp'] || r['Timestamp'] || r['วันที่'] || '').trim();
@@ -3663,7 +3663,7 @@ function renderHistory() {
                           border:2px solid #0ea5e9;cursor:pointer;">
                   <img src="${thumb}" alt="บิลน้ำมัน"
                        style="width:100%;height:100%;object-fit:cover;"
-                       onerror="this.parentElement.innerHTML='🧾'">
+                       onerror="this.parentElement.innerHTML='•'">
                 </a>
                 <a href="${view}" target="_blank" rel="noopener"
                    style="font-size:10px;font-weight:700;color:#0ea5e9;text-decoration:none;">ดูบิล</a>
@@ -3672,14 +3672,14 @@ function renderHistory() {
             return `<a href="${fUrl}" target="_blank" rel="noopener"
               style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;
                      background:#0ea5e9;color:#fff;border-radius:6px;font-size:11px;
-                     font-weight:700;text-decoration:none;">🧾 ดูบิล</a>`;
+                     font-weight:700;text-decoration:none;">ดูบิล</a>`;
           }
-          // ✅ FIX: ค่า 'ไม่เติม' (แอดมินยืนยันว่าไม่ได้เติมน้ำมัน) เป็นข้อความที่ truthy จึงเคยแสดงเป็น "เติมแล้ว"
+          // FIX: ค่า 'ไม่เติม' (แอดมินยืนยันว่าไม่ได้เติมน้ำมัน) เป็นข้อความที่ truthy จึงเคยแสดงเป็น "เติมแล้ว"
           if (_fuelResolved(r))
             return '<span style="font-size:10px;color:#94a3b8;">ไม่ได้เติม</span>';
-          // ✅ FIX: ถ้ามีรูปบิลขากลับแล้ว ไม่ต้องขึ้น "เติมแล้ว (ไม่มีรูป)" ที่คอลัมน์บิลออก เพราะมีหลักฐานอยู่ในคอลัมน์บิลกลับแล้ว
+          // FIX: ถ้ามีรูปบิลขากลับแล้ว ไม่ต้องขึ้น "เติมแล้ว (ไม่มีรูป)" ที่คอลัมน์บิลออก เพราะมีหลักฐานอยู่ในคอลัมน์บิลกลับแล้ว
           if ((r['น้ำมันที่เติม(ลิตร)'] || r['hasFuel']==='ใช่') && !getReturnFuelUrl(r))
-            return '<span style="font-size:10px;color:#94a3b8;">⛽ เติมแล้ว<br>(ไม่มีรูป)</span>';
+            return '<span style="font-size:10px;color:#94a3b8;">เติมแล้ว<br>(ไม่มีรูป)</span>';
           return '<span style="color:#cbd5e1;font-size:11px;">—</span>';
         })()}
       </td>
@@ -3698,7 +3698,7 @@ function renderHistory() {
                           border:2px solid #16a34a;cursor:pointer;">
                   <img src="${thumb}" alt="บิลขากลับ"
                        style="width:100%;height:100%;object-fit:cover;"
-                       onerror="this.parentElement.innerHTML='🧾'">
+                       onerror="this.parentElement.innerHTML='•'">
                 </a>
                 <a href="${view}" target="_blank" rel="noopener"
                    style="font-size:10px;font-weight:700;color:#16a34a;text-decoration:none;">บิลกลับ</a>
@@ -3707,22 +3707,22 @@ function renderHistory() {
             return `<a href="${fUrl}" target="_blank" rel="noopener"
               style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;
                      background:#16a34a;color:#fff;border-radius:6px;font-size:11px;
-                     font-weight:700;text-decoration:none;">🧾 บิลกลับ</a>`;
+                     font-weight:700;text-decoration:none;">บิลกลับ</a>`;
           }
           return '<span style="color:#cbd5e1;font-size:11px;">—</span>';
         })()}
       </td>
-      <td data-label="สถานะ"><span class="status-badge ${isActive ? 'active' : 'done'}">${isActive ? '🚗 กำลังใช้' : '✅ เสร็จแล้ว'}</span>${fuelInfoHtml(r, getFuelUrl(r), getReturnFuelUrl(r), isActive)}</td>
+      <td data-label="สถานะ"><span class="status-badge ${isActive ? 'active' : 'done'}">${isActive ? 'กำลังใช้' : 'เสร็จแล้ว'}</span>${fuelInfoHtml(r, getFuelUrl(r), getReturnFuelUrl(r), isActive)}</td>
       <td style="text-align:center;">
         <button class="td-btn-detail" onclick="openTripDetail(${JSON.stringify(r).replace(/"/g,'&quot;')})">
-          📎 รายละเอียด
+          รายละเอียด
         </button>
       </td>
     </tr>`;
   }).join('');
 }
 
-// ⛽ ข้อมูลน้ำมันของทริป: ลิตร + ราคา (ขาไป+ขากลับ) — ใช้ทั้งการ์ดประวัติและรายละเอียด
+// ข้อมูลน้ำมันของทริป: ลิตร + ราคา (ขาไป+ขากลับ) — ใช้ทั้งการ์ดประวัติและรายละเอียด
 const _FUEL_DEST_RE = /ปตท|ptt|ป\.ต\.ท|บางจาก|bangchak|เชลล์|shell|เอสโซ|esso|คาลเท็ก|caltex|ซัสโก|susco|ปิโตรนาส|petronas|ไออาร์พีซี|irpc|เพียว|รวีกาญ|พีที|พี\.ที\.|โคออบ|ปั๊ม|ปั้ม|ปั๋ม|น้ำมัน|gas station|fuel|\bpt\b/i;
 function _numF(v){ const x=parseFloat(String(v==null?'':v).replace(/,/g,'')); return x>0?x:0; }
 function getTripFuel(r){
@@ -3749,28 +3749,28 @@ function fuelInfoHtml(r, outUrl, backUrl, isActive){
   const pump=_FUEL_DEST_RE.test(String(r['ปลายทาง']||''));
   const auto=String(r['น้ำมันที่เติม(ลิตร)']||'').trim()==='auto';
   const hasBill=!!(outUrl||backUrl);
-  if(_fuelResolved(r)) return '<div class="fuel-line"><span class="fuel-chip go">⛽ ไม่ได้เติมน้ำมัน</span></div>';
+  if(_fuelResolved(r)) return '<div class="fuel-line"><span class="fuel-chip go">ไม่ได้เติมน้ำมัน</span></div>';
   if(!(f.liters||f.price||hasBill||pump||auto)) return '';
   const fmt=n=>n.toLocaleString('th-TH',{maximumFractionDigits:2});
   const tid=String(r['TripID']||r['รหัสทริป']||'').replace(/'/g,'');
-  const fixBtn=tid?'<button type="button" class="fuel-fix" onclick="openFuelFix(\''+tid+'\')">✏️ กรอกด่วน</button>':'';
+  const fixBtn=tid?'<button type="button" class="fuel-fix" onclick="openFuelFix(\''+tid+'\')">✏ กรอกด่วน</button>':'';
   if(f.liters&&f.price){
-    return '<div class="fuel-line"><span class="fuel-chip ok">⛽ '+fmt(f.liters)+' ลิตร · ฿'+fmt(f.price)+'</span></div>';
+    return '<div class="fuel-line"><span class="fuel-chip ok">'+fmt(f.liters)+' ลิตร · ฿'+fmt(f.price)+'</span></div>';
   }
   if(f.liters||f.price){
     return '<div class="fuel-line"><span class="fuel-chip warn">⚠ '+(f.liters?fmt(f.liters)+' ลิตร · ยังไม่ระบุราคา':'฿'+fmt(f.price)+' · ยังไม่ระบุลิตร')+'</span>'+fixBtn+'</div>';
   }
-  if(isActive && !hasBill) return '<div class="fuel-line"><span class="fuel-chip go">⛽ ไปปั๊มน้ำมัน</span></div>';
+  if(isActive && !hasBill) return '<div class="fuel-line"><span class="fuel-chip go">ไปปั๊มน้ำมัน</span></div>';
   return '<div class="fuel-line"><span class="fuel-chip warn">⚠ ยังไม่ระบุลิตร/ราคา</span>'+fixBtn+'</div>';
 }
 
-// ═══ ⚡ ทางลัดแอดมิน: กรอกลิตร/ราคาจากหน้าประวัติโดยตรง (ใช้ directEditMileRow + รหัสแอดมิน + บันทึก MileEditLog เดิม) ═══
+// ═══ ทางลัดแอดมิน: กรอกลิตร/ราคาจากหน้าประวัติโดยตรง (ใช้ directEditMileRow + รหัสแอดมิน + บันทึก MileEditLog เดิม) ═══
 let _fixAdminCode = '';   // เก็บในหน่วยความจำของหน้านี้เท่านั้น
 function _ensureFuelFixModal(){
   if(document.getElementById('fuelFixModal')) return;
   const d=document.createElement('div'); d.id='fuelFixModal'; d.className='ff-overlay';
   d.innerHTML='<div class="ff-box" role="dialog" aria-modal="true">'
-   +'<div class="ff-title">⛽ กรอกลิตร / ราคาน้ำมัน</div><div class="ff-sub" id="ffSub"></div>'
+   +'<div class="ff-title">กรอกลิตร / ราคาน้ำมัน</div><div class="ff-sub" id="ffSub"></div>'
    +'<div class="ff-grid"><label>จำนวนลิตร<input id="ffLiters" type="number" inputmode="decimal" min="0" step="0.01" placeholder="เช่น 35.5"></label>'
    +'<label>ราคา (บาท)<input id="ffPrice" type="number" inputmode="decimal" min="0" step="0.01" placeholder="เช่น 1250"></label></div>'
    +'<label class="ff-chk"><input id="ffNone" type="checkbox" onchange="ffToggleNone()"> ไม่ได้เติมน้ำมันจริง (ปิดการแจ้งเตือนรายการนี้)</label>'
@@ -3818,7 +3818,7 @@ async function saveFuelFix(){
     if(res.status!=='ok'){ if(/รหัสแอดมิน/.test(res.message||'')){ _fixAdminCode=''; document.getElementById('ffCodeWrap').style.display='block'; } err.textContent=res.message||'บันทึกไม่สำเร็จ'; return; }
     _fixAdminCode=code; try{ localStorage.setItem('sm_admin_name',name); }catch(_){}
     Object.keys(fields).forEach(k=>{ r[k]=fields[k]; }); r['ราคาน้ำมัน']=fields['ราคาน้ำมัน(บาท)']; r.fuelLiters=fields['น้ำมันที่เติม(ลิตร)']; r.fuelPrice=fields['ราคาน้ำมัน(บาท)'];
-    _lsSet('sm_mile', mileHistory); renderHistory(); closeFuelFix(); showToast('✅ บันทึกลิตร/ราคาน้ำมันแล้ว','success',2500);
+    _lsSet('sm_mile', mileHistory); renderHistory(); closeFuelFix(); showToast('บันทึกลิตร/ราคาน้ำมันแล้ว','success',2500);
   }catch(e){ err.textContent='เชื่อมต่อไม่สำเร็จ: '+e.message; }
   finally{ btn.disabled=false; btn.textContent='บันทึก'; }
 }
@@ -3869,7 +3869,7 @@ function openTripDetail(r) {
 
   const fuelOutUrl    = exUrl(r['รูปบิลน้ำมันออกรถ'])   || exUrl(r['รูปบิลน้ำมัน'])      || exUrl(r['fuelPhotoUrl'])       || '';
   const fuelBackUrl   = exUrl(r['รูปบิลน้ำมันขากลับ'])  || exUrl(r['returnFuelPhotoUrl']) || '';
-  // ✅ FIX (บั๊กรูปสภาพรถก่อนออกไม่ขึ้นในรายละเอียด): exUrls() คืนค่าเป็น "array" เสมอ
+  // FIX (บั๊กรูปสภาพรถก่อนออกไม่ขึ้นในรายละเอียด): exUrls() คืนค่าเป็น "array" เสมอ
   // (แม้ไม่มีรูปเลยก็คืน [] ไม่ใช่ null/undefined) — ใน JavaScript array ว่าง [] ถือว่าเป็น truthy
   // ดังนั้นเดิมที่ใช้ `exUrls(a) || exUrls(b) || exUrls(c)` จะได้ผลลัพธ์จาก exUrls(a) เสมอ
   // (แม้จะเป็น [] ว่างเปล่า) และไม่เคย fallback ไปเช็ค exUrls(b)/exUrls(c) เลยแม้จะมีรูปจริงอยู่
@@ -3895,9 +3895,9 @@ function openTripDetail(r) {
       ${url
         ? `<a href="${view}" target="_blank" rel="noopener">
              <img class="td-photo-img" src="${thumb}" alt="${label}" data-view="${view}"
-                  onerror="this.src='';var v=this.getAttribute('data-view');this.parentElement.innerHTML='<div style=\\'padding:12px;text-align:center;font-size:11px;color:#94a3b8;\\'>⚠️ โหลดรูปไม่ได้<br><a href=\\'' + v + '\\' target=\\'_blank\\' style=\\'color:#0ea5e9;\\'>เปิดใน Drive</a></div>'">
+                  onerror="this.src='';var v=this.getAttribute('data-view');this.parentElement.innerHTML='<div style=\\'padding:12px;text-align:center;font-size:11px;color:#94a3b8;\\'>⚠ โหลดรูปไม่ได้<br><a href=\\'' + v + '\\' target=\\'_blank\\' style=\\'color:#0ea5e9;\\'>เปิดใน Drive</a></div>'">
            </a>`
-        : `<div class="td-photo-empty"><span style="font-size:22px;opacity:.3;">📷</span><span>ไม่มีรูป</span></div>`
+        : `<div class="td-photo-empty"><span style="font-size:22px;opacity:.3;">•</span><span>ไม่มีรูป</span></div>`
       }
     </div>`;
   }
@@ -3918,7 +3918,7 @@ function openTripDetail(r) {
           return `<div class="td-multi-thumb">
             <a href="${view}" target="_blank" rel="noopener">
               <img src="${thumb}" alt="รูป ${i+1}"
-                   onerror="this.src='';this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:8px;font-size:20px;\\'>📷</div>'">
+                   onerror="this.src='';this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border-radius:8px;font-size:20px;\\'>•</div>'">
             </a>
           </div>`;
         }).join('')}
@@ -3933,47 +3933,47 @@ function openTripDetail(r) {
     <!-- Meta grid -->
     <div class="td-meta-grid">
       <div class="td-meta-item">
-        <div class="td-meta-label">👤 พนักงานขับ</div>
+        <div class="td-meta-label">พนักงานขับ</div>
         <div class="td-meta-val">${driver}</div>
       </div>
       <div class="td-meta-item">
-        <div class="td-meta-label">📍 ปลายทาง</div>
+        <div class="td-meta-label">ปลายทาง</div>
         <div class="td-meta-val">${dest}</div>
       </div>
       <div class="td-meta-item">
-        <div class="td-meta-label">🕐 เวลาออก</div>
+        <div class="td-meta-label">เวลาออก</div>
         <div class="td-meta-val">${timeOut} น.</div>
       </div>
       <div class="td-meta-item">
-        <div class="td-meta-label">🕔 เวลากลับ</div>
-        <div class="td-meta-val">${status === 'กำลังใช้งาน' ? '🚗 ยังไม่กลับ' : timeBack + ' น.'}</div>
+        <div class="td-meta-label">เวลากลับ</div>
+        <div class="td-meta-val">${status === 'กำลังใช้งาน' ? 'ยังไม่กลับ' : timeBack + ' น.'}</div>
       </div>
       <div class="td-meta-item">
-        <div class="td-meta-label">📏 ไมล์ต้น → ปลาย</div>
+        <div class="td-meta-label">ไมล์ต้น → ปลาย</div>
         <div class="td-meta-val">${startMile ? startMile.toLocaleString() : '—'} → ${endMile ? endMile.toLocaleString() : '—'}</div>
       </div>
       <div class="td-meta-item">
-        <div class="td-meta-label">🛣️ ระยะทาง</div>
+        <div class="td-meta-label">ระยะทาง</div>
         <div class="td-meta-val" style="color:var(--teal);">${dist !== '—' ? dist + ' กม.' : '—'}</div>
       </div>
       ${reqPt !== '—' ? `
       <div class="td-meta-item" style="grid-column:1/-1;">
-        <div class="td-meta-label">🏥 จุดขอใช้รถ</div>
+        <div class="td-meta-label">จุดขอใช้รถ</div>
         <div class="td-meta-val">${reqPt}</div>
       </div>` : ''}
     </div>
 
     <!-- รูปสภาพรถ -->
-    <div class="td-section-title">📷 รูปสภาพรถ</div>
+    <div class="td-section-title">รูปสภาพรถ</div>
 
-    ${multiPhotos('รูปสภาพรถก่อนออก', '🚗', '#0369a1', carOutUrls)}
-    ${multiPhotos('รูปสภาพรถขากลับ',  '🏁', '#15803d', carBackUrls)}
+    ${multiPhotos('รูปสภาพรถก่อนออก', '', '#0369a1', carOutUrls)}
+    ${multiPhotos('รูปสภาพรถขากลับ',  '', '#15803d', carBackUrls)}
 
     <!-- บิลน้ำมัน -->
-    <div class="td-section-title" style="margin-top:4px;">⛽ บิลน้ำมัน</div>
+    <div class="td-section-title" style="margin-top:4px;">บิลน้ำมัน</div>
     <div class="td-photo-row">
-      ${photoCard('บิลออกรถ',  '📤', '#0369a1', fuelOutUrl)}
-      ${photoCard('บิลขากลับ', '📥', '#15803d', fuelBackUrl)}
+      ${photoCard('บิลออกรถ',  '', '#0369a1', fuelOutUrl)}
+      ${photoCard('บิลขากลับ', '', '#15803d', fuelBackUrl)}
     </div>
   `;
 
@@ -4054,7 +4054,7 @@ let fuelPhotoUrl    = '';     // URL หลัง upload สำเร็จ (อ
 let fuelPhotoB64    = '';     // base64 เต็ม (data:image/...;base64,...) ใช้เป็น fallback เท่านั้น
 let fuelPhotoMime   = 'image/jpeg';
 let fuelPhotoName   = '';
-// ✅ NEW: สถานะ pre-upload รูปบิลน้ำมันขาออก — 'idle' | 'uploading' | 'ok' | 'err'
+// NEW: สถานะ pre-upload รูปบิลน้ำมันขาออก — 'idle' | 'uploading' | 'ok' | 'err'
 let fuelPhotoStatus = 'idle';
 
 // ── ตัวแปรบิลน้ำมันขากลับ ──
@@ -4063,9 +4063,9 @@ let returnFuelPhotoUrl  = '';     // URL หลัง upload สำเร็จ 
 let returnFuelPhotoB64  = '';     // base64 เต็ม — ใช้เป็น fallback เท่านั้น
 let returnFuelPhotoMime = 'image/jpeg';
 let returnFuelPhotoName = '';
-// ✅ NEW: สถานะ pre-upload รูปบิลน้ำมันขากลับ — 'idle' | 'uploading' | 'ok' | 'err'
+// NEW: สถานะ pre-upload รูปบิลน้ำมันขากลับ — 'idle' | 'uploading' | 'ok' | 'err'
 let returnFuelPhotoStatus = 'idle';
-// ✅ FIX: session token ผูกรูปกับการกรอกฟอร์มรอบนี้เท่านั้น
+// FIX: session token ผูกรูปกับการกรอกฟอร์มรอบนี้เท่านั้น
 // เมื่อเปลี่ยนรถหรือเริ่มบันทึกใหม่ ต้อง reset token ก่อน
 // ป้องกันรูปจากทริปก่อนหน้าติดมากับทริปถัดไป
 let _returnFuelSessionId = '';
@@ -4228,7 +4228,7 @@ function compressImageFile(file, opts) {
 }
 
 async function uploadFuelPhoto(file) {
-  // ✅ FIX: อัปโหลดขึ้น Drive ทันทีตอนเลือกรูป (เหมือน trip photo) แทนที่จะรอส่งพร้อม startMile
+  // FIX: อัปโหลดขึ้น Drive ทันทีตอนเลือกรูป (เหมือน trip photo) แทนที่จะรอส่งพร้อม startMile
   // → submit เร็วขึ้นมาก เพราะ payload ตอนกดยืนยันมีแค่ URL ไม่มี base64 ก้อนใหญ่
   // → ได้ลิงก์ดิบ (plain URL) ทันทีหลังเลือกรูป ไม่ต้องรอบันทึกทริปเสร็จ
   fuelPhotoUrl    = '';
@@ -4348,7 +4348,7 @@ function onReturnFuelPhotoSelected() {
     fileInput.value = '';
     return;
   }
-  // ✅ FIX: ออก session ID ใหม่ทุกครั้งที่ผู้ใช้เลือกรูป
+  // FIX: ออก session ID ใหม่ทุกครั้งที่ผู้ใช้เลือกรูป
   // ทำให้รู้ว่ารูปนี้เป็นของฟอร์มรอบนี้จริง ๆ (ไม่ใช่ค้างจากทริปก่อน)
   _returnFuelSessionId = Date.now() + '_' + Math.random().toString(36).slice(2);
   returnFuelPhotoFile = file;
@@ -4410,7 +4410,7 @@ function returnFuelProgressEnd(ok, fileName) {
 
 async function uploadReturnFuelPhoto(file) {
   returnFuelPhotoUrl = '';
-  // ✅ FIX: ออก session ID ใหม่สำหรับรูปนี้ ใช้เช็คว่าผู้ใช้ยังอยู่รูปเดิมอยู่ไหม
+  // FIX: ออก session ID ใหม่สำหรับรูปนี้ ใช้เช็คว่าผู้ใช้ยังอยู่รูปเดิมอยู่ไหม
   const mySession = Date.now() + '_' + Math.random().toString(36).slice(2);
   _returnFuelSessionId = mySession;
   returnFuelPhotoStatus = 'uploading';
@@ -4420,7 +4420,7 @@ async function uploadReturnFuelPhoto(file) {
   if (linkBox) linkBox.classList.remove('show');
   try {
     const { dataUrl, mimeType } = await compressImageFile(file, { maxDim: 1280, quality: 0.68 }); // ลด size เพื่อ upload เร็วขึ้น
-    // ✅ FIX: ตรวจก่อนเขียนว่า session ยังตรงกันอยู่ไหม
+    // FIX: ตรวจก่อนเขียนว่า session ยังตรงกันอยู่ไหม
     // ถ้าผู้ใช้เปลี่ยนรูป/ลบรูป/เปลี่ยนรถระหว่างโหลด → session จะไม่ตรง → ไม่เขียนทับ
     if (_returnFuelSessionId !== mySession) {
       console.warn('uploadReturnFuelPhoto: session expired — aborting stale write');
@@ -4441,7 +4441,7 @@ async function uploadReturnFuelPhoto(file) {
       return;
     }
 
-    // ✅ อัปโหลดขึ้น Drive ทันที — ตอนนี้มี tripId อยู่แล้ว (ทริปกำลังใช้งานอยู่)
+    // อัปโหลดขึ้น Drive ทันที — ตอนนี้มี tripId อยู่แล้ว (ทริปกำลังใช้งานอยู่)
     // แต่ใช้ subFolder กลาง ('ReturnFuelReceipts') ที่ GAS แค่อัปโหลดคืน URL อย่างเดียว
     // ไม่เขียนลง sheet ทันที (กันชนกับ logic dedup/column ของ endMile ที่ทำตอน submit)
     // → endMile() จะเขียนลิงก์ดิบ (plain URL) ลงคอลัมน์ "รูปบิลน้ำมันขากลับ" ให้เองตอนกดยืนยัน
@@ -4486,7 +4486,7 @@ function removeReturnFuelPhoto() {
   returnFuelPhotoMime   = 'image/jpeg';
   returnFuelPhotoName   = '';
   returnFuelPhotoStatus = 'idle';
-  // ✅ FIX: เคลียร์ session token ด้วย เพื่อยืนยันว่าไม่มีรูปค้างอยู่
+  // FIX: เคลียร์ session token ด้วย เพื่อยืนยันว่าไม่มีรูปค้างอยู่
   _returnFuelSessionId = '';
   const fileInput = document.getElementById('e_fuelPhoto');
   if (fileInput) fileInput.value = '';
@@ -4535,7 +4535,7 @@ window.addEventListener('beforeunload', function(e) {
   }
 });
 
-// ✅ FIX: ป้องกันบัค "รูปขาออกหาย" — ก่อนหน้านี้ submitStart() อ่าน tripPhotos[]
+// FIX: ป้องกันบัค "รูปขาออกหาย" — ก่อนหน้านี้ submitStart() อ่าน tripPhotos[]
 // ทันทีตอนกดปุ่ม โดยไม่รอ FileReader.readAsDataURL() (async) อ่านไฟล์เสร็จก่อน
 // ถ้าผู้ใช้กดยืนยันเร็วมาก (เช่น ทริประยะสั้น ออก-กลับใน 1 นาที) รูปที่เพิ่งเลือก
 // อาจยังไม่ถูก push เข้า tripPhotos[] เลย → หายไปเงียบๆ ไม่มี error ใดๆแจ้งผู้ใช้
@@ -4619,7 +4619,7 @@ function handleTripPhotos(files) {
   });
   if (!newFiles.length) return;
 
-  // ✅ FIX: ถ้าทะเบียนรถที่เลือกปัจจุบันต่างจากที่ tripPhotos เก็บไว้
+  // FIX: ถ้าทะเบียนรถที่เลือกปัจจุบันต่างจากที่ tripPhotos เก็บไว้
   // → ล้าง tripPhotos และ counter ทิ้งก่อน เพื่อกันรูปของรถคันก่อนปนมา
   const currentPlate = (document.getElementById('s_carType')?.value || '').split(' ')[0].trim();
   if (currentPlate && tripPhotos.length > 0) {
@@ -4689,7 +4689,7 @@ async function uploadTripPhoto(photo) {
   try {
     const carType = photo.carType;
     const b64     = photo.data.replace(/^data:[^;]+;base64,/, '');
-    // ✅ FIX: ใช้ fetchGASRaw (Content-Type: text/plain) แทน form-urlencoded
+    // FIX: ใช้ fetchGASRaw (Content-Type: text/plain) แทน form-urlencoded
     // → GAS อ่านจาก e.postData.contents โดยตรง → ไม่มี per-param size limit
     // → base64 รูปใหญ่ไม่ถูกตัดอีกต่อไป
     const result = await fetchGASRaw({
@@ -4766,12 +4766,12 @@ function renderTripDriveLinks() {
 //  RETURN CAR PHOTOS — ถ่ายรูปสภาพรถขากลับ (multi-photo)
 // ════════════════════════════════════════════════════════
 let returnCarPhotos = [];  // { name, data, type, driveUrl, status }
-let _lastEndCarPlate = '';  // ✅ FIX: ติดตามทะเบียนรถที่เลือกไว้ล่าสุดในแท็บ "กลับ รพ." เพื่อเคลียร์รูปเมื่อเปลี่ยนรถ
+let _lastEndCarPlate = '';  // FIX: ติดตามทะเบียนรถที่เลือกไว้ล่าสุดในแท็บ "กลับ รพ." เพื่อเคลียร์รูปเมื่อเปลี่ยนรถ
 
 let _returnCarUploadTotal = 0;
 let _returnCarUploadDone  = 0;
 
-// ✅ FIX: เช่นเดียวกับ tripPhotos — กันบัครูปขากลับหายถ้ากดยืนยันเร็วเกินไป
+// FIX: เช่นเดียวกับ tripPhotos — กันบัครูปขากลับหายถ้ากดยืนยันเร็วเกินไป
 let _pendingReturnCarPhotoReads = 0;
 function isReturnCarPhotoPipelineBusy() {
   if (_pendingReturnCarPhotoReads > 0) return true;
@@ -4877,7 +4877,7 @@ async function uploadReturnCarPhoto(photo) {
   try {
     const carType = document.getElementById('e_carType')?.value
                  || document.getElementById('s_carType')?.value || '';
-    // ✅ FIX: ส่ง tripId ของทริปที่กำลังใช้งานไปด้วย เพื่อให้ backend
+    // FIX: ส่ง tripId ของทริปที่กำลังใช้งานไปด้วย เพื่อให้ backend
     // เขียนรูปลงแถวที่ถูกต้องเสมอ (ไม่ fallback ไปจับคู่ด้วยทะเบียนรถอย่างเดียว
     // ซึ่งอาจไปจับแถวเก่าของทริป/รถคันอื่นที่ปิดงานไปแล้ว)
     const plate = carType.split(' ')[0].trim();
@@ -4888,7 +4888,7 @@ async function uploadReturnCarPhoto(photo) {
     const tripId = trip?.tripId || '';
     const today   = new Date().toISOString().slice(0, 10);
     const b64     = photo.data.replace(/^data:[^;]+;base64,/, '');
-    // ✅ FIX: ใช้ fetchGASRaw (Content-Type: text/plain) → ไม่มี per-param size limit
+    // FIX: ใช้ fetchGASRaw (Content-Type: text/plain) → ไม่มี per-param size limit
     const data = await fetchGASRaw({
       action    : 'uploadPhotoPost',
       subFolder : 'ReturnCarPhotos',
@@ -5078,7 +5078,7 @@ async function loadAnomalyData() {
 function renderAnomalyList(data) {
   const body = document.getElementById('anomalyBody');
   if (!data.length) {
-    body.innerHTML = '<div class="anomaly-empty">✅ ไม่พบไมล์ที่หายไป — ข้อมูลต่อเนื่องครบถ้วนทุกทริป</div>';
+    body.innerHTML = '<div class="anomaly-empty">ไม่พบไมล์ที่หายไป — ข้อมูลต่อเนื่องครบถ้วนทุกทริป</div>';
     return;
   }
 
@@ -5087,7 +5087,7 @@ function renderAnomalyList(data) {
     if (km >= 6) return 'moderate';
     return 'mild'; // 1–5 กม.
   }
-  function dotOf(sev) { return sev === 'severe' ? '🔴' : sev === 'moderate' ? '🟠' : '🟡'; }
+  function dotOf(sev) { return sev === 'severe' ? '' : sev === 'moderate' ? '' : ''; }
 
   const rows = data.map(a => {
     const sev = severityOf(a.missingKm);
@@ -5102,9 +5102,9 @@ function renderAnomalyList(data) {
 
   body.innerHTML =
     '<div class="anomaly-legend">'
-    + '<span>🔴 มากกว่า 20 กม.</span>'
-    + '<span>🟠 6–20 กม.</span>'
-    + '<span>🟡 1–5 กม.</span>'
+    + '<span>มากกว่า 20 กม.</span>'
+    + '<span>6–20 กม.</span>'
+    + '<span>1–5 กม.</span>'
     + '</div>'
     + '<div class="anomaly-table-wrap">'
     + '<table class="anomaly-table">'

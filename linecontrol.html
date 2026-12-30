@@ -478,7 +478,7 @@ select.wd{padding:7px 6px;border:1px solid var(--border-strong);border-radius:va
 <link rel="stylesheet" href="css/sand-brand.css">
 <script defer src="js/sand-brand.js"></script>
 <script>
-const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ใช้ URL เดียวกับหน้าอื่นๆ ในระบบ
+const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ใช้ URL เดียวกับหน้าอื่นๆ ในระบบ
 let ADMIN_CODE = '';
 let SCHED_ITEMS = [];
 
@@ -818,7 +818,7 @@ async function testSendAll(ev){
   const ok = await confirmModal({
     title: 'ทดสอบส่งทุกประเภท',
     body: `<p>ส่งข้อความ <b>ทั้ง ${n} ชุด</b> ไปยัง <b>แอดมินทุกคน</b> ที่ลงทะเบียนไว้เท่านั้น (ไม่ส่งถึงผู้รับอื่น)</p>
-           <p class="note">แต่ละชุดมีหัว "🧪 ทดสอบ n/${n}" · ใช้โควต้า LINE ตามจำนวนข้อความ × จำนวนแอดมิน · ส่งผ่าน${escHtml_(activeChannelText_())} · ใช้เวลาประมาณครึ่งนาที</p>`,
+           <p class="note">แต่ละชุดมีหัว "ทดสอบ n/${n}" · ใช้โควต้า LINE ตามจำนวนข้อความ × จำนวนแอดมิน · ส่งผ่าน${escHtml_(activeChannelText_())} · ใช้เวลาประมาณครึ่งนาที</p>`,
     okLabel: 'ส่งทดสอบทั้งหมด'
   });
   if (!ok) return;
@@ -1034,7 +1034,7 @@ function histItemHtml_(it){
     <div class="hist-top">
       <span class="hist-time">${escHtml_(SandDate.dateTime(it.time) || it.time)}</span>
       <span class="pill ${stCls}">${escHtml_(it.status || '-')}</span>
-      <span class="pill ${chCls} mono" title="token ที่ใช้ส่ง (เก็บเฉพาะ 4 ตัวท้าย)">🔑 ${channelLabel_(it.channel)} ${token}</span>
+      <span class="pill ${chCls} mono" title="token ที่ใช้ส่ง (เก็บเฉพาะ 4 ตัวท้าย)">${channelLabel_(it.channel)} ${token}</span>
       <span class="pill mute">${escHtml_(TRIGGER_LABELS[it.trigger] || it.trigger || '-')}</span>
     </div>
     <div class="hist-title">${escHtml_(it.label || it.key || '(ไม่ระบุชื่อข้อความ)')}</div>
@@ -1072,7 +1072,7 @@ function renderHistory(){
 function detailHtml_(r){
   const it = r.item || {};
   const rid = it.requestId ? `<div class="hist-sub"><span>LINE Request ID: <span class="mono">${escHtml_(it.requestId)}</span></span></div>` : '';
-  const note = r.isFull ? '' : '<div class="hist-sub"><span>⚠️ ไม่ได้เก็บข้อความเต็มไว้ (แสดงเฉพาะตัวอย่างย่อ)</span></div>';
+  const note = r.isFull ? '' : '<div class="hist-sub"><span>⚠ ไม่ได้เก็บข้อความเต็มไว้ (แสดงเฉพาะตัวอย่างย่อ)</span></div>';
   const resend = r.canResend
     ? `<button class="btn btn-primary btn-sm" onclick="resendFromHistory(this)">ส่งซ้ำข้อความเดิม</button>` : '';
   const who = r.canResend

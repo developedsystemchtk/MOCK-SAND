@@ -464,7 +464,7 @@
     .media-btn-row { grid-template-columns: 1fr; }
   }
 
-  /* ✅ NEW: กัน iOS ซูมจอตอน focus ช่องกรอกความเห็น/select (font-size ต้อง >= 16px) */
+  /* NEW: กัน iOS ซูมจอตอน focus ช่องกรอกความเห็น/select (font-size ต้อง >= 16px) */
   @media (max-width: 640px) {
     .field-textarea, .field-select, .field-input { font-size: 16px !important; }
     .submit-btn { min-height: 46px; }
@@ -547,7 +547,7 @@
       </svg>
       QR ประเมิน
     </button>
-    <span class="header-badge">🔒 ลับ</span>
+    <span class="header-badge">ลับ</span>
   </div>
 </header>
 
@@ -561,7 +561,7 @@
         alt="QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='block';">
       <div id="qrFallback" style="display:none;padding:20px;color:#6b7a90;font-size:12px;">ไม่สามารถโหลด QR ได้</div>
     </div>
-    <div class="qr-hint">📱 ใช้กล้องสมาร์ทโฟนสแกน QR Code</div>
+    <div class="qr-hint">ใช้กล้องสมาร์ทโฟนสแกน QR Code</div>
     <button class="qr-close-btn" onclick="closeQR()">ปิด</button>
   </div>
 </div>
@@ -742,7 +742,7 @@
     </div>
 
     <!-- ══════════════════════════════════════
-         📷🎥  บันทึกภาพ/วีดีโอ (ใหม่)
+          บันทึกภาพ/วีดีโอ (ใหม่)
     ══════════════════════════════════════ -->
     <div class="media-upload-section">
       <div class="media-section-title">
@@ -764,7 +764,7 @@
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
             <polyline points="21 15 16 10 5 21"/>
           </svg>
-          <span id="photoBtnText">📷 เลือกรูปภาพ</span>
+          <span id="photoBtnText">เลือกรูปภาพ</span>
           <input type="file" id="photoFileInput" accept="image/*" multiple onchange="handlePhotoSelect(event)">
         </label>
 
@@ -774,7 +774,7 @@
             <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
             <circle cx="12" cy="13" r="4"/>
           </svg>
-          <span id="cameraOpenText">📸 ถ่ายภาพสด</span>
+          <span id="cameraOpenText">ถ่ายภาพสด</span>
         </button>
 
         <!-- เลือกวีดีโอจากอัลบั้ม -->
@@ -782,7 +782,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="5 3 19 12 5 21 5 3"/>
           </svg>
-          <span id="videoBtnText">🎬 เลือกวีดีโอ</span>
+          <span id="videoBtnText">เลือกวีดีโอ</span>
           <input type="file" id="videoFileInput" accept="video/*" multiple onchange="handleVideoSelect(event)">
         </label>
 
@@ -791,7 +791,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor"/>
           </svg>
-          <span id="videoRecordText">🔴 บันทึกวีดีโอสด</span>
+          <span id="videoRecordText">บันทึกวีดีโอสด</span>
         </button>
 
       </div>
@@ -799,9 +799,9 @@
       <!-- Camera/Video Live Section -->
       <div class="camera-section" id="cameraSection">
         <div class="camera-top">
-          <span id="cameraTopLabel">📷 กล้องถ่ายรูป</span>
+          <span id="cameraTopLabel">กล้องถ่ายรูป</span>
           <div class="camera-top-actions">
-            <button class="cam-action-btn" onclick="switchCamera()" title="สลับกล้อง">🔄 สลับ</button>
+            <button class="cam-action-btn" onclick="switchCamera()" title="สลับกล้อง">สลับ</button>
             <button class="cam-action-btn danger" onclick="closeCamera()">✕ ปิด</button>
           </div>
         </div>
@@ -868,15 +868,15 @@
 
 <script>
 // ── CONFIG ────────────────────────────────────────────
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 
 const STAR_LABELS = {
   0: '— กรุณาเลือกคะแนน —',
-  1: '😞 ควรปรับปรุงอย่างมาก',
-  2: '😐 ต่ำกว่าความคาดหวัง',
-  3: '🙂 พอใจในระดับปานกลาง',
-  4: '😊 พึงพอใจดี',
-  5: '🤩 พึงพอใจมากที่สุด'
+  1: 'ควรปรับปรุงอย่างมาก',
+  2: 'ต่ำกว่าความคาดหวัง',
+  3: 'พอใจในระดับปานกลาง',
+  4: 'พึงพอใจดี',
+  5: 'พึงพอใจมากที่สุด'
 };
 
 let currentRating = 0;
@@ -986,11 +986,11 @@ async function toggleCamera(mode) {
     sec.classList.add('active');
 
     if (mode === 'photo') {
-      label.textContent = '📷 กล้องถ่ายรูปสด';
+      label.textContent = 'กล้องถ่ายรูปสด';
       pRow.style.display = ''; vRow.style.display = 'none';
       openTx.textContent = '✕ ปิดกล้อง';
     } else {
-      label.textContent = '🎥 บันทึกวีดีโอสด';
+      label.textContent = 'บันทึกวีดีโอสด';
       pRow.style.display = 'none'; vRow.style.display = '';
       vRecTx.textContent = '✕ ปิดกล้อง';
     }
@@ -1014,8 +1014,8 @@ function closeCamera() {
   if (_mediaRecorder && _mediaRecorder.state !== 'inactive') _mediaRecorder.stop();
   if (_camStream) { _camStream.getTracks().forEach(t => t.stop()); _camStream = null; }
   document.getElementById('cameraSection').classList.remove('active');
-  document.getElementById('cameraOpenText').textContent = '📸 ถ่ายภาพสด';
-  document.getElementById('videoRecordText').textContent = '🔴 บันทึกวีดีโอสด';
+  document.getElementById('cameraOpenText').textContent = 'ถ่ายภาพสด';
+  document.getElementById('videoRecordText').textContent = 'บันทึกวีดีโอสด';
   document.getElementById('recordTimer').classList.remove('active');
   document.getElementById('recordTimer').textContent = '0:00';
   document.getElementById('recordToggleBtn').textContent = '● เริ่มบันทึก';
@@ -1110,11 +1110,11 @@ function _renderPreview() {
       : item.status === 'done'
       ? `<div class="upload-status"><span class="upload-done-icon">✓</span></div>`
       : item.status === 'error'
-      ? `<div class="upload-status" style="background:rgba(220,38,38,.6);flex-direction:column;gap:3px;padding:4px;"><span style="font-size:14px;">⚠️</span><span style="font-size:9px;text-align:center;word-break:break-all;">${item.errorMsg||'error'}</span></div>`
+      ? `<div class="upload-status" style="background:rgba(220,38,38,.6);flex-direction:column;gap:3px;padding:4px;"><span style="font-size:14px;">⚠</span><span style="font-size:9px;text-align:center;word-break:break-all;">${item.errorMsg||'error'}</span></div>`
       : '';
     return `<div class="preview-item" id="prev_${item.id}">
       ${thumb}
-      <span class="type-badge">${item.type === 'photo' ? '📷' : '🎥'}</span>
+      <span class="type-badge">${item.type === 'photo' ? '' : ''}</span>
       ${statusHtml}
       <button class="remove-btn" onclick="removeMedia('${item.id}')" title="ลบ">✕</button>
     </div>`;
@@ -1138,17 +1138,17 @@ function _updateBtnState() {
   const vt = document.getElementById('videoBtnText');
   if (photos.length > 0) {
     pl.classList.add('has-files');
-    pt.innerHTML = `📷 รูป <span class="media-count-badge">${photos.length}</span>`;
+    pt.innerHTML = `รูป <span class="media-count-badge">${photos.length}</span>`;
   } else {
     pl.classList.remove('has-files');
-    pt.textContent = '📷 เลือกรูปภาพ';
+    pt.textContent = 'เลือกรูปภาพ';
   }
   if (videos.length > 0) {
     vl.classList.add('has-files');
-    vt.innerHTML = `🎬 วีดีโอ <span class="media-count-badge">${videos.length}</span>`;
+    vt.innerHTML = `วีดีโอ <span class="media-count-badge">${videos.length}</span>`;
   } else {
     vl.classList.remove('has-files');
-    vt.textContent = '🎬 เลือกวีดีโอ';
+    vt.textContent = 'เลือกวีดีโอ';
   }
 }
 
@@ -1331,7 +1331,7 @@ function showSuccess(rating, photoCount, videoCount) {
     const parts = [];
     if (photoCount > 0) parts.push(`รูปภาพ ${photoCount} รูป`);
     if (videoCount > 0) parts.push(`วีดีโอ ${videoCount} คลิป`);
-    mediaNote.textContent = `📎 แนบสื่อเรียบร้อย: ${parts.join(', ')}`;
+    mediaNote.textContent = `แนบสื่อเรียบร้อย: ${parts.join(', ')}`;
     mediaNote.style.display = 'block';
   }
 

@@ -362,13 +362,13 @@ td.td-edit.just-saved{animation:cellSaved 1.4s ease-out;}
 .tl-bar-overnight{border-radius:9px 3px 3px 9px;box-shadow:inset -8px 0 0 rgba(255,255,255,.5);}
 .tl-bar-cont{font-weight:800;font-size:12px;opacity:.9;}
 .tl-bar:hover{filter:brightness(0.97);box-shadow:0 2px 6px rgba(0,0,0,.14);}
-/* ✅ NEW: badge "นัดหมาย + เวลา" ให้เด่นด้วยพื้นสีเข้ม/ตัวหนังสือขาว แยกจากรายละเอียดอื่นชัดเจน ให้พื้นที่หายใจพอดี ไม่อัดแน่น */
+/* NEW: badge "นัดหมาย + เวลา" ให้เด่นด้วยพื้นสีเข้ม/ตัวหนังสือขาว แยกจากรายละเอียดอื่นชัดเจน ให้พื้นที่หายใจพอดี ไม่อัดแน่น */
 .tl-bar-badge{display:inline-flex;align-items:center;color:#fff !important;font-family:'IBM Plex Mono',monospace;font-weight:800;font-size:10.5px;line-height:1.6;padding:3px 9px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;box-sizing:border-box;letter-spacing:.2px;}
 .tl-bar-title{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:800;line-height:1.4;margin-top:1px;}
 .tl-bar-meta-row{width:100%;display:flex;align-items:center;gap:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600;opacity:.92;line-height:1.5;}
 .tl-bar-meta-row .ico{flex-shrink:0;}
 .tl-bar-meta-row .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-/* ✅ NEW: บรรทัดล่างสุด พขร. — คั่นเส้นบางด้านบน เว้นระยะให้แยกจากรายละเอียดงานชัดเจน */
+/* NEW: บรรทัดล่างสุด พขร. — คั่นเส้นบางด้านบน เว้นระยะให้แยกจากรายละเอียดงานชัดเจน */
 .tl-bar-driver{width:100%;margin-top:auto;padding-top:6px;border-top:1px dashed rgba(0,0,0,.15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:700;opacity:.95;line-height:1.5;}
 .tl-now-line{position:absolute;top:0;bottom:0;width:2px;background:var(--danger);z-index:7;pointer-events:none;}
 .tl-now-line::after{content:'';position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:var(--danger);}
@@ -628,16 +628,16 @@ td.td-edit.just-saved{animation:cellSaved 1.4s ease-out;}
 <input type="file" id="staff-photo-input" accept="image/*" capture="environment" style="display:none" onchange="handleStaffPhotoSelected(this)">
 
 <script>
-    const GAS_URL = (location.origin + '/api/gas'); // ✅ เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
+    const GAS_URL = (location.origin + '/api/gas'); // เรียก code.gs ตรง — ไม่ใช้ proxy แล้ว
 const MONTH_TH=['','มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const DOW_SHORT=['อา','จ','อ','พ','พฤ','ศ','ส'];
 const COLORS=['#163251','#007a6e','#6d3fc0','#d4580a','#c0392b','#1d6fb5','#1a8a4a','#c07a00','#0d2137','#8255d4'];
 let scheduleData=null,scheduleNextData=null,todayData=null,activeTab='today',activeFilter='all',activeSchedTab='current';
 let jobsData=null,jobsViewMode='week',jobsCurrentDate=null,jobsRendered=false,jobsFetchedAt=0,_jobsInflight=null;
-let vehiclesData=null; // ✅ NEW: รายชื่อรถ (ทะเบียน/ประเภท/ประเภทระบบ) — ใช้ทำ dropdown เลือกรถในฟอร์มเพิ่ม/แก้ไขงาน
+let vehiclesData=null; // NEW: รายชื่อรถ (ทะเบียน/ประเภท/ประเภทระบบ) — ใช้ทำ dropdown เลือกรถในฟอร์มเพิ่ม/แก้ไขงาน
 let jobsSearchQuery='',jobsFilterDrivers=null; // jobsFilterDrivers=null หมายถึง "แสดงทุกคน"
 let _nowLineTimer=null;
-const CAL_HOUR_START=7,CAL_HOUR_END=18; // ✅ ตารางงานแสดงเฉพาะช่วงเวลาทำการ 07.00–18.00 น.
+const CAL_HOUR_START=7,CAL_HOUR_END=18; // ตารางงานแสดงเฉพาะช่วงเวลาทำการ 07.00–18.00 น.
 function tlHourWidth(){ return window.innerWidth<640?38:56; }
 function tlLabelWidth(){ return window.innerWidth<640?58:96; }
 function tlUnschedWidth(){ return window.innerWidth<640?52:70; }
@@ -645,7 +645,7 @@ const $=id=>document.getElementById(id);
 const avatarColor=i=>COLORS[i%COLORS.length];
 const avatarLetter=name=>(name||'?').replace(/^(นาย|นาง|นางสาว)\.?\s*/,'').trim().charAt(0);
 
-// ✅ NEW: ชุดสี (bg/border/text) จับคู่ 1:1 กับ COLORS ตามลำดับคนในตารางเวร — ให้แต่ละคนมีสีประจำตัวคงที่ทุกที่ในระบบ
+// NEW: ชุดสี (bg/border/text) จับคู่ 1:1 กับ COLORS ตามลำดับคนในตารางเวร — ให้แต่ละคนมีสีประจำตัวคงที่ทุกที่ในระบบ
 const STAFF_EVENT_COLORS=[
   {bg:'#e7edf3',bd:'#163251',tx:'#163251'},
   {bg:'#e0f4f1',bd:'#007a6e',tx:'#007a6e'},
@@ -666,7 +666,7 @@ function staffEventColor(name){
   const idx=staffIndexByName(name);
   return idx>=0 ? STAFF_EVENT_COLORS[idx%STAFF_EVENT_COLORS.length] : null;
 }
-// ✅ NEW: แสดง "ชื่อจริง (ชื่อเล่น)" เมื่อพบข้อมูลชื่อเล่นในตารางเวร — ใช้กับชื่อ พขร. ทุกจุดในตารางงาน
+// NEW: แสดง "ชื่อจริง (ชื่อเล่น)" เมื่อพบข้อมูลชื่อเล่นในตารางเวร — ใช้กับชื่อ พขร. ทุกจุดในตารางงาน
 function nameWithNick(name){
   name=(name||'').trim();
   if(!name) return '';
@@ -677,15 +677,15 @@ function nameWithNick(name){
   if(!nick||nick===name) return name;
   return `${name} (${nick})`;
 }
-// ✅ NEW: กำหนดคลาส badge ตามบทบาท — หัวหน้างาน/รองหัวหน้างาน ใช้สีเดิม ที่เหลือ (พขร.) ใช้สีฟ้าเป็นค่าเริ่มต้น
+// NEW: กำหนดคลาส badge ตามบทบาท — หัวหน้างาน/รองหัวหน้างาน ใช้สีเดิม ที่เหลือ (พขร.) ใช้สีฟ้าเป็นค่าเริ่มต้น
 function roleChipClass(role){
   const r=String(role||'');
   if(r.includes('รองหัวหน้า')) return 'role-vice';
   if(r.includes('หัวหน้า')) return 'role-head';
   return 'role-driver';
 }
-// ✅ NEW: avatar เป็นรูปจริงถ้ามี photo, ไม่งั้น fallback เป็นวงกลมสีตัวอักษรย่อเหมือนเดิม
-//    ✅ FIX: ใส่ตัวอักษรย่อ "ไว้ข้างล่างเสมอ" แล้วซ้อนรูปทับไว้ด้านบน (ตาม CSS .staff-avatar img{position:absolute;inset:0})
+// NEW: avatar เป็นรูปจริงถ้ามี photo, ไม่งั้น fallback เป็นวงกลมสีตัวอักษรย่อเหมือนเดิม
+//    FIX: ใส่ตัวอักษรย่อ "ไว้ข้างล่างเสมอ" แล้วซ้อนรูปทับไว้ด้านบน (ตาม CSS .staff-avatar img{position:absolute;inset:0})
 //       ถ้ารูปโหลดไม่ขึ้น (ลิงก์เสีย/ไม่มีสิทธิ์ดู) ให้ลบ <img> ทิ้งด้วย onerror เพื่อเผยตัวอักษรย่อที่ซ่อนอยู่แทนไอคอนรูปพัง
 function avatarInner(person){
   const letter = avatarLetter(person&&person.name);
@@ -705,7 +705,7 @@ function icoCar(){return _ico('<path d="M4 16V11l2-4h12l2 4v5"></path><path d="M
 }
 
 function shiftClass(s){if(!s)return'';const l=s.toLowerCase();if(l.includes('ems'))return's-ems';if(l.startsWith('ช1'))return's-ch1';if(l.startsWith('ช2'))return's-ch2';if(l.startsWith('ช3'))return's-ch3';if(l==='ด'||l.startsWith('ด'))return's-d';return's-other';}
-function shiftLabel(s){if(!s)return'';const l=s.toLowerCase();if(l.includes('ems'))return'🚑';if(l.startsWith('ช1'))return'🔵';if(l.startsWith('ช2'))return'🟢';if(l.startsWith('ช3'))return'🟣';if(l==='ด'||l.startsWith('ด'))return'🌙';return'⚪';}
+function shiftLabel(s){if(!s)return'';const l=s.toLowerCase();if(l.includes('ems'))return'';if(l.startsWith('ช1'))return'';if(l.startsWith('ช2'))return'';if(l.startsWith('ช3'))return'';if(l==='ด'||l.startsWith('ด'))return'';return'';}
 function shiftName(s){if(!s)return'';const l=s.toLowerCase();if(l.includes('ems'))return'เวร EMS';if(l.startsWith('ช1'))return'เวรเช้า มือ 1';if(l.startsWith('ช2'))return'เวรเช้า มือ 2';if(l.startsWith('ช3'))return'เวรเช้า มือ 3';if(l==='ด'||l.startsWith('ด'))return'เวรดึก';return s;}
 
 async function api(action){const r=await fetch(`${GAS_URL}?action=${action}`);return r.json();}
@@ -815,7 +815,7 @@ function renderSessionBox(){
   }
 }
 
-// ⚡ เร็วขึ้น: แสดงข้อมูลที่แคชไว้ทันที (stale-while-revalidate) แล้วค่อยซิงค์ของจริงเบื้องหลัง
+// เร็วขึ้น: แสดงข้อมูลที่แคชไว้ทันที (stale-while-revalidate) แล้วค่อยซิงค์ของจริงเบื้องหลัง
 //    + โหลดล่วงหน้าหลังหน้าแรกพร้อม + ใช้ request เดียวกันร่วมกัน ไม่ยิงซ้ำ · แคชถูกล้างเมื่อออกจากระบบ
 const JOBS_CACHE_KEY='sand_jobs_cache_v1';
 function readJobsCache_(){
@@ -867,7 +867,7 @@ const CAL_EVENT_COLORS=[
   {bg:'#efe9df',bd:'#9c8564',tx:'#59452b'},
 ];
 function hashStrJob(s){ let h=0; s=String(s||'x'); for(let i=0;i<s.length;i++){ h=(h<<5)-h+s.charCodeAt(i); h|=0; } return Math.abs(h); }
-// ✅ NEW: ถ้างานนี้มี "ผู้ไปส่ง" (พขร. ผู้รับผิดชอบ) ที่ตรงกับคนในตารางเวร ให้ใช้สีประจำตัวของคนนั้น (คงที่ทุกที่ในระบบ)
+// NEW: ถ้างานนี้มี "ผู้ไปส่ง" (พขร. ผู้รับผิดชอบ) ที่ตรงกับคนในตารางเวร ให้ใช้สีประจำตัวของคนนั้น (คงที่ทุกที่ในระบบ)
 // ถ้ายังไม่ระบุ พขร. ให้ fallback เป็นสีสุ่มตามชื่อผู้ขอรถแทน เพื่อให้ยังแยกแยะงานแต่ละงานได้
 function eventColor(job){
   const driver=(job&&job.driver||'').trim();
@@ -976,7 +976,7 @@ function clampToCalGrid(mins){ return Math.min(Math.max(mins,0),1440); }
 // หมายเหตุ: ฟังก์ชันนี้รับเฉพาะงานที่มี "เวลาไป" และ/หรือ "เวลากลับ" อย่างน้อยหนึ่งค่า
 // งานที่ไม่มีเวลาเลยทั้งสองช่องจะถูกกรองออกไปแสดงในคอลัมน์ "ไม่ระบุเวลา" ต่างหาก (ดู renderTimelineRow)
 function layoutDayBarsHorizontal(dayJobs,hourWidth){
-  const WIN_START=CAL_HOUR_START*60, WIN_END=CAL_HOUR_END*60; // ✅ กรอบเวลาที่แสดงบนตาราง (07.00–18.00 น.)
+  const WIN_START=CAL_HOUR_START*60, WIN_END=CAL_HOUR_END*60; // กรอบเวลาที่แสดงบนตาราง (07.00–18.00 น.)
   const evs=dayJobs.map(j=>{
     let sm=timeToMinutesJob(j.timeOut), em=timeToMinutesJob(j.timeBack);
     let returnOnly=false, overnight=false;
@@ -1021,12 +1021,12 @@ function layoutDayBarsHorizontal(dayJobs,hourWidth){
   const laneCount=evs.length?Math.max(...evs.map(e=>e.lane))+1:0;
   evs.forEach(e=>{
     e.left=(e.sm-WIN_START)/60*hourWidth;
-    e.width=Math.max((e.em-e.sm)/60*hourWidth,96); // ✅ ความกว้างขั้นต่ำเพิ่มขึ้น ให้พอดีกับเนื้อหาในการ์ดที่อ่านง่ายขึ้น
+    e.width=Math.max((e.em-e.sm)/60*hourWidth,96); // ความกว้างขั้นต่ำเพิ่มขึ้น ให้พอดีกับเนื้อหาในการ์ดที่อ่านง่ายขึ้น
   });
   return {bars:evs,laneCount};
 }
 
-const TL_BAR_H=118,TL_BAR_GAP=8,TL_ROW_PAD=8,TL_ROW_MIN=48; // ✅ เพิ่มความสูง+ระยะห่าง ให้การ์ดงานอ่านง่าย ไม่อัดแน่น
+const TL_BAR_H=118,TL_BAR_GAP=8,TL_ROW_PAD=8,TL_ROW_MIN=48; // เพิ่มความสูง+ระยะห่าง ให้การ์ดงานอ่านง่าย ไม่อัดแน่น
 
 function renderTimelineHead(hourWidth,labelWidth,unschedWidth){
   let cells='';
@@ -1117,7 +1117,7 @@ function placeNowLines(){
   const now=new Date();
   const nowMin=now.getHours()*60+now.getMinutes();
   const WIN_START=CAL_HOUR_START*60, WIN_END=CAL_HOUR_END*60;
-  if(nowMin<WIN_START||nowMin>WIN_END) return; // ✅ นอกช่วง 07.00–18.00 น. ที่แสดง — ไม่ต้องวาดเส้นเวลาปัจจุบัน
+  if(nowMin<WIN_START||nowMin>WIN_END) return; // นอกช่วง 07.00–18.00 น. ที่แสดง — ไม่ต้องวาดเส้นเวลาปัจจุบัน
   const line=document.createElement('div');
   line.className='tl-now-line';
   line.style.left=(labelWidth+unschedWidth+(nowMin-WIN_START)/60*hourWidth)+'px';
@@ -1177,7 +1177,7 @@ function renderJobsCalendar(opts){
     rowsHtml+=renderTimelineRow(d,dayJobs,hourWidth,labelWidth,unschedWidth,isToday);
   });
 
-  // ✅ legend สีของแต่ละ พขร. ที่มีงานอยู่ในช่วงที่แสดง — คลิกเพื่อกรองด่วนได้ด้วย
+  // legend สีของแต่ละ พขร. ที่มีงานอยู่ในช่วงที่แสดง — คลิกเพื่อกรองด่วนได้ด้วย
   const driversInView=[...new Set(days.flatMap(d=>(byDate[dateToYmd(d)]||[]).map(j=>(j.driver||'').trim()).filter(Boolean)))];
   const legendHtml=driversInView.length?`<div class="legend">${driversInView.map(dr=>{
     const c=staffEventColor(dr)||{bd:'#9aa7b8',tx:'#5c6b80'};
@@ -1913,7 +1913,7 @@ async function init(){
   if(sc.status==='fulfilled'&&sc.value.status==='ok'){scheduleData=sc.value;renderStaffTab(scheduleData);}
   else{$('staff-loading').innerHTML=errBox('โหลดข้อมูลไม่สำเร็จ');}
   if(scNext.status==='fulfilled'&&scNext.value.status==='ok'){scheduleNextData=scNext.value;}
-  // ✅ NEW: รายชื่อรถ — ไม่บังคับต้องโหลดสำเร็จ เพราะเป็นแค่ตัวช่วยกรอกฟอร์ม (ไม่กระทบการทำงานหลักถ้าโหลดไม่ได้)
+  // NEW: รายชื่อรถ — ไม่บังคับต้องโหลดสำเร็จ เพราะเป็นแค่ตัวช่วยกรอกฟอร์ม (ไม่กระทบการทำงานหลักถ้าโหลดไม่ได้)
   if(veh.status==='fulfilled'&&veh.value.status==='ok'){vehiclesData=veh.value.data||[];}
   // render schedule tab (needs both data objects ready)
   renderScheduleTabWrapper();
@@ -1921,7 +1921,7 @@ async function init(){
   if(getDriverSession()) loadJobs({silent:true});
 }
 
-// ✅ NEW: ตัวเลือก "หน่วยที่ขอใช้รถ" สำหรับ dropdown ช่อง "ผู้ขอรถ" — อำนวยความสะดวกในการเลือก
+// NEW: ตัวเลือก "หน่วยที่ขอใช้รถ" สำหรับ dropdown ช่อง "ผู้ขอรถ" — อำนวยความสะดวกในการเลือก
 // พิมพ์เพิ่มเองได้เสมอ รายการนี้เป็นเพียงตัวช่วยให้เลือกเร็วขึ้น ไม่ใช่รายการปิดตาย
 const REQUESTER_UNITS = [
   'OPD ผู้ป่วยนอก', 'ER อุบัติเหตุ-ฉุกเฉิน', 'IPD ผู้ป่วยใน', 'ห้องคลอด (LR)',
@@ -1939,7 +1939,7 @@ function requesterDatalistOptionsHtml(){
   return REQUESTER_UNITS.map(u=>`<option value="${escapeHtmlJob(u)}">`).join('');
 }
 
-// ✅ NEW: ตัวเลือก "สถานที่ไป" สำหรับ dropdown ช่อง "สถานที่ไป" — นำรายการเดียวกับที่ใช้ในหน้า startmile.html
+// NEW: ตัวเลือก "สถานที่ไป" สำหรับ dropdown ช่อง "สถานที่ไป" — นำรายการเดียวกับที่ใช้ในหน้า startmile.html
 // มาช่วยให้เลือกได้สะดวก แทนที่จะต้องพิมพ์เองทั้งหมดทุกครั้ง (ยังพิมพ์ปลายทางใหม่เองได้อิสระ)
 const WORKTABLE_DEST_GROUPS = [
   {
@@ -2070,7 +2070,7 @@ function destDatalistOptionsHtml(){
   }).map(d=>`<option value="${escapeHtmlJob(d)}">`).join('');
 }
 
-// ✅ NEW: ตัวเลือกรถสำหรับ dropdown ในฟอร์มงาน — เรียง "หมวดรถทั่วไป" (ประเภทระบบ = ทั่วไป) ไว้ก่อน
+// NEW: ตัวเลือกรถสำหรับ dropdown ในฟอร์มงาน — เรียง "หมวดรถทั่วไป" (ประเภทระบบ = ทั่วไป) ไว้ก่อน
 // (ยังไม่บังคับเลือก เพราะหมวดรถอาจเปลี่ยนแปลงในอนาคต และผู้ใช้ยังพิมพ์ชื่อรถเองได้อิสระผ่าน datalist)
 function carOptionLabel(v){
   const plate=String(v['ทะเบียน']||'').trim(), type=String(v['ประเภท']||'').trim();
@@ -2100,12 +2100,12 @@ function renderTodayStrip(d){
 function renderTodayTab(d){
   $('today-loading').style.display='none';$('today-content').style.display='block';
   const ext=d.extension||'207';
-  // ✅ ไม่แสดงคนที่อยู่เวร "ช" เฉย ๆ (ส่วน ช1บ2, ช2บ1, ช3(Ems) ให้แสดงตามปกติ)
+  // ไม่แสดงคนที่อยู่เวร "ช" เฉย ๆ (ส่วน ช1บ2, ช2บ1, ช3(Ems) ให้แสดงตามปกติ)
   const onDuty=(d.onDuty||[]).filter(p=>String(p.shift||'').trim().toLowerCase()!=='ช');
   const groups={};
   onDuty.forEach(p=>{const k=p.shift||'อื่นๆ';if(!groups[k])groups[k]=[];groups[k].push(p);});
-  let html=`<div class="ext-notice"><div class="ext-icon">📞</div><div><div class="ext-label">เบอร์ภายในงานยานพาหนะ</div><div class="ext-num">ต่อ ${ext}</div><div class="ext-desc">ติดต่อขอใช้รถ ส่งต่อผู้ป่วย หรืองานอื่น ๆ ได้ตลอด 24 ชั่วโมง</div></div></div>`;
-  if(!onDuty.length){html+=`<div class="empty"><div class="empty-icon">😴</div><div class="empty-text">ไม่พบข้อมูลผู้เวรวันนี้</div></div>`;}
+  let html=`<div class="ext-notice"><div class="ext-icon">•</div><div><div class="ext-label">เบอร์ภายในงานยานพาหนะ</div><div class="ext-num">ต่อ ${ext}</div><div class="ext-desc">ติดต่อขอใช้รถ ส่งต่อผู้ป่วย หรืองานอื่น ๆ ได้ตลอด 24 ชั่วโมง</div></div></div>`;
+  if(!onDuty.length){html+=`<div class="empty"><div class="empty-icon">•</div><div class="empty-text">ไม่พบข้อมูลผู้เวรวันนี้</div></div>`;}
   else{
     const shiftOrder=['ช1บ2','ช2บ1','ช3(Ems)','ด','อื่นๆ'];
     const keys=[...new Set([...shiftOrder.filter(k=>groups[k]),...Object.keys(groups).filter(k=>!shiftOrder.includes(k))])];
@@ -2114,7 +2114,7 @@ function renderTodayTab(d){
       html+=`<div class="duty-group"><div class="duty-group-hdr"><span class="shift ${shiftClass(shift)}">${shift}</span> ${shiftName(shift)}</div>`;
       members.forEach(p=>{
         const idx=onDuty.indexOf(p),color=avatarColor(idx);
-        html+=`<div class="duty-person"><div class="duty-color-bar" style="background:${color}"></div><div class="duty-main"><div class="duty-avatar" style="background:${color}">${avatarInner(p)}</div><div class="duty-info"><div class="duty-name">${p.name}</div><div class="duty-nick">(${p.nick||'—'})</div><div class="duty-role-chip ${roleChipClass(p.role)}">${p.role||'พขร.'}</div></div><div class="duty-shift-badge shift ${shiftClass(shift)}">${shiftLabel(shift)} ${shift}</div></div><div class="duty-actions"><a href="tel:${p.phone}" class="action-btn btn-call" title="โทร">📞</a><a href="sms:${p.phone}" class="action-btn btn-sms" title="SMS">💬</a></div></div>`;
+        html+=`<div class="duty-person"><div class="duty-color-bar" style="background:${color}"></div><div class="duty-main"><div class="duty-avatar" style="background:${color}">${avatarInner(p)}</div><div class="duty-info"><div class="duty-name">${p.name}</div><div class="duty-nick">(${p.nick||'—'})</div><div class="duty-role-chip ${roleChipClass(p.role)}">${p.role||'พขร.'}</div></div><div class="duty-shift-badge shift ${shiftClass(shift)}">${shiftLabel(shift)} ${shift}</div></div><div class="duty-actions"><a href="tel:${p.phone}" class="action-btn btn-call" title="โทร">•</a><a href="sms:${p.phone}" class="action-btn btn-sms" title="SMS">•</a></div></div>`;
       });
       html+=`</div>`;
     });
@@ -2182,7 +2182,7 @@ function buildScheduleHTML(d, isCurrentMonth){
   const daysInMonth=new Date(year-543,month,0).getDate(),today=new Date();
   const todayDay=today.getDate();
 
-  let filterHtml=`<button class="filter-chip active" onclick="setFilterUID('all','${uid}',this)">👥 ทั้งหมด</button>`;
+  let filterHtml=`<button class="filter-chip active" onclick="setFilterUID('all','${uid}',this)">ทั้งหมด</button>`;
   staff.forEach(s=>{const n=s.nick||s.name.replace(/^นาย\.?\s*/,'');filterHtml+=`<button class="filter-chip" data-fname="${s.name}" onclick="setFilterUID(this.dataset.fname,'${uid}',this)">${n}</button>`;});
 
   let headHtml=`<tr><th class="th-name">ชื่อ-สกุล</th>`;
@@ -2207,7 +2207,7 @@ function buildScheduleHTML(d, isCurrentMonth){
   });
 
   return `
-    <div class="month-card"><div class="mc-icon">🗓</div><div><div class="mc-title">${MONTH_TH[month]} พ.ศ. ${year}</div><div class="mc-sub">SAND · โรงพยาบาลสันทราย</div></div><div class="mc-badge">${staff.length} คน</div></div>
+    <div class="month-card"><div class="mc-icon">•</div><div><div class="mc-title">${MONTH_TH[month]} พ.ศ. ${year}</div><div class="mc-sub">SAND · โรงพยาบาลสันทราย</div></div><div class="mc-badge">${staff.length} คน</div></div>
     <div class="legend">
       <div class="legend-item"><div class="l-dot" style="background:#e8f1fb;border:1px solid #aac8ee"></div>เช้า มือ 1</div>
       <div class="legend-item"><div class="l-dot" style="background:#e4f5eb;border:1px solid #a5d6b8"></div>เช้า มือ 2</div>
@@ -2463,7 +2463,7 @@ function renderScheduleTab(d){
   renderScheduleTabWrapper();
 }
 
-// ⚡ เลื่อนตารางเวรไปที่ "วันนี้" ให้อยู่กลางพื้นที่ที่มองเห็น (เว้นคอลัมน์ชื่อที่ล็อกซ้ายไว้)
+// เลื่อนตารางเวรไปที่ "วันนี้" ให้อยู่กลางพื้นที่ที่มองเห็น (เว้นคอลัมน์ชื่อที่ล็อกซ้ายไว้)
 // คำนวณจากตำแหน่งจริงบนจอ (ไม่ใช้ offsetLeft ที่เพี้ยนได้กับคอลัมน์ sticky) · ถ้าตารางยังซ่อน/ยังไม่จัดวาง จะลองใหม่เองจนกว่าจะพร้อม
 let _schedLastLeft=null;
 function scrollSchedToToday(tries,soft){

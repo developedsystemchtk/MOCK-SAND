@@ -1,13 +1,13 @@
-J0|⏰ ${a} — expires in ${b} days
+J0|${a} — expires in ${b} days
 J1|All items inspected
 J2|Mark all ${n} uninspected items as "Ready"? (Items already inspected or flagged will not be changed)
-J3|✅ Passed the remaining ${n} items
+J3|Passed the remaining ${n} items
 J4|All items in this category have been inspected
-J5|✅ Passed the remaining ${n} items in "${c}"
+J5|Passed the remaining ${n} items in "${c}"
 J6|No inspected items yet
 J7|Clear all ${n} items already inspected? (Vehicle/inspector data will remain)
 J8|All statuses cleared
-J9|📋 Loaded ${n} statuses from the previous inspection — please re-check and update as needed
+J9|Loaded ${n} statuses from the previous inspection — please re-check and update as needed
 J10|Resumed from the previously entered data
 J11|Cannot open the camera — use the choose-file button instead
 J12|Photo saved
@@ -33,8 +33,8 @@ J31|seconds
 J32|5 wrong attempts — the system is locked for 30 seconds
 J33|Demo mode — showing 45 days of simulated data
 J34|Back to live data
-J35|✅ Drive is ready to receive files ·
-J36|⚠️ Drive is not ready:
+J35|Drive is ready to receive files ·
+J36|⚠ Drive is not ready:
 J37|No data to export
 J38|Cannot load the Excel-building library (check your internet connection). Please retry or download as CSV instead.
 J39|The Excel-building library failed to load. Please check your internet connection and try again
@@ -120,7 +120,7 @@ J118|Failed to save pin:
 J119|Please choose the destination to pin
 J120|The file must be an array
 J121|Cannot open the camera:
-J122|⏳ Uploading photos, please wait...
+J122|Uploading photos, please wait...
 J123|⚠ Photo upload is taking too long — check your internet connection and press confirm again
 J124|Please fill in all required fields
 J125|Please enter a valid odometer reading
@@ -129,7 +129,7 @@ J127|${plate} has not had its daily inspection — please inspect before departu
 J128|Please always attach the fuel receipt photo whenever fuel is added
 J129|${plate} is not in "On duty" status
 J130|End odometer (${a}) is less than start odometer (${b})
-J131|✅ Fuel liters/price saved
+J131|Fuel liters/price saved
 J132|Departure receipt
 J133|Return receipt
 J134|Photo file larger than 10 MB — please choose a smaller photo
@@ -210,7 +210,7 @@ J208|Fetching data for the month
 J209|to build the HTML report…
 J210|Analyzing routes (GIS)…
 J211|Open HTML report for the month
-J212|— press "💾 Save file" in the report page to keep it ✓
+J212|— press "Save file" in the report page to keep it ✓
 J213|Generating PDF report… (page
 J214|Create month report
 J215|again and overwrite the existing file?
