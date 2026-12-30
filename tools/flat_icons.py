@@ -19,14 +19,3 @@ M=dict(alert='triangle-alert',ems='ambulance',fuel='fuel',inspect='clipboard-che
        report='file-text',route='route',schedule='calendar-days',settings='settings',swap='arrow-left-right',vehicle='car')
 for k,v in M.items():
     for p in glob.glob(f'assets/sand/icons/{k}*'): put(p,v)
-for k,v in dict(cheer='circle-check',idea='info',laptop='log-in',ok='inbox').items(): put(f'assets/sand/poses/{k}.webp',v)
-for k,v in dict(alert='triangle-alert',loading='loader',wave='car').items():
-    for p in (f'assets/sand/anim/{k}.webp',f'assets/sand/anim/{k}-still.webp'): put(p,v)
-for p in glob.glob('assets/sand/app/*'): put(p,'car',bg=NAVY,color='#ffffff',full=True)
-put('assets/sand-logo-icon.png','car',bg=NAVY,color='#ffffff')
-put('assets/sand-mascot-run-static.png','car'); put('assets/sand-mascot-run.gif','car')
-p='assets/sand/hero/hero-scene.webp'; w,h=Image.open(p).size
-im=Image.new('RGBA',(w,h),NAVY); n=h//5
-for i,v in enumerate(['car','clipboard-check','fuel','route','calendar-days']):
-    im.alpha_composite(icon(v,n,'#ffffff'),(int(w*(i+.5)/5-n/2),(h-n)//2))
-im.save(p)
