@@ -101,7 +101,7 @@ function tr(raw){
   }
   out=out.replace(/(^|[^\d.,])1 (Trips|trips|vehicles|items|times|days|people|Items)\b/g,function(m,p,w){ var s={Trips:'Trip',trips:'trip',vehicles:'vehicle',items:'item',Items:'Item',times:'time',days:'day',people:'person'}[w]; return p+'1 '+s; });
   out=out.replace(/(\d+)\s*วันล่าสุด/g,'last $1 days');
-  if(TH.test(out)) out=romanize(out);
+  if(TH.test(out)) out=romanize(out.replace(/นางสาว/g,'Ms. ').replace(/นาง(?=\s)/g,'Mrs.').replace(/นาย(?=\s)/g,'Mr.').replace(/สสจ\./g,'Provincial Health Office'));
   cache[core]=out; if(window.SAND_I18N_LOG) window.SAND_I18N_LOG[core]=out; return lead+out+trail;
 }
 window.sandTr=tr;

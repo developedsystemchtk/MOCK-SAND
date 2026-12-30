@@ -33,7 +33,7 @@
 
   // ───────────── helpers ─────────────
   function $(id) { return document.getElementById(id); }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null && window.sandRep) text = window.sandRep(String(text)); if (text != null) e.textContent = text; return e; }
   function svg(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
   function n(v) { var x = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) ? x : 0; }
   function r2(x) { return Math.round((Number(x) || 0) * 100) / 100; }
@@ -468,6 +468,12 @@
     var c = $('mrCreate'); if (c) c.textContent = on ? 'กำลังสร้างรายงาน…' : 'สร้างรายงาน & บันทึกลง Google Drive';
   }
 
+  function sandRepWalk(root) {
+    if (!window.sandRep) return;
+    var w = document.createTreeWalker(root, 4), n;
+    while ((n = w.nextNode())) n.nodeValue = window.sandRep(n.nodeValue);
+  }
+
   function generate(ym, opts) {
     opts = opts || {};
     if (st.busy) return Promise.resolve({ status: 'busy' });
@@ -490,7 +496,7 @@
         S.GIS = gis; setStatus('กำลังจัดทำรายงาน PDF…', 'info');
         return ensureLibs();
       }).then(function () {
-        pager = buildReport(S);
+        pager = buildReport(S); sandRepWalk(pager.root);
         var fonts = document.fonts && document.fonts.load ? Promise.all([
           document.fonts.load('400 14px "Noto Sans Thai"'), document.fonts.load('700 14px "Noto Sans Thai"'), document.fonts.ready
         ]).catch(function () {}) : Promise.resolve();
